@@ -2,10 +2,11 @@
 
 **Usage:**
 
-```bash
+```
 tbutil [{cred}] delete [dynamic|static] group [-by-name] [-force] {group_id_or_name} ...
 tbutil [{cred}] delete my groups [-v]
 ```
+
 
 The singular variant deletes the groups which are specified using their UUIDs or (if the `-by-name` option is used) by their names.
 
