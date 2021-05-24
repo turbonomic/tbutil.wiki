@@ -16,7 +16,7 @@ If option `-force` is used, then it is not an error for the identified groups no
 The plural variant deletes all custom groups. Option `-v` causes the tool to be verbose about the actions it is taking.
 
 **See also:**
-[`create static group`](https:create-static-group.md),
+[`create static group`](/turbonomic/tbutil/wiki/create-static-group.md),
 [`export group`](export-group.md),
 [`import group`](./import-group.md),
 [`list groups`](./list-groups.md),
