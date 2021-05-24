@@ -2,7 +2,7 @@
 
 **Usage:**
 
-```
+```bash
 tbutil [{cred}] delete [dynamic|static] group [-by-name] [-force] {group_id_or_name} ...
 tbutil [{cred}] delete my groups [-v]
 ```
