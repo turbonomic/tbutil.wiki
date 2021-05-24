@@ -17,8 +17,8 @@ The plural variant deletes all custom groups. Option `-v` causes the tool to be 
 
 **See also:**
 [`create static group`](/turbonomic/tbutil/wiki/create-static-group.md),
-[`export group`](export-group.md),
-[`import group`](./import-group.md),
+[`export group`](export-group),
+[[`import group`|import-group]],
 [`list groups`](./list-groups.md),
 [`list group members`](./list-group-members.md),
 [`list related groups`](./list-related-groups.md)
