@@ -1,0 +1,27 @@
+# import policy
+
+**Usage:**
+
+```
+tbutil [{cred}] import automation policies [-clean] {directory_name}
+tbutil [{cred}] import automation policy [-j] [-create|-edit] [-reset-defaults] {file_name}
+tbutil [{cred}] import placement policies [-clean] {directory_name}
+tbutil [{cred}] import placement policy [-j] [-create|-edit] {file_name}
+```
+
+The plural vesions of these commands import all the policies of the specified type from the name directory. The directory in question should have been created using `export all ... policies` against a Turbonomic instance running the same release of software (or at least: where the policy DTO is the same).
+
+The `-clean` flag causes all policies not listed in the directory to be deleted or (in the case of default automation policies) to be reset to the default values.
+
+The single versions of the commands import a single policy. `-create` or `-edit` can be used to mandate that the policy does not pre-exist (`-create`) or does (`-edit`).
+
+The `-reset-defaults` flag resets ALL fields in the policy to their default values before applying the subset of values specified in the import file.
+
+
+**See also:**
+[`delete policy`](./delete-policy.md),
+[`export all policies`](./export-all-policies.md),
+[`export policy`](./export-policy.md),
+[`list policies`](./list-policies.md),
+[`print policy changes`](./print-policy-changes.md),
+[`reset policy`](./reset-policy.md)
