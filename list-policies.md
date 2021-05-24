@@ -8,10 +8,10 @@ tbutil [{cred}] list [all] [default|scoped] automation policies [-l|-j|-s ..|-y|
 ```
 
 **See also:**
-[`delete policy`](./delete-policy.md),
-[`export all policies`](./export-all-policies.md),
-[`export policy`](./export-policy.md),
-[`import policy`](./import-policy.md),
-[`print policy changes`](./print-policy-changes.md),
-[`reset policy`](./reset-policy.md)
+[`delete policy`](delete-policy),
+[`export all policies`](export-all-policies),
+[`export policy`](export-policy),
+[`import policy`](import-policy),
+[`print policy changes`](print-policy-changes),
+[`reset policy`](reset-policy)
 

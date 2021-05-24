@@ -7,5 +7,5 @@ tbutil [{cred}] list [stopped|running|plan] markets [-l|-j|-s ..|-y|-x ..] [-col
 ```
 
 **See also:**
-[`delete market`](./delete-market.md),
-[`print market`](./print-market.md)
+[`delete market`](delete-market),
+[`print market`](print-market)

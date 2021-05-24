@@ -1,4 +1,4 @@
 # list hosts
 
-See: [`list pms`](./list-pms.md)
+See: [`list pms`](list-pms)
 

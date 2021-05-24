@@ -7,16 +7,16 @@ tbutil [{cred}] reset all automation policies [-v] [-d]
 tbutil [{cred}] reset automation policy [-by-name] {policy_uuid_or_name}
 ```
 
-Resets the identified policy to it's default configuration. The policy ID or name can be determined using [`list automation policies`](./list-policies.md).
+Resets the identified policy to it's default configuration. The policy ID or name can be determined using [`list automation policies`](list-policies).
 
 If the option `-by-name` is used, then the policy name (rather than it's ID) should be used as the argument.
 
 The `all` variant resets all the existing default automation policies and deletes an existing custom automation policies. The `-v` option instructs the tool to be verbose. The `-d` option means that releated schedules will be deleted too.
 
 **See also:**
-[`delete policy`](./delete-policy.md),
-[`export all policies`](./export-all-policies.md),
-[`export policy`](./export-policy.md),
-[`import policy`](./import-policy.md),
-[`list policies`](./list-policies.md),
-[`print policy changes`](./print-policy-changes.md)
+[`delete policy`](delete-policy),
+[`export all policies`](export-all-policies),
+[`export policy`](export-policy),
+[`import policy`](import-policy),
+[`list policies`](list-policies),
+[`print policy changes`](print-policy-changes)

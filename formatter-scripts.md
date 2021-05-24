@@ -2,7 +2,7 @@
 
 A number of commands dislay lists of data in a variety of formats, depending on the command line options used. Many of these commands allow you to write your own custom formatting logic in tbscript's JavaScript dialect. The script can then be used by specifying the `-s` option on the command line (but only for commands that support it).
 
-For example: you could write a script called `vm-summary.js` and use it to format the output of the [`list vms`](./list-vms.md) command using the syntax ...
+For example: you could write a script called `vm-summary.js` and use it to format the output of the [`list vms`](list-vms) command using the syntax ...
 
 ```
 tbutil list vms -s vm-summary.js

@@ -11,8 +11,8 @@ Accepts the pending action identified by it's uuid. This is equivalent to select
 The action_uuid can be determined using `list actions` or similar commands.
 
 **See also:**
-[`list actions`](./list-actions.md),
-[`list accepted actions`](./list-accepted-actions.md),
-[`print action`](./print-action.md),
-[`reject action`](./reject-action.md)
+[`list actions`](list-actions),
+[`list accepted actions`](list-accepted-actions),
+[`print action`](print-action),
+[`reject action`](reject-action)
 

@@ -5,7 +5,7 @@ tbutil [{cred}] print action [-j|-s ..|-y] {action_id}
 ```
 
 **See also:**
-[`accept action`](./accept-action.md),
-[`list actions`](./list-actions.md),
-[`list accepted actions`](./list-accepted-actions.md),
-[`reject action`](./reject-action.md)
+[`accept action`](accept-action),
+[`list actions`](list-actions),
+[`list accepted actions`](list-accepted-actions),
+[`reject action`](reject-action)

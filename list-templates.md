@@ -7,6 +7,6 @@ tbutil [{cred}] list [all|discovered|configured] templates [-l|-j|-s ..|-y|-x ..
 ```
 
 **See also:**
-[`delete template`](./delete-template.md),
-[`export template`](./export-template.md),
-[`import template`](./import-template.md)
+[`delete template`](delete-template),
+[`export template`](export-template),
+[`import template`](import-template)

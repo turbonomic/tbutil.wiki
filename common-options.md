@@ -6,7 +6,7 @@ Many of TBUtil's sub commands support a sub-set of common formatting options. Th
 | ------ | ------- |
 | `-j`   | Output as a JSON text document |
 | `-l`   | Output in long text format as opposed to just listing the element UUIDs |
-| `-s`   | Format the output using a [custom formatter script](./formatter-scripts.md) (written in JavaScript). The name of the file containing the script follows the option itself.<br>Example: `-s myscript.js` |
+| `-s`   | Format the output using a [custom formatter script](formatter-scripts) (written in JavaScript). The name of the file containing the script follows the option itself.<br>Example: `-s myscript.js` |
 | `-x`   | Output to a named spread-sheet file. The format of the file depends on its extension.<br>Supported types are: `.xlsx`, `.csv`, `.lst`, `.html` or `.txt`.<br>Example: `-x clusters.xlsx` |
 | `-y`   | Output as a YAML text document |
 | `-columns` | The output is limited to just the specified columns. These are specified as a single string of comma-delimited numbers. Column 0 is the first column.<br>Example: `-columns "0,2,3,5"` |

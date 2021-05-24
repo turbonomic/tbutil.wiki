@@ -9,9 +9,9 @@ tbutil [{cred}] list [all] [scoped|unscoped] [cloud|onprem] targets [-l|-j|-s ..
 The word `all` allows derived targets to be included in the listing.
 
 **See also:**
-[`crypt`](./crypt.md),
-[`delete target`](./delete-target.md),
-[`export target`](./export-target.md),
-[`import target`](./import-target.md),
-[`rediscover target`](./rediscover-target.md),
-[`validate target`](./validate-target.md)
+[`crypt`](crypt),
+[`delete target`](delete-target),
+[`export target`](export-target),
+[`import target`](import-target),
+[`rediscover target`](rediscover-target),
+[`validate target`](validate-target)

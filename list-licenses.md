@@ -8,9 +8,9 @@ tbutil [{cred}] list licenses [-l|-j|-s ..|-y|-x ..] [-columns ..]
 
 Lists the licenses loaded into the Turbonomic instance.
 
-The command supports the following set of [common format_options](./common-options.md): `-l`, `-j`, `-s`, `-y`, `-x` and `-columns`.
+The command supports the following set of [common format_options](common-options): `-l`, `-j`, `-s`, `-y`, `-x` and `-columns`.
 
 **See also:**
-[`delete license`](./delete-license.md),
-[`import license`](./import-license.md),
-[`print license`](./print-license.md)
+[`delete license`](delete-license),
+[`import license`](import-license),
+[`print license`](print-license)

@@ -6,7 +6,7 @@ Usage:
 tbutil [{cred}] import users {directory_name}
 ```
 
-This command imports the user defitions held in the named directory, which should typically have been created with the [`export users`](./export-users.md) sub command.
+This command imports the user defitions held in the named directory, which should typically have been created with the [`export users`](export-users) sub command.
 
 Note that, for safety, the `administrator` user will be skipped if he/she is included in the directory contents.
 

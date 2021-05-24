@@ -14,13 +14,13 @@ Notes:
 
 Option "-v" causes the command to write the full target details (as returned by the API) to the files - but this is **not** suitable for re-importing.
 
-Option "-random-secret" causes random, encrypted values to be used for all target secret fields (such as passwords). This allows the targets to be re-imported although they will fail validation. The administrator can then use the UI to supply the correct values. An alternative to this approach is to use the [`crypt`](./crypt.md) sub command to add the real passwords (encrypted) to the files before importing.
+Option "-random-secret" causes random, encrypted values to be used for all target secret fields (such as passwords). This allows the targets to be re-imported although they will fail validation. The administrator can then use the UI to supply the correct values. An alternative to this approach is to use the [`crypt`](crypt) sub command to add the real passwords (encrypted) to the files before importing.
 
 **See also:**
-[`crypt`](./crypt.md),
-[`delete target`](./delete-target.md),
-[`export targets`](./import-targets.md),
-[`import target`](./import-target.md),
-[`list targets`](./list-targets.md),
-[`rediscover target`](./rediscover-target.md),
-[`validate target`](./validate-target.md)
+[`crypt`](crypt),
+[`delete target`](delete-target),
+[`export targets`](import-targets),
+[`import target`](import-target),
+[`list targets`](list-targets),
+[`rediscover target`](rediscover-target),
+[`validate target`](validate-target)

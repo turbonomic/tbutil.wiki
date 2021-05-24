@@ -55,9 +55,9 @@ special value "-", in which case the input is read from stdin.
 
 
 **See also:**
-[`delete group`](./delete-group.md),
-[`export group`](./export-group.md),
-[`import group`](./import-group.md),
-[`list groups`](./list-groups.md),
-[`list group members`](./list-group-members.md),
-[`list related groups`](./list-related-groups.md)
+[`delete group`](delete-group),
+[`export group`](export-group),
+[`import group`](import-group),
+[`list groups`](list-groups),
+[`list group members`](list-group-members),
+[`list related groups`](list-related-groups)

@@ -12,4 +12,4 @@ Option "-v" causes the command to write the full user DTO to the files - but thi
 
 Option "-random-secret" causes a random, encrypted, password to be stored in the export files for all local users. This allows the users to be re-imported, albeit with a random password.
 
-Note: for very good reasons, it is not possible to extract the actual local users' passwords and so there is no automated way to clone local users with their original passwords. You either need to clone them with random passwords (and then supply the real passwords using the UI), or add the passwords to the export files using the [`crypt`](./crypt.md) subcommand.
+Note: for very good reasons, it is not possible to extract the actual local users' passwords and so there is no automated way to clone local users with their original passwords. You either need to clone them with random passwords (and then supply the real passwords using the UI), or add the passwords to the export files using the [`crypt`](crypt) subcommand.

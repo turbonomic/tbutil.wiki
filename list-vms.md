@@ -8,9 +8,9 @@ tbutil [{cred}] list [{state}] [{environment}] vms {formatting_options} [-aspect
 
 Lists the Virtual Machines known to Turbonomic.
 
-The following [common formatting options](./common-options.md) are supported: `-l`, `-j`, `-s`, `-y`, `-x`, `-columns`.
+The following [common formatting options](common-options) are supported: `-l`, `-j`, `-s`, `-y`, `-x`, `-columns`.
 
-If the `-jsfilter` option is specified then the tool loads and runs the specified [filter script](./filter-scripts.md). Only the sub-set of VMs for which the function returns true are included in the listing.
+If the `-jsfilter` option is specified then the tool loads and runs the specified [filter script](filter-scripts). Only the sub-set of VMs for which the function returns true are included in the listing.
 
 If the `-q` option is specified it can be used to limit the VMs returned by the API to those who's names match the regular expression.
 

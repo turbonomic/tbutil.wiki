@@ -15,10 +15,10 @@ If you specify `-d` then any associated schedule will also be deleted if no othe
 The `all` variant deletes all the existing placement policies. Option `-v` makes this verbose. See `reset policy` for the command to do something similar for autmation policies.
 
 **See also:**
-[`export all policies`](./export-all-policies.md),
-[`export policy`](./export-policy.md),
-[`import policy`](./import-policy.md),
-[`list policies`](./list-policies.md),
-[`print policy changes`](./print-policy-changes.md),
-[`reset policy`](./reset-policy.md)
+[`export all policies`](export-all-policies),
+[`export policy`](export-policy),
+[`import policy`](import-policy),
+[`list policies`](list-policies),
+[`print policy changes`](print-policy-changes),
+[`reset policy`](reset-policy)
 

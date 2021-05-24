@@ -6,7 +6,7 @@
 tbutil [{cred}] import smtp config {file_name}
 ```
 
-Imports the SMTP configuration for Turbonomic, from a JSON file created using [`export smtp config`](./export-smtp-config.md).
+Imports the SMTP configuration for Turbonomic, from a JSON file created using [`export smtp config`](export-smtp-config).
 
 **See also:**
-[`export smtp config`](./export-smtp-config.md)
+[`export smtp config`](export-smtp-config)
