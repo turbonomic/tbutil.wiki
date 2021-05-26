@@ -7,6 +7,7 @@ tbutil [{cred}] delete [dynamic|static] group [-by-name] [-force] {group_id_or_n
 tbutil [{cred}] delete my groups [-v]
 ```
 
+
 The singular variant deletes the groups which are specified using their UUIDs or (if the `-by-name` option is used) by their names.
 
 The optional `type` may be "dynamic" or "static" to enforce that only groups of that type are deleted. If the UUID or name of a group that is not of the specified type is given, then an error is reported.
