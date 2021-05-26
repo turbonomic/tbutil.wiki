@@ -12,7 +12,7 @@ Note that "scenario" is the internal name for a "plan". So this command is effec
 
 Use [`list scenarios`](list-scenarios) to find the scenario name or ID to use on the command line.
 
-If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import scenario`](./import-scenario.md).
+If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import scenario`](import-scenario).
 
 The supported formatting flags are `-j`, `-s` and `-y` (see [common formatting options](common-options))
 

@@ -11,7 +11,7 @@ Prints a JSON document containing the definition of the target who's UUID is giv
 Note:
 - This command cannot be used against IWO.
 
-If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import target`](./import-target.md).
+If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import target`](import-target).
 
 The supported formatting flags are `-j`, `-s` and `-y` (see [common formatting options](common-options))
 

@@ -3,18 +3,14 @@
 **Usage:**
 
 ```
-tbutil [{cred}] create local user {user_name} {role} {password}
+tbutil [{cred}] create local user [-list-roles] {user_name} {role} [{password}]
 ```
 
 Creates the named local user (which must not already exist).
 
-The `role` must be one of the recognised Turbonomic user roles, namely:
+The `role` must be one of the recognised Turbonomic user roles. You get get the list of valid roles by using the `-list-roles` option.
 
-- administrator
-- advisor
-- automator
-- deployer
-- observer
+If you omit the `password`, then you will be prompted for it.
 
 Example:
 
@@ -22,7 +18,7 @@ Example:
 tbutil @my_instance create local user mickey advisor "good boyY plut0!"
 ```
 
-The tool displays the JSON description of the new user. Note that the fields in the returned JSON may not be the same for all releases (for example: XL does not return an UUID whereas v6 does).
+The tool displays the JSON description of the new user (which excludes the password).
 
 **See also:**
 [`delete user`](delete-user),

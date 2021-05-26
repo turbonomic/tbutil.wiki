@@ -9,7 +9,7 @@ tbutil [{cred}] export my groups [-v] {directory_name}
 
 The singular variant exports a specified group by printing a JSON document containing all the details required to recreate it. You would normally use the shells output redirection syntax to save this to a file for later importing.
 
-If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import group`](./import-group.md).
+If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import group`](import-group).
 
 If `-indirect` is specified when exporting a static group, then the export includes the entities in any child groups of the specified group.
 

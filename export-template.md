@@ -10,7 +10,7 @@ tbutil [{cred}] export [all] templates [-v] {directory_name}
 
 The singular variant outputs the definition of the specified template as a JSON document that can be editted and/or re-imported into a Turbonomic instance using the [`import template`](import-template) command.
 
-If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import template`](./import-template.md).
+If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import template`](import-template).
 
 The supported formatting flags are `-j`, `-s` and `-y` (see [common formatting options](common-options))
 

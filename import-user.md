@@ -4,7 +4,10 @@
 
 ```
 tbutil [{cred}] import user [-create|-edit] [-dry-run] [-ask-secrets] [-secret ..] [-retain-secret] {file_name}
+tbutil [{cred}] import users [-clean] {directory_name}
 ```
+
+### The singular version ...
 
 Creates a new user by importing details from a file that contains the output of the [`export user`](export-user) command.
 
@@ -25,11 +28,23 @@ The usual process for exporting and re-importing a user is as follows..
 - Import into the target Turbonomic instance
     - Eg: `tbutil @instance2 ` [`import user`](import-user) ` -create user1.json`
 
-Altnatively, your can specify the password on the `import user` command line using the `-secret` option, or enter in interactively by using `-ask-secrets`. In both these cases, the password entered will override one held in the import file.
+Altnatively, your can specify the password on the `import user` command line using the `-secret` option, or enter it interactively by using `-ask-secrets`. In both these cases, the password entered will override one held in the import file.
 
-The `-retain-secret` option specifies that if the user is an existing local one, the password will not be changed even if a different one is stored in the import file.
+The `-retain-secret` option specifies that if the user is an existing local one, the password will not be changed even if a different one is stored in the import file. The option is ignored for new local users.
 
-The `-ask-secrets` and `-secret` options are only relevant for local users - they are ignored for LDAP/AD users.
+The `-ask-secrets`, `-secret` and `-retain-secret` options are only relevant for local users - they are silently ignored for LDAP/AD users.
+
+
+### The plural version ...
+
+This command imports the user defitions held in the named directory, which should typically have been created with the [`export users`](export-users) sub command.
+
+Note that, for safety, the `administrator` user will be skipped if he/she is included in the directory contents.
+
+The passwords of any local users that already exist will be unchanged (even if a different password is specified in the relevant import file). Passwords of local users that do not exist before the command is run will take the value held (encrypted) in the import file. New local users MUST have a password specified in the import file (even if it's a random one).
+
+If the `-clean` flag is specified, then any users that exist in Turbonomic but dont exist in the import directory will be deleted (except for `administrator`).
+
 
 **See also:**
 [`create local user`](create-local-user),

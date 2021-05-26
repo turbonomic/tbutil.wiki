@@ -7,9 +7,9 @@
  tbutil [{cred}] export placement policy [-j|-s ..|-y] [-by-name] [-src ..] {policy_id_or_name}
 ```
 
-Exports the specified placement or automation policy by printing a JSON document that can be used to re-import the same policy using [`import policy`](import-policy). The policy can be specified by name or ID, which can be discovered using [`list policies`](./list-policies.md).
+Exports the specified placement or automation policy by printing a JSON document that can be used to re-import the same policy using [`import policy`](import-policy). The policy can be specified by name or ID, which can be discovered using [`list policies`](list-policies).
 
-If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import policy`](./import-policy.md).
+If any of the allowed [common formatting options](common-options) are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [`import policy`](import-policy).
 
 The supported formatting flags are `-j`, `-s` and `-y` (see [common formatting options](common-options))
 
