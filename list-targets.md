@@ -3,7 +3,7 @@
 **Usage:**
 
 ```
-tbutil [{cred}] list [all] [scoped|unscoped] [cloud|onprem] targets [-l|-j|-s ..|-y|-x ..] [-columns ..] [-jsfilter ..]
+tbutil [{cred}] list [all] [failed|validated] [scoped|unscoped] [cloud|onprem] targets [-l|-j|-s ..|-y|-x ..] [-columns ..] [-jsfilter ..]
 ```
 
 The word `all` allows derived targets to be included in the listing.

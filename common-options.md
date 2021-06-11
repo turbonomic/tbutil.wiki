@@ -4,8 +4,10 @@ Many of TBUtil's sub commands support a sub-set of common formatting options. Th
 
 | Option | Meaning |
 | ------ | ------- |
-| `-j`   | Output as a JSON text document |
-| `-l`   | Output in long text format as opposed to just listing the element UUIDs |
+| `-j`   | Output as a JSON text document with indentation to make reading easy. |
+| `-j`   | Output as a JSON text document without indentation. |
+| `-l`   | Output in long text format as opposed to just listing the element UUIDs. The output is formatted as a simple table. |
+| `-L`   | Output in long text format, printing one field per line |
 | `-s`   | Format the output using a [custom formatter script](formatter-scripts) (written in JavaScript). The name of the file containing the script follows the option itself.<br>Example: `-s myscript.js` |
 | `-x`   | Output to a named spread-sheet file. The format of the file depends on its extension.<br>Supported types are: `.xlsx`, `.csv`, `.lst`, `.html` or `.txt`.<br>Example: `-x clusters.xlsx` |
 | `-y`   | Output as a YAML text document |
@@ -17,6 +19,7 @@ The `-x` file types are indicated by the file extension. Supported extensions ar
 | --------- | ------------------ |
 | `.csv` | A standard CSV file with...<br>- A header line.<br>- Comma-delimited fields.<br>- One record per row.<br>- Fields will be quoted if required to handle fields that contain commas or new lines. ||
 | `.lst` | A simple listing with...<br>- One record per row.<br>- No header line.<br>- Fields are delimited by the pipe symbol.<br>- No quoting is used so fields that contain pipes or newlines are challenging to parse. |
+| `.sql` | A text file containing the SQL commands needed to create a populate the data into a SqLite3 database table. |
 | `.txt` | A text file containing the same format as the `-l` option produces. |
 | `.html` | A text file containing an HTML table. |
 | `.xlsx` | An Excel spread sheet. |

@@ -5,7 +5,7 @@
 Style 1:
 
 ```
-tbutil [{cred}] list [{source}] [{type}] groups {format_options} [-jsfilter ..] [-q ..] [{member_type}]
+tbutil [{cred}] list [{source}] [{type}] groups {format_options} [-jsfilter ..] [-q ..] [-show-targets] [{member_type}]
 ```
 
 Style 2:
