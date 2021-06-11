@@ -5,7 +5,7 @@ Many of TBUtil's sub commands support a sub-set of common formatting options. Th
 | Option | Meaning |
 | ------ | ------- |
 | `-j`   | Output as a JSON text document with indentation to make reading easy. |
-| `-j`   | Output as a JSON text document without indentation. |
+| `-J`   | Output as a JSON text document without indentation. |
 | `-l`   | Output in long text format as opposed to just listing the element UUIDs. The output is formatted as a simple table. |
 | `-L`   | Output in long text format, printing one field per line |
 | `-s`   | Format the output using a [custom formatter script](formatter-scripts) (written in JavaScript). The name of the file containing the script follows the option itself.<br>Example: `-s myscript.js` |
