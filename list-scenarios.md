@@ -5,6 +5,6 @@ tbutil [{cred}] list [all] scenarios [-l|-j|-s ..|-y|-x ..] [-columns ..]
 ```
 
 **See also:**
-[`delete scenario`](delete-scenario),
-[`export scenario`](export-scenario),
-[`import scenario`](import-scenario)
+[[`delete scenario`|delete-scenario]],
+[[`export scenario`|export-scenario]],
+[[`import scenario`|import-scenario]]

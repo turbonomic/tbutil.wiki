@@ -10,12 +10,12 @@ Lists the groups that the specified entity is a member of. The entity may be a V
 
 If the `all` option not is specified then only "leaf" groups that contain the entity are listed. If `all` is specified, then the parent, grand parent, great gaand parent (etc) groups are listed.
 
-If the `-jsfilter` option is specified then the tool loads and runs the specified [filter script](filter-scripts). Only the sub-set of groups for which the function returns true are included in the listing.
+If the `-jsfilter` option is specified then the tool loads and runs the specified [[filter script|filter-scripts]]. Only the sub-set of groups for which the function returns true are included in the listing.
 
 **See also:**
-[`create static group`](create-static-group),
-[`delete group`](delete-group),
-[`export group`](export-group),
-[`import group`](import-group)
-[`list groups`](list-groups),
-[`list group members`](list-group-members)
+[[`create static group`|create-static-group]],
+[[`delete group`|delete-group]],
+[[`export group`|export-group]],
+[[`import group`|import-group]]
+[[`list groups`|list-groups]],
+[[`list group members`|list-group-members]]

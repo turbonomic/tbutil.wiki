@@ -1,5 +1,5 @@
 # list ad groups
 
 ```
-tbutil [{cred}] list ad groups [-l|-j|-s ..|-y|-x ..] [-jsfilter ..]
+tbutil [{cred}] list [all] ad groups [-l|-j|-s ..|-y|-x ..] [-jsfilter ..]
 ```

@@ -6,7 +6,7 @@
 tbutil [{cred}] import scenario [-run] [-stats] [-columns ..] [-json-stats] [-keep] [-trace] [-wait ..] {file_name}
 ```
 
-Import and optionally run a scenario (aka: "plan") from a JSON file created by [`export scenario`](export-scenario).
+Import and optionally run a scenario (aka: "plan") from a JSON file created by [[`export scenario`|export-scenario]].
 
 | Option | Description |
 | ------ | ----------- |
@@ -19,7 +19,7 @@ Import and optionally run a scenario (aka: "plan") from a JSON file created by [
 | `-wait` | The number of seconds to wait for the plan to complete. Note: `tbutil` polls the status every 10 seconds. |
 
 **See also:**
-[`delete scenario`](delete-scenario),
-[`export scenario`](export-scenario),
-[`import scenario`](import-scenario),
-[`list scenarios`](list-scenarios)
+[[`delete scenario`|delete-scenario]],
+[[`export scenario`|export-scenario]],
+[[`import scenario`|import-scenario]],
+[[`list scenarios`|list-scenarios]]

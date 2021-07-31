@@ -21,7 +21,7 @@ tbutil @my_instance create local user mickey advisor "good boyY plut0!"
 The tool displays the JSON description of the new user (which excludes the password).
 
 **See also:**
-[`delete user`](delete-user),
-[`export user`](export-user),
-[`import user`](import-user),
-[`list users`](list-users)
+[[`delete user`|delete-user]],
+[[`export user`|export-user]],
+[[`import user`|import-user]],
+[[`list users`|list-users]]

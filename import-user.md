@@ -9,24 +9,24 @@ tbutil [{cred}] import users [-clean] {directory_name}
 
 ### The singular version ...
 
-Creates a new user by importing details from a file that contains the output of the [`export user`](export-user) command.
+Creates a new user by importing details from a file that contains the output of the [[`export user`|export-user]] command.
 
 The name of the file is specified in the `file_name` argument.
 
-The command line options are common to many `import` commands. See [common options](common-options) for details.
+The command line options are common to many `import` commands. See [[common formatting options|common-options]] for details.
 
 The usual process for exporting and re-importing a user is as follows..
 
 - Find the UUID of the user of interest in the Turbonomic instance in which it already exists.
-    - Eg: `tbutil @instance1 ` [`list users`](list-users) ` -l`
+    - Eg: `tbutil @instance1 ` [[`list users`|list-users]] ` -l`
 - Export the user, and save the details in a JSON format file
-    - Eg: `tbutil @instance1 ` [`export user`](export-user) ` 0NQoJNqEemds5DLjBIQ1w > user1.json`
+    - Eg: `tbutil @instance1 ` [[`export user`|export-user]] ` 0NQoJNqEemds5DLjBIQ1w > user1.json`
 - Add the encrypted password to the file
-    -  Eg: `tbutil ` [`crypt`](crypt) ` -user user1.json`
+    -  Eg: `tbutil ` [[`crypt`|crypt]] ` -user user1.json`
 - Edit the file to make other changes if needed
     - Eg: `vi user1.json`
 - Import into the target Turbonomic instance
-    - Eg: `tbutil @instance2 ` [`import user`](import-user) ` -create user1.json`
+    - Eg: `tbutil @instance2 ` [[`import user`|import-user]] ` -create user1.json`
 
 Altnatively, your can specify the password on the `import user` command line using the `-secret` option, or enter it interactively by using `-ask-secrets`. In both these cases, the password entered will override one held in the import file.
 
@@ -37,7 +37,7 @@ The `-ask-secrets`, `-secret` and `-retain-secret` options are only relevant for
 
 ### The plural version ...
 
-This command imports the user defitions held in the named directory, which should typically have been created with the [`export users`](export-users) sub command.
+This command imports the user defitions held in the named directory, which should typically have been created with the [[`export users`|export-users]] sub command.
 
 Note that, for safety, the `administrator` user will be skipped if he/she is included in the directory contents.
 
@@ -47,8 +47,8 @@ If the `-clean` flag is specified, then any users that exist in Turbonomic but d
 
 
 **See also:**
-[`create local user`](create-local-user),
-[`crypt`](crypt),
-[`delete user`](delete-user),
-[`export user`](export-user),
-[`list users`](list-users)
+[[`create local user`|create-local-user]],
+[[`crypt`|crypt]],
+[[`delete user`|delete-user]],
+[[`export user`|export-user]],
+[[`list users`|list-users]]

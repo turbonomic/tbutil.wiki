@@ -94,5 +94,5 @@ the following environment variables...
 | TURBO_CRED_DB_PORT     | The MySQL service port number. |
 
 **See also:**
-[`downgrade credentials`](downgrade-credentials),
-[`upgrade credentials`](upgrade-credentials)
+[[`downgrade credentials`|downgrade-credentials]],
+[[`upgrade credentials`|upgrade-credentials]]

@@ -1,5 +1,5 @@
 # what
 
 ```
-tbutil what [-help] {method} {url}
+tbutil [{cred}] what {method} {url}
 ```

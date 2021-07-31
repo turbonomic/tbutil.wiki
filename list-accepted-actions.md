@@ -5,7 +5,7 @@ tbutil [{cred}] list accepted actions [-help] [-l|-j|-s ..|-y|-x ..] [-columns .
 ```
 
 **See also:**
-[`accept action`](accept-action),
-[`list actions`](list-actions),
-[`print action`](print-action),
-[`reject action`](reject-action)
+[[`accept action`|accept-action]],
+[[`list actions`|list-actions]],
+[[`print action`|print-action]],
+[[`reject action`|reject-action]]

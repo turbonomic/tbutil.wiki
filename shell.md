@@ -1,5 +1,5 @@
 # shell
 
 ```
-tbutil [{cred}] shell {arguments ....}
+tbutil [{cred}] shell {arguments} ...
 ```
