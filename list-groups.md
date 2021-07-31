@@ -52,9 +52,9 @@ If the `-jsfilter` option is specified then the tool loads and runs the specifie
 A subset of the commands support the `-q` option to allow the search API to return only the subset of groups who's display names match the specified regular expression.
 
 **See also:**
-[[`create static group`|create-static-group]],
-[[`delete group`|delete-group]],
-[[`export group`|export-group]],
-[[`import group`|import-group]]
-[[`list group members`|list-group-members]],
-[[`list related groups`|list-related-groups]]
+"[[create static group|create-static-group]]",
+"[[delete group|delete-group]]",
+"[[export group|export-group]]",
+"[[import group|import-group]]"
+"[[list group members|list-group-members]]",
+"[[list related groups|list-related-groups]]"

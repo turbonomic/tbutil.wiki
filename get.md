@@ -25,6 +25,6 @@ tbutil @instance_1 get "/groups/8b3b69301a90673bfe1c7856af425706a8f4cc6c/members
 ```
 
 **See also:**
-[[`delete`|delete]],
-[[`post`|post]],
-[[`put`|put]]
+"[[delete|delete]]",
+"[[post|post]]",
+"[[put|put]]"

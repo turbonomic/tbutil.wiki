@@ -19,9 +19,9 @@ The `-reset-defaults` flag resets ALL fields in the policy to their default valu
 
 
 **See also:**
-[[`delete policy`|delete-policy]],
-[[`export all policies`|export-all-policies]],
-[[`export policy`|export-policy]],
-[[`list policies`|list-policies]],
-[[`print policy changes`|print-policy-changes]],
-[[`reset policy`|reset-policy]]
+"[[delete policy|delete-policy]]",
+"[[export all policies|export-all-policies]]",
+"[[export policy|export-policy]]",
+"[[list policies|list-policies]]",
+"[[print policy changes|print-policy-changes]]",
+"[[reset policy|reset-policy]]"

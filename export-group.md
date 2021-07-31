@@ -9,7 +9,7 @@ tbutil [{cred}] export my groups [-v] {directory_name}
 
 The singular variant exports a specified group by printing a JSON document containing all the details required to recreate it. You would normally use the shells output redirection syntax to save this to a file for later importing.
 
-If any of the allowed [[common formatting options|common-options]] are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [[`import group`|import-group]].
+If any of the allowed [[common formatting options|common-options]] are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using "[[import group|import-group]]".
 
 If `-indirect` is specified when exporting a static group, then the export includes the entities in any child groups of the specified group.
 
@@ -18,9 +18,9 @@ The supported formatting flags are `-j` and `-y` for both variants of the comman
 The plural variant exports all custom groups to the specified directory (which must not pre-exist). The `-v` option causes the export files to contain the full DTO rather than the contracted version that is otherwise created (which renders them unsuitable for re-importing).
 
 **See also:**
-[[`create static group`|create-static-group]],
-[[`delete group`|delete-group]],
-[[`import group`|import-group]],
-[[`list groups`|list-groups]],
-[[`list group members`|list-group-members]],
-[[`list related groups`|list-related-groups]]
+"[[create static group|create-static-group]]",
+"[[delete group|delete-group]]",
+"[[import group|import-group]]",
+"[[list groups|list-groups]]",
+"[[list group members|list-group-members]]",
+"[[list related groups|list-related-groups]]"

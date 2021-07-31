@@ -15,6 +15,6 @@ If the `-jsfilter` option is specified then the tool loads and runs the specifie
 If the `-from-db` option is specified, then dashboards belonging to all users can be listed by accessing the definitions contained in the instance's MySQL database.
 
 **See also:**
-[[`delete dashboard`|delete-dashboard]],
-[[`export dashboard`|export-dashboard]],
-[[`import dashboard`|import-dashboard]]
+"[[delete dashboard|delete-dashboard]]",
+"[[export dashboard|export-dashboard]]",
+"[[import dashboard|import-dashboard]]"

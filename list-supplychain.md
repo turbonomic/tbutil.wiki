@@ -28,9 +28,9 @@ VirtualMachine        39      20      30      7      0         2
 
 The `scope_uuid` can refer to any object that can be used to scope the UI including Markets, VMs, PMs, Clusters, VDCs, Targets (and more). If no `scope_uuid` is specified, then the command scope is set to the entire hybrid market.
 
-You can use [[`list related`|list-related]] to list the objects in a particular class, related to a specified scope.
+You can use "[[list related|list-related]]" to list the objects in a particular class, related to a specified scope.
 
 The command supports the following set of [[common formatting options|common-options]]: `-l`, `-j`, `-s`, `-y`, `-x` and `-columns`.
 
 **See also:**
-[[`list related`|list-related]]
+"[[list related|list-related]]"

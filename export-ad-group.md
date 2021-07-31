@@ -11,9 +11,9 @@ tbutil [{cred}] export ad groups [-v] {directory_name}
 
 Prints a JSON document containing the details required to import the active directory group configuration into another instance of Turbonomic.
 
-`group_name_or_uuid` can either be the name or the UUID of the group being exported. You can use [[`list ad groups`|list-ad-groups]] to find the relevant group UUID.
+`group_name_or_uuid` can either be the name or the UUID of the group being exported. You can use "[[list ad groups|list-ad-groups]]" to find the relevant group UUID.
 
-The options `-j`, `-s` or `-y` can be used to specify how the output is formatted (see "[[common formatting options|common-options]]"). If any of these is used, the output consists of the body returned by the API and is NOT suitable for re-importing using [[`import ad group`|import-ad-group]].
+The options `-j`, `-s` or `-y` can be used to specify how the output is formatted (see "[[common formatting options|common-options]]"). If any of these is used, the output consists of the body returned by the API and is NOT suitable for re-importing using "[[import ad group|import-ad-group]]".
 
 
 ### The plural version ...

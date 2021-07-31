@@ -9,9 +9,9 @@ tbutil [{cred}] export topology definitions [-v] {directory_name}
 
 ### The singular version ...
 
-Exports the topolgy definition specified by it's name (if option `-by-name` is specified) or ID as a JSON document that is suitable for re-importing using the [[`import topology definition`|import-topology-definition]] command.
+Exports the topolgy definition specified by it's name (if option `-by-name` is specified) or ID as a JSON document that is suitable for re-importing using the "[[import topology definition|import-topology-definition]]" command.
 
-If any of the allowed [[common formatting options|common-options]] are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using [[`import topology definition`|import-topology-definition]].
+If any of the allowed [[common formatting options|common-options]] are specified, then the output is the unprocessed output of the API call used. The resulting text is NOT suitable to be imported using "[[import topology definition|import-topology-definition]]".
 
 
 ### The plural version ...

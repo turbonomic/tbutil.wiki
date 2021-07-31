@@ -13,6 +13,6 @@ The `-dry-run` option can be used to cause the command to report actions that **
 The `-replace-all` option causes the command to delete **all** existing licenses before applying the new one.
 
 **See also:**
-[[`delete license`|delete-license]],
-[[`list licenses`|list-licenses]],
-[[`print license`|print-license]]
+"[[delete license|delete-license]]",
+"[[list licenses|list-licenses]]",
+"[[print license|print-license]]"

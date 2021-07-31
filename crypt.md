@@ -42,7 +42,7 @@ Note: This will effectively invalidate any user or target export files who's pas
 tbutil crypt -proxy {http_proxy_file}
 ```
 
-The `-proxy` option adds the encrypted password to a proxy export file created with [[`export http proxy config`|export-http-proxy-config]] so that it can be used with [[`import http proxy config`|import-http-proxy-config]].
+The `-proxy` option adds the encrypted password to a proxy export file created with "[[export http proxy config`|export-http-proxy-config]] so that it can be used with [[`import http proxy config|import-http-proxy-config]]".
 
 Note: The command is interactive and asks for the password from the user but hides what is typed. It also accepts the password from an "input redirect" file, in which case the prompts are not displayed.
 
@@ -50,7 +50,7 @@ Note: The command is interactive and asks for the password from the user but hid
 tbutil crypt -target {target_file}
 ```
 
-The `-target` option adds the encrypted fields (passwords etc) to a target export file created with [[`export target`|export-target]]. Note that this **must** be done before the file can used by [[`import target`|import-target]].
+The `-target` option adds the encrypted fields (passwords etc) to a target export file created with "[[export target`|export-target]]. Note that this **must** be done before the file can used by [[`import target|import-target]]".
 
 Note: The command is interactive and asks for the passwords etc from the user but hides what is typed. It also accepts the answers to its questions from an "input redirect" file, in which case the prompts are not displayed.
 
@@ -58,7 +58,7 @@ Note: The command is interactive and asks for the passwords etc from the user bu
 tbutil crypt -user {user_file}
 ```
 
-The `-user` option adds the encrypted password to a user export file created with [[`export user`|export-user]]. Note that this **must** be done before the file can used by [[`import user`|import-user]].
+The `-user` option adds the encrypted password to a user export file created with "[[export user`|export-user]]. Note that this **must** be done before the file can used by [[`import user|import-user]]".
 
 Note: The command is interactive and asks for the password from the user but hides what is typed. It also accepts the password from an "input redirect" file, in which case the prompts are not displayed.
 
@@ -69,9 +69,9 @@ tbutil crypt -encode {clear_text}]
 The `-encode` option prints the encoded version of the supplied clear-text password. This is useful for scripts that create import files and need to patch the passwords directly.
 
 **See also:**
-[[`export target`|export-target]],
-[[`import target`|import-target]],
-[[`import targets`|import-targets]],
-[[`export user`|export-user]],
-[[`import user`|import-user]],
-[[`import users`|import-users]],
+"[[export target|export-target]]",
+"[[import target|import-target]]",
+"[[import targets|import-targets]]",
+"[[export user|export-user]]",
+"[[import user|import-user]]",
+"[[import users|import-users]]",

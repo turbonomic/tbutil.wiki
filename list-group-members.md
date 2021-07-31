@@ -17,9 +17,9 @@ The option `-direct` filters the listing to include only those elements that are
 If the `-jsfilter` option is specified then the tool loads and runs the specified [[filter script|filter-scripts]]. Only the sub-set of group members for which the function returns true are included in the listing.
 
 **See also:**
-[[`create static group`|create-static-group]],
-[[`delete group`|delete-group]],
-[[`export group`|export-group]],
-[[`import group`|import-group]]
-[[`list groups`|list-groups]],
-[[`list related groups`|list-related-groups]]
+"[[create static group|create-static-group]]",
+"[[delete group|delete-group]]",
+"[[export group|export-group]]",
+"[[import group|import-group]]"
+"[[list groups|list-groups]]",
+"[[list related groups|list-related-groups]]"

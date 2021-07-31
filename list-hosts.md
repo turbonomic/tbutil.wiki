@@ -1,4 +1,4 @@
 # list hosts
 
-See: [[`list pms`|list-pms]]
+See: "[[list pms|list-pms]]"
 
