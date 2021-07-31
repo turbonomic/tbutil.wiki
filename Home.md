@@ -2,7 +2,7 @@
 
 # Built-in Sub-Commands
 
-* [accept action](./accept-action.md)
+* [[accept action|accept-action]]
 * [cluster headroom](cluster-headroom.md)
 * [common options](common-options.md)
 * [create local user](create-local-user.md)
