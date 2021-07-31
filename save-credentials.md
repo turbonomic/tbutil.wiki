@@ -25,6 +25,13 @@ It asks for the following fields:
 The password is entered with echo turned off, and it is stored in the file using AES encryption.
 
 ```
+tbutil [@cred] save iwo credentials
+```
+
+Save the credentials required for access to an IWO instance.
+
+
+```
 tbutil [@cred] save ssh credentials [-help] [-advanced]
 ```
 

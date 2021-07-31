@@ -4,7 +4,7 @@
 
 ```
 tbutil [{cred}] import dynamic group [-create|-edit] [-dry-run] [-verbose] {file_name}
-tbutil [{cred}] import static group [-j [-create|-edit] [-ignore-case] [-verbose] {file_name}
+tbutil [{cred}] import static group [-j] [-create|-edit] [-q] [-verbose] {file_name}
 tbutil [{cred}] import my groups [-clean] [-verbose] {directory_name}
 ```
 
@@ -29,6 +29,7 @@ The plural variant imports custom (aka `my`) groups from the files contained in 
 
 The `-verbose` option causes the command to report the name and type of group being imported.
 
+The `-q` (quiet) option prevents the output of the new (or changed) group UUID.
 
 **See also:**
 [`create static group`](create-static-group),

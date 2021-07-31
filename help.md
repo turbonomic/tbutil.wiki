@@ -1,5 +1,5 @@
 # help
 
 ```
-tbutil help [{keyword} | all | env-vars]
+tbutil help [{keyword} | all | env-vars | functions]
 ```

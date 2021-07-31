@@ -1,7 +1,7 @@
 # list actions
 
 ```
-tbutil [{cred}] list actions [-help] [-l|-j|-s ..|-y|-x ..] [-columns ..] [-filter {expr}] [-jsfilter ..] [-risks] [-details] [{[environment_type:]entity_id}]
+tbutil [{cred}] list actions [-help] [-l|-j|-s ..|-y|-x ..] [-f {file}] [-columns ..] [-filter {expr}] [-jsfilter ..] [-risks] [-details] [{[environment_type:]entity_id}]
 ```
 
 **See also:**

@@ -1,3 +1,7 @@
 ## Welcome to the tbutil wiki!
 
-This WIKI is a work in progress - please dont (yet) believe what you read here.
+Please note that this is a work in progress and some pages may be missing or incomplete.
+
+# Sub-commands
+
+
