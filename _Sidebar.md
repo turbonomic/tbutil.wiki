@@ -1,1 +1,1 @@
-Custom side bar could go here.
+TODO: Add a sidebar here

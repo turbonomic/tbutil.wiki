@@ -8,8 +8,17 @@ The name of the file used can be changed by setting the environment variable `TU
 
 Only limited validation of the answers is performed, so errors made when entering the fields will be detected only when they are used to establish a connection.
 
+The command syntax is..
+
 ```
-tbutil [@cred] save credentials [-help] [-advanced]
+tbutil [{cred}] save [iwo|db|ssh|all|local] credentials [-help] [-advanced]
+
+```
+
+#### rest api credentials
+
+```
+tbutil [@cred] save [local] credentials [-help] [-advanced]
 ```
 
 This command saves the credentials needed to access the Turbonomic REST API.
@@ -24,12 +33,19 @@ It asks for the following fields:
 
 The password is entered with echo turned off, and it is stored in the file using AES encryption.
 
+If the `local` option is used in a pod deployment, the the credentials are saved for the Turbonomic instance in which the tbutil pod is running.
+
+
+#### IWO credentials
+
 ```
 tbutil [@cred] save iwo credentials
 ```
 
 Save the credentials required for access to an IWO instance.
 
+
+#### SSH credentials
 
 ```
 tbutil [@cred] save ssh credentials [-help] [-advanced]
@@ -44,6 +60,8 @@ The command asks the following questions..
 - SSH login password (for auth type 1 only)
 - SSH private key file (for auth type 2 only)
 - SSH port (default is 22. Can include a host name if different from the API host) *advanced mode only*
+
+#### DB credentials
 
 ```
 tbutil [@cred] save db credentials [-help] [-advanced]
@@ -62,6 +80,8 @@ The command asks the following questions and presents some information to help y
     - 3=ssh tunnel for Classic
     - 4=ssh tunnel for XL
 - MySQL Service Port (default=3360)
+
+#### All credentials
 
 ```
 tbutil [@cred] save all credentials [-help] [-advanced]

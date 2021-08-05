@@ -1,10 +1,14 @@
 ## Welcome to the tbutil wiki!
 
+# General Info
+
+* [[common options|common-options]]
+* [[formatter scripts|formatter-scripts]]
+* [[filter scripts|filter-scripts]]
 # Built-in Sub-Commands
 
 * [[accept action|accept-action]]
 * [[cluster headroom|cluster-headroom]]
-* [[common options|common-options]]
 * [[create local user|create-local-user]]
 * [[create static group|create-static-group]]
 * [[crypt|crypt]]
@@ -36,8 +40,6 @@
 * [[export template|export-template]]
 * [[export topology definition|export-topology-definition]]
 * [[export user|export-user]]
-* [[filter scripts|filter-scripts]]
-* [[formatter scripts|formatter-scripts]]
 * [[get swagger|get-swagger]]
 * [[get|get]]
 * [[help|help]]
@@ -114,4 +116,3 @@
 * [[version|version]]
 * [[wasted storage|wasted-storage]]
 * [[what|what]]
-
