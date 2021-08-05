@@ -1,5 +1,7 @@
 # list scenarios
 
+**Usage:**
+
 ```
 tbutil [{cred}] list [all] scenarios [-l|-j|-s ..|-y|-x ..] [-columns ..]
 ```

@@ -1,4 +1,4 @@
-# delete policy
+# delete policy, delete policies
 
 **Usage:**
 

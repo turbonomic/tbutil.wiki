@@ -1,4 +1,4 @@
-# export topology definitions
+# export topology definition, export topology definitions
 
 **Usage:**
 

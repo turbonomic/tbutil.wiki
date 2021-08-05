@@ -1,4 +1,4 @@
-# import policy
+# import policy, import policies
 
 **Usage:**
 

@@ -1,5 +1,7 @@
 # list actions
 
+**Usage:**
+
 ```
 tbutil [{cred}] list actions [-help] [-l|-j|-s ..|-y|-x ..] [-f ..] [-columns ..] [-filter {expr}] [-jsfilter ..] [-risks] [-details] [{[environment_type:]entity_id}]
 ```

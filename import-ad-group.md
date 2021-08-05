@@ -1,4 +1,4 @@
-# import ad groups
+# import ad group, import ad groups
 
 **Usage:**
 

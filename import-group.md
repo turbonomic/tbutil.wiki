@@ -1,4 +1,4 @@
-# import group
+# import group, import groups
 
 **Usage:**
 

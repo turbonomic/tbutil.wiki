@@ -1,4 +1,4 @@
-### save credentials
+### save [iwo|db|ssh|all|local] credentials
 
 The 'save credentials' commands request the credential information from the user interactively and save it (by default) in the file '$HOME/.tbutilrc' against the credential_key specified on the command line (or '@default' if none was specified).
 

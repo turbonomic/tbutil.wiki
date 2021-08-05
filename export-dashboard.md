@@ -1,4 +1,4 @@
-# export dashboard
+# export dashboard, export dashboards
 
 **Usage:**
 

@@ -1,4 +1,4 @@
-# export template
+# export template, export templates
 
 **Usage:**
 

@@ -1,5 +1,7 @@
 # list accepted actions
 
+**Usage:**
+
 ```
 tbutil [{cred}] list accepted actions [-help] [-l|-j|-s ..|-y|-x ..] [-columns ..] [-filter {expr}] [-jsfilter ..] [-startTime {yyyy-mm-dd}] [-endTime {yyyy-mm-dd}] [{uuid}]
 ```

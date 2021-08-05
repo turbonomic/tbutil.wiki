@@ -1,4 +1,4 @@
-# export user
+# export user, export users
 
 **Usage:**
 

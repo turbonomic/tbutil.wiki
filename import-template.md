@@ -1,4 +1,4 @@
-# import template
+# import template, import templates
 
 **Usage:**
 

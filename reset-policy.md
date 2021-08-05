@@ -1,4 +1,4 @@
-# reset policy
+# reset automation policy, reset all automation policies
 
 **Usage:**
 

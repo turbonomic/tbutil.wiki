@@ -1,4 +1,4 @@
-# delete group
+# delete group, delete groups
 
 **Usage:**
 

@@ -1,4 +1,4 @@
-# export ad group
+# export ad group, export ad groups
 
 **Usage:**
 

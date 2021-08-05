@@ -1,4 +1,4 @@
-# export all policies
+# export policies
 
 **Usage:**
 

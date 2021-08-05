@@ -17,7 +17,7 @@ Before writing your script, you will probably want to see what the data in `tree
 1. Using the `-j` option on the command line instead of `-s`.
 2. Write a script to dump the `tree` object using the `printJson` JS function. The simplest form of such a script just needs to contain the single line: `printJson(tree)`.
 
-When formatter script finishes, it can use the JS `return` statement to indicate how the tool should exit. The actions taken depend on the data type returned, as follows..
+When the formatter script finishes, it can use the JS `return` statement to indicate how the tool should exit. The actions taken depend on the data type returned, as follows..
 
 | Type | Action |
 | ---- | ------ |

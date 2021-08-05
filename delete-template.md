@@ -1,4 +1,4 @@
-# delete template
+# delete template, delete custom templates
 
 **Usage:**
 
