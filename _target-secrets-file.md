@@ -96,28 +96,28 @@ This will return a long hexadecimal string. Now take this and add it to the secr
 
 Note that the "password" field has had a leading dollar added to it's name - this is how the software knows that the value is encrypted.
 
-The JSON file is read using the [GO-Lang](https://pkg.go.dev/text/template) template parser which allows you to use variables for repeated strings, if that would help. Here's an example of what that could look like..
+The JSON file is read using the [GO-Lang template parser](https://pkg.go.dev/text/template) which allows you to use variables for repeated strings, if that would help. Here's an example of what that could look like..
 
 ```json
-
-
-
+{{ $vcPass := "very secret indeed" }}
+{{ $hvPass := "rather hard to guess" }}
+{{ $domain := "example.com" }}
 {
     "Hypervisor": {
         "Hyper-V": {
-            "hp-cluster.example.com": {
-                "password": "rather hard to guess"
+            "hp-cluster.{{ $domain }}": {
+                "password": "{{ $hvPass }}"
             },
-            "hpv0001.example.com": {
-                "password": "rather hard to guess"
+            "hpv0001.{{ $domain }}": {
+                "password": "{{ $hvPass }}"
             }
         },
         "vCenter": {
-            "vsphere1.example.com": {
-                "password": "very secret indeed"
+            "vsphere1.{{ $domain }}": {
+                "password": "{{ $vcPass }}"
             },
-            "vsphere2.example.com": {
-                "password": "very secret indeed"
+            "vsphere2.{{ $domain }}": {
+                "password": "{{ $vcPass }}
             }
         }
     }
