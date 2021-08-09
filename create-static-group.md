@@ -1,20 +1,26 @@
 # create static group
 
+**Usage:**
+
+```bash
+tbutil [{cred}] create static group [-help] [-j] [-create|-edit] [-ignore-case] [-active-only] {name} {member_type} -u {member_id ...}|-f {uuids_file}|-F {names_file}
+```
+
 The "create static group" command can be called using one of three different syntaxes...
 
-```
+```bash
 tbutil [{cred}] create static group [-j] [-edit|-create] {name} {member_type} -u {member_id ...}
 ```
 
 or
 
-```
+```bash
 tbutil [{cred}] create static group [-j] [-edit|-create] {name} {member_type} -f {uuid_file}
 ```
 
 or
 
-```
+```bash
 tbutil [{cred}] create static group [-j] [-edit|-create] [-ignore-case] [-active-only] [-cache] {name} {member_type} -F {displayName_file}
 ```
 

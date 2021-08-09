@@ -1,9 +1,9 @@
-# validate target
+# rediscover target, validate target
 
 **Usage:**
 
 ```
-tbutil [{cred}] validate target [-by-name] {target_id_or_name} ...
+tbutil [{cred}] rediscover|validate target [-by-name] {target_id_or_name} ...
 ```
 
 **See also:**
@@ -14,4 +14,3 @@ tbutil [{cred}] validate target [-by-name] {target_id_or_name} ...
 "[[import targets|import-targets]]",
 "[[list targets|list-targets]]",
 "[[rediscover target|rediscover-target]]"
-
