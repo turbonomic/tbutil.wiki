@@ -1,6 +1,8 @@
 # Target secrets file.
 
-When exporting targets using tbutil's [[export targets|export-target]] or [[export from hot|export-from-hot]] commands, you have the option of specifying the name of a JSON from which target secrets (such as passwords) can be read. This page describes that file.
+When exporting targets using tbutil's [[export targets|export-target]] or [[export from hot|export-from-hot]] commands, you have the option of specifying the name of a JSON file from which target secrets (such as passwords) can be read. This page describes that file.
+
+## Target concepts
 
 In order to understand its format, we first need to understand some concepts..
 
@@ -11,9 +13,11 @@ Each target in Turbonomic is identified by a combination of three strings:
 
 Targets have zero or more "secrets" which have a name and a value. The names of the secrets for each possible target type are also shown by the "`tbutil list target types`" command.
 
-The target secrets file combines all these bits of information into a JSON object structure that is formatted as follows..
+## File format
 
-```json
+The target secrets file combines all these bits of information as a JSON object that is formatted as follows..
+
+```text
 {
     "category_name": {
         "type_name": {
@@ -27,7 +31,7 @@ The target secrets file combines all these bits of information into a JSON objec
 
 Here's small example that supplies the passwords and keys for seven targets..
 
-```json
+```text
 {
     "Applications and Databases": {
         "AppDynamics": {
@@ -69,19 +73,29 @@ Here's small example that supplies the passwords and keys for seven targets..
 
 ```
 
-If you wish to store the passwords in the file in an encrypted form, then prepend the secret name with a dollar sign and use the encypted value returned by the command "`tbutil crypt -encode PASSWORD-GOES-HERE`" as the value.
+You can use the following command to create a blank template copy of this file (with all the secrets as empty strings) for the exportable targets in your Turbonomic instance, ready for you to add the actual secret strings to..
+
+```bash
+tbutil create target secrets file > secretsFile.json
+```
+
+## Keeping the secrets secret.
+
+### The long-hand way
+
+If you wish to store the passwords in the file in an encrypted form, then prepend the secret's name with a dollar sign and use the encypted value returned by the command "`tbutil crypt -encode PASSWORD-GOES-HERE`" as the value.
 
 For example: for a vCenter target called "example.com" which has a password "betYouCantGuess" ..
 
-First, obtain the encrypted form of the password by running the command...
+You can obtain the encrypted form of the password by running the command...
 
 ```bash
 tbutil crypt -encode "betYouCantGuess"
 ```
 
-This will return a long hexadecimal string. Now take this and add it to the secrets JSON file like this...
+This will return a long hexadecimal string which should be placed in the JSON file, and the secret name ("password" in the example below) should have a dollar signed prepended to it, like this..
 
-```json
+```text
 {
     "Hypervisor": {
         "vCenter": {
@@ -94,11 +108,30 @@ This will return a long hexadecimal string. Now take this and add it to the secr
 
 ```
 
-Note that the "password" field has had a leading dollar added to it's name - this is how the software knows that the value is encrypted.
+The dollar at the sart of the name tells "tbutil" that what follows is an encrypted string.
+
+
+### An potentially easier way
+
+An easier alternative may be to populate the file with the secrets in clear text and then run `crypt target secrets` subcommand on the file, like this...
+
+```bash
+tbutil crypt target secrets secretsFile.json
+
+```
+
+This will encrypt any un-encrypted secrets that the file contains and write the updated version back.
+
+If you want to change a secret in the encrypted file, you can edit it to remove the leading dollar from the field concerned, write the clear-text password as the field value and then re-run the above command to encrypt it.
+
+Note: if you use the template syntax (see below) in the file, the `crypt target secrets` will parse the template and write the updated parsed output to the file. This means that the original template "{{ ... }}" constructs will no longer form part of the updated file although their expanded equivalents will be.
+
+
+## Template expansion
 
 The JSON file is read using the [GO-Lang template parser](https://pkg.go.dev/text/template) which allows you to use variables for repeated strings, if that would help. Here's an example of what that could look like..
 
-```json
+```text
 {{ $vcPass := "very secret indeed" }}
 {{ $hvPass := "rather hard to guess" }}
 {{ $domain := "example.com" }}

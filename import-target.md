@@ -3,7 +3,7 @@
 **Usage:**
 
 ```
-tbutil [{cred}] import target [-j] [-create|-edit] [-dry-run] [-ask-secrets] [-secret ..] [-retain-secrets] {file_name}
+tbutil [{cred}] import target [-j] [-create|-edit] [-ask-secrets] [-secret ..] [-retain-secrets] {file_name}
 tbutil [{cred}] import targets [-clean] {directory_name}
 ```
 

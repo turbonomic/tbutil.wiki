@@ -3,7 +3,7 @@
 **Usage:**
 
 ```
-tbutil [{cred}] import automation policies [-clean] {directory_name}
+tbutil [{cred}] import automation policies [-clean] [-disable-actions] {directory_name}
 tbutil [{cred}] import automation policy [-j] [-create|-edit] [-reset-defaults] {file_name}
 tbutil [{cred}] import placement policies [-clean] {directory_name}
 tbutil [{cred}] import placement policy [-j] [-create|-edit] {file_name}
@@ -16,6 +16,8 @@ The `-clean` flag causes all policies not listed in the directory to be deleted 
 The single versions of the commands import a single policy. `-create` or `-edit` can be used to mandate that the policy does not pre-exist (`-create`) or does (`-edit`).
 
 The `-reset-defaults` flag resets ALL fields in the policy to their default values before applying the subset of values specified in the import file.
+
+If `-disable-actions` is specified, then 
 
 
 **See also:**

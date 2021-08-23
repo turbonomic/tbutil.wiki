@@ -3,7 +3,7 @@
 **Usage:**
 
 ```
-tbutil [{cred}] import dashboard [-create|-edit] [-dry-run] [-to-db] {file_name}
+tbutil [{cred}] import dashboard [-create|-edit] [-to-db] {file_name}
 tbutil [{cred}] import dashboards [-clean] [-to-db] {directory_name}
 ```
 

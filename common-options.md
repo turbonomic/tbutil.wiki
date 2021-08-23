@@ -32,7 +32,6 @@ The "import" commands typically take one or more of ..
 | ------ | ------- |
 | `-create` | the imported item will be created (it must NOT already exist). |
 | `-edit` | the imported item will be updated (it MUST already exist).
-| `-dry-run` | the command should take all it's actions EXCEPT for final step of making the actual change. This can be useful for testing purposes. |
 
 If neither `-create` nor `-edit` are specified then the user will be created if it doesnt exist, or editted if it does - as appropriate.
 
