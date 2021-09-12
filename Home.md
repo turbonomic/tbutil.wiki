@@ -1,19 +1,32 @@
 # **TbUtil 2.0i - Wiki Home Page**
 
-Date: Sun 12 Sep 08:24:51 BST 2021
+Date: Sun 12 Sep 09:02:48 BST 2021
 
 Welcome to the TbUtil documentation wiki.
 
-1. [Introduction to TbUtil](README)
-1. [TbUtil sub commands](SubCommands)
-1. TbUtil pre-packaged feature PODs
-  1. Pod Flavours
-    1. Base POD
-    1. [Action Script foundation](K8S/ACTIONSCRIPTS)
-    1. [ChromeDP](K8S/CHOMEDP) - take UI screen shots from the command shell.
-    1. [Flexera Integration](K8S/FLEXERA)
-    1. [Hot-Warm backup](K8S/HOTWARM)
-    1. Full Pod (all features combined into one)
-  1. [Pod installation instructions](K8S/INSTALL)
-  1. [Internals of the TbUtil Pods](K8S/INTERNALS)
-1. [Quick install instructions](QUICK-INSTALL)
+* [Introduction to TbUtil](README)
+* [Quick install instructions](QUICK-INSTALL) - when **not** using a pre-packaged Pod.
+* [TbUtil sub commands](SubCommands)
+* TbUtil pre-packaged Pods
+  * Pod Flavours
+    * Base Pod (TbUtil with no additional features or plugins).
+    * [Action Script foundation](K8S-ACTIONSCRIPTS).
+    * [ChromeDP](K8S-CHOMEDP) - take UI screen shots from the command shell.
+    * [Flexera Integration](K8S-FLEXERA).
+    * [Hot-Warm backup](K8S-HOTWARM).
+    * Full Pod (all feature pods combined into one).
+  * [Pod installation instructions](K8S-INSTALL)
+  * [Internals of the TbUtil Pods](K8S-INTERNALS)
+* Plug-Ins that provide access to third party APIs or file types for TbUtil scripts.
+   * [API V1 plugin](apiv1-plugin)
+   * [ArangoDB plugin](arangodb-plugin)
+   * [ChromeDP Plugin](chromedp-plugin)
+   * [EXCEL plugin](excel-plugin)
+   * [Kafka plugin](kafka-plugin)
+   * [MySQL Plugin](mysql-plugin)
+   * [PDF Plugin](pdf-plugin)
+   * [SMTP Plugin](smtp-plugin)
+   * [SqLite3 Plugin](sqlite3-plugin)
+   * [SYS Plugin](sys-plugin)
+   * [vCenter plugin](vcenter-plugin)
+   * [XML Plugin](xml-plugin)
