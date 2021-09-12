@@ -1,12 +1,10 @@
 # TBUtil 2.0i Quick Install Guide.
 
-*Last updated: 1 Jun 2021*
+*Last updated: 12 Sep 2021*
 
 ## Installing from downloaded zip file.
 
-Download the correct zip file for your platform from ..
-
-`https://github.com/turbonomic/tbutil/blob/v2.0i/docs/release.md`
+[Click here to download the correct zip file for your platform](ZIP-DOWNLOAD).
 
 Once downloaded, un-zip the file into a directory of your choice. For example (for version 2.0i, Linux)...
 
