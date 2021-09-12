@@ -1,6 +1,6 @@
 # **TbUtil 2.0i - Wiki Home Page**
 
-Date: Sun 12 Sep 09:02:48 BST 2021
+Date: Sun 12 Sep 09:13:17 BST 2021
 
 Welcome to the TbUtil documentation wiki.
 
@@ -11,7 +11,7 @@ Welcome to the TbUtil documentation wiki.
   * Pod Flavours
     * Base Pod (TbUtil with no additional features or plugins).
     * [Action Script foundation](K8S-ACTIONSCRIPTS).
-    * [ChromeDP](K8S-CHOMEDP) - take UI screen shots from the command shell.
+    * [ChromeDP](K8S-CHROMEDP) - take UI screen shots from the command shell.
     * [Flexera Integration](K8S-FLEXERA).
     * [Hot-Warm backup](K8S-HOTWARM).
     * Full Pod (all feature pods combined into one).

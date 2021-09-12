@@ -15,13 +15,13 @@ The `tbutil` binaries installed in the container require an "issue key" file to 
 
 To obtain a key, please reach out to your Turbonomic field representative or support. They will supply you with a single line text file that includes your name or email address and the key string. Copy the supplied file to `/home/tbutil/.tbutilissue`.
 
-
+<!--
 ## OpenSource licenses
 
 TBUtil is built in the GO language from opensource components. Tbutil and the majority of its componets are licensed with the Apache License V2.0 (Jan 2004), but some use different licenses.
 
 The license files and source code (where the license mandates that it is provided) are available in the file `/licenses.zip` on all the container flavours. You can also browse them [here](../licenses).
-
+-->
 
 ## Container Structure
 

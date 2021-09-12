@@ -2,7 +2,7 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 10 Sep 2021 |
+| Date           | 12 Sep 2021 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil version | 2.0i |
 
@@ -125,7 +125,7 @@ If your requirements include the mirroring of dashboards, then a second copy of 
 
 ### Step 1: Install the pod(s)
 
-Install the container as a K8S pod onto the warm instance by following [these instructions](INSTALL.md) using the word "hotwarm" as the pod flavour.
+Install the container as a K8S pod onto the warm instance by following [these instructions](K8S-INSTALL) using the word "hotwarm" as the pod flavour.
 
 If your requirements including the mirroring of dashboards, then:
 * install the pod on the hot system as well, following the same instructions as above for the warm.
@@ -181,7 +181,7 @@ In addition to these common settings, the following advanced options are availab
 
 *Note#1: If you are cloning dashboards (and hence have a copy of the pod installed on the hot instance) then the JS code file and any files it refers to need to be stored on the file system of the HOT instance - ideally in the persistent volume. If you are not cloning dashboards then these files should live on the WARM instance.*
 
-*Note#2: The format of the required file is described in [here](https://github.com/turbonomic/tbutil/wiki/_target-secrets-file)*
+*Note#2: The format of the required file is described in [here](_target-secrets-file)*
 
 The configuration file also contains a section called "unsafe" that includes options that should NOT normally be set to true. In some rare cases you may consider turning them on, however we suggest that you seek advise from Turbonomic's professional services team first.
 
