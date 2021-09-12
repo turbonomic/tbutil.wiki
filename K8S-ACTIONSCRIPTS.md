@@ -39,7 +39,7 @@ The high-level steps are ..
 
 ## Installing the pod
 
-Install the container as a K8S pod by following [these instructions](INSTALL.md) using the word "actionscripts" as the pod flavour.
+Install the container as a K8S pod by following [these instructions](K8S-INSTALL) using the word "actionscripts" as the pod flavour.
 
 Once installed, you can set up the scripts and then register the script server with Turbonomic.
 
