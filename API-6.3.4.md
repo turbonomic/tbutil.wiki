@@ -1,7 +1,9 @@
 # REST API Reference (For Turbonomic 6.3.4)
 
 
-Date: Tue, 03 Aug 2021 23:08:18 BST
+Date: Mon, 13 Sep 2021 10:43:43 BST
+
+This page has been auto-generated from the Swagger file.
 
 ## AddFavoriteScopes
 
@@ -5538,7 +5540,7 @@ Model to describe an Action
 | `createTime` | string | No | Creation time | - |
 | `currentEntity` | [ServiceEntityApiDTO](#serviceentityapidto) | No | Current entity, e.g. in a move | - |
 | `currentLocation` | [BaseApiDTO](#baseapidto) | No | The region (DataCenter) where the current service entity is in, this is for migrating to cloud actions | - |
-| `currentValue` | string | No | Current value, e.g. in  resize | - |
+| `currentValue` | string | No | Current value, e.g. in resize | - |
 | `details` | string | No | Description details | - |
 | `displayName` | string | No | - | - |
 | `importance` | number | No | Numeric value that describe the priority | - |
@@ -6985,7 +6987,7 @@ Model to describe a Target. Targets are used to discover the components to creat
 | `lastValidated` | string | No | Date of the last validation | - |
 | `links` | [Link](#link)[] | No | - | - |
 | `status` | string | No | Description of the status of the most recent Validation Operation. | - |
-| `type` | string | Yes | Probe type. Turbonomic ships with the following probe types:  AppDynamics, Dynatrace, Arista, AWS, Azure, Cisco APIC, Cisco HyperFlex, Cisco UCS Central, Cisco UCS Director, Cisco UCS Manager, CloudFoundry, CloudStack, Dell Compellent, Docker, EMC ScaleIO, EMC VMAX, EMC VNX, EMC VPLEX, EMC XtremIO, Hitachi Data Systems, HP OneView, HPE 3PAR, Hyper-V, IBM PowerVM, JBoss, JVM, MSExchange, MySQL, NetApp, NetFlow, NetScaler, Nutanix, OpenStack, Oracle, Pivotal Ops Manager, Pure, Red Hat Virtualization Manager, sFlow, SNMP, SoftLayer, SQLServer, Tetration, Tomcat, vCenter, vCloudDirector, VMM, WebLogic, WebSphere, WMI, XenServer,  | - |
+| `type` | string | Yes | Probe type. Turbonomic ships with the following probe types: AppDynamics, Dynatrace, Arista, AWS, Azure, Cisco APIC, Cisco HyperFlex, Cisco UCS Central, Cisco UCS Director, Cisco UCS Manager, CloudFoundry, CloudStack, Dell Compellent, Docker, EMC ScaleIO, EMC VMAX, EMC VNX, EMC VPLEX, EMC XtremIO, Hitachi Data Systems, HP OneView, HPE 3PAR, Hyper-V, IBM PowerVM, JBoss, JVM, MSExchange, MySQL, NetApp, NetFlow, NetScaler, Nutanix, OpenStack, Oracle, Pivotal Ops Manager, Pure, Red Hat Virtualization Manager, sFlow, SNMP, SoftLayer, SQLServer, Tetration, Tomcat, vCenter, vCloudDirector, VMM, WebLogic, WebSphere, WMI, XenServer,  | - |
 | `uuid` | string | No | - | - |
 
 ## TemplateApiDTO
@@ -7025,7 +7027,7 @@ Model to describe a Template: contains the resources used to Deploy a VM or to A
 | `className` | string | No | className | Container, PhysicalMachine, Storage, VirtualMachine |
 | `cmdWithArgs` | string | No | Command with Arguments, used for Container templates | - |
 | `computeResources` | [ResourceApiDTO](#resourceapidto)[] | No | Compute resources: Number of CPU, CPU speed, Memory size, ... | - |
-| `cpuModel` | string | No | The model of the CPU in the Physical Machine.  This is separate from the model of the entire Physical Machine. For example: Intel Xeon Gold 6130 vs. AMD Opteron 6166 HE | - |
+| `cpuModel` | string | No | The model of the CPU in the Physical Machine. This is separate from the model of the entire Physical Machine. For example: Intel Xeon Gold 6130 vs. AMD Opteron 6166 HE | - |
 | `deploymentProfileId` | string | No | Ids of the Deployment Profiles associated with this Template | - |
 | `description` | string | No | Description | - |
 | `displayName` | string | No | Name of the template | - |

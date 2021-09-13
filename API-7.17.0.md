@@ -1,7 +1,9 @@
 # REST API Reference (For Turbonomic 7.17.0)
 
 
-Date: Tue, 03 Aug 2021 23:12:33 BST
+Date: Mon, 13 Sep 2021 10:47:15 BST
+
+This page has been auto-generated from the Swagger file.
 
 ## AddFavoriteScopes
 
@@ -6157,7 +6159,7 @@ Model to describe an Action
 | `createTime` | string | No | Creation time | - |
 | `currentEntity` | [ServiceEntityApiDTO](#serviceentityapidto) | No | Current entity, e.g. in a move | - |
 | `currentLocation` | [BaseApiDTO](#baseapidto) | No | The region (DataCenter) where the current service entity is in, this is for migrating to cloud actions | - |
-| `currentValue` | string | No | Current value, e.g. in  resize | - |
+| `currentValue` | string | No | Current value, e.g. in resize | - |
 | `details` | string | No | Description details | - |
 | `displayName` | string | No | - | - |
 | `externalActionName` | string | No | The name under which this action appears in the 3rd-party software - external approval backend | - |
@@ -6364,6 +6366,8 @@ Model to describe relationship between a business unit and its related rate card
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `sessions` | [BusinessUserSessionApiDTO](#businessusersessionapidto)[] | No | Information about sessions to entities (VM or other) established by this BusinessUser. | - |
 
 ## BusinessUserSessionApiDTO
 
@@ -6390,6 +6394,21 @@ Session information for a connection established by BusinessUser to an entity (V
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `architecture` | string | No | If the entity is an AWS VM, this field will be populated by a value describing what is the architecture of the VM.If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | 32-bit, 64-bit |
+| `billingType` | string | No | The Cloud Billing type | - |
+| `businessAccount` | [BaseApiDTO](#baseapidto) | No | The BusinessAccount of the cloud entity | - |
+| `enaActive` | string | No | Whether ENA is active. If the entity is an AWS VM, this field will be populated by a value describing whether ENA is currently in use or not. If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | Active, Inactive |
+| `enhancedNetworking` | string | No | The type of Enhanced Networking supported. If the entity is an AWS VM, this field will be populated by a value describing what kind of enhanced networking, if any, the VM is currently using. If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | ENA, NONE |
+| `nvme` | string | No | NVMe driver support. If the entity is an AWS VM, this field will be true if NVMe driver installed. If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | Installed, Not installed |
+| `region` | [BaseApiDTO](#baseapidto) | No | The region of the cloud entity | - |
+| `resourceGroup` | [BaseApiDTO](#baseapidto) | No | The ResourceGroup of the cloud entity | - |
+| `riCoverage` | [StatApiDTO](#statapidto) | No | Used value stores VM coupons in use, capacity stores coupon capacity | - |
+| `riCoveragePercentage` | number | No | The RI coverage percentage | - |
+| `template` | [BaseApiDTO](#baseapidto) | No | The template used to generate the entity | - |
+| `tier` | string | No | The Tier of the storage | - |
+| `virtualizationType` | string | No | The virtualization type. If the entity is an AWS VM, this field will be populated by a value describing what kind of virtualization type, if any, the VM is currently using. If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | HVM, PVM |
+| `zone` | [BaseApiDTO](#baseapidto) | No | The zone of the cloud entity | - |
 
 ## CloudServicePriceAdjustmentApiDTO
 
@@ -6491,6 +6510,10 @@ Generic model used to describe a search criteria option
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `dbEdition` | string | No | The Database edition | - |
+| `dbEngine` | string | No | The Database engine | - |
+| `dbVersion` | string | No | The Database engine version | - |
 
 ## DemandEntityInfoDTO
 
@@ -6627,6 +6650,15 @@ Deployment Profile Target properties
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `assignmentType` | string | No | Whether the same clone is assigned each time when user logs back in | DYNAMIC, PERSISTENT |
+| `cloneType` | string | No | Type of a clone provided by the DesktopPool | FULL, INSTANT, LINKED |
+| `getvCenterClusterName` | string | No | Name of the vCenter cluster that this DesktopPool draws resources from. | - |
+| `masterTemplateUuid` | string | No | UUID of a master template that is used to create clones. Only one of master VM and master template can be set. | - |
+| `masterVirtualMachineSnapshot` | string | No | Name of the snapshot of a master virtual machine that is used to create clones. | - |
+| `masterVirtualMachineUuid` | string | No | UUID of a master virtual machine that is used to create clones. Only one of master VM and master template can be set. | - |
+| `provisionType` | string | No | How clones are provisioned in the DesktopPool | ON_DEMAND, UPFRONT |
+| `vendorId` | string | No | Vendor Identifier for the DesktopPool. | - |
 
 ## EntityActionsApiDTO
 
@@ -6873,6 +6905,11 @@ Model to describe a Market
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `displayName` | string | No | DisplayName of the masterImage used to create new VMs | - |
+| `mem` | number | No | The amount of Mem allocated to each VM generated from the master image | - |
+| `numVcpus` | integer | No | The number of vCPUs allocated to each VM generated from the master image | - |
+| `storage` | number | No | The amount of Storage allocated to each VM generated from the master image | - |
 
 ## MaxUtilizationApiDTO
 
@@ -6908,6 +6945,7 @@ Deployment Profile provider parameters
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ActionDetailsApiDTO](#actiondetailsapidto) | - | - | - |
 
 ## NotificationSettingItemApiDTO
 
@@ -7023,6 +7061,8 @@ Model to describe a plan destination. A plan destination is an external destinat
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `processorPools` | string[] | No | - | - |
 
 ## PolicyApiDTO
 
@@ -7079,6 +7119,9 @@ Model to describe a Port Channel
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `portChannels` | [PortChannelApiDTO](#portchannelapidto)[] | No | Port Channels | - |
+| `ports` | [StatApiDTO](#statapidto)[] | No | Independent ports | - |
 
 ## PriceAdjustmentDTO
 
@@ -7140,6 +7183,8 @@ Model to describe a name/value pair for probe properties.
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ActionDetailsApiDTO](#actiondetailsapidto) | - | - | - |
+| `subType` | string | No | - | - |
 
 ## RangeApiDTO
 
@@ -7750,6 +7795,25 @@ Model to describe a single statistic, e.g. the CPU of a PM Group
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `altName` | string | No | Alternative Name  | - |
+| `deviceId` | string | No | Device ID | - |
+| `deviceName` | string | No | Device Name | - |
+| `displayName` | string | No | Display Name | - |
+| `externalNames` | string[] | No | External Names | - |
+| `getvSeriesDiskCount` | integer | No | VSeries Disk Count | - |
+| `getvSeriesDiskIOPSCapacity` | number | No | VSeries Disk IOPS Capacity | - |
+| `name` | string | No | Name | - |
+| `productName` | string | No | Product Name | - |
+| `productType` | string | No | Product Type | - |
+| `rpm10KDiskCount` | integer | No | RPM 10K Disk Count | - |
+| `rpm10KDiskIOPSCapacity` | number | No | RPM 10K Disk IOPS Capacity | - |
+| `rpm15KDiskCount` | integer | No | RPM 15K Disk Count | - |
+| `rpm15KDiskIOPSCapacity` | number | No | RPM 15K Disk IOPS Capacity | - |
+| `rpm7200DiskCount` | integer | No | RPM 7200 Disk Count | - |
+| `rpm7200DiskIOPSCapacity` | number | No | RPM 7200 Disk IOPS Capacity | - |
+| `ssdDiskCount` | integer | No | SSD Disk Count | - |
+| `ssdDiskIOPSCapacity` | number | No | SSD Disk IOPS Capacity | - |
 
 ## SupplychainApiDTO
 
@@ -7829,7 +7893,7 @@ Model to describe a Target. Targets are used to discover the components to creat
 | `patchedTargets` | [PatchedTargetDataApiDTO](#patchedtargetdataapidto)[] | No | Targets patched by this target | - |
 | `readonly` | boolean | No | Whether target is readonly | - |
 | `status` | string | No | Description of the status of the most recent Validation Operation. | - |
-| `type` | string | Yes | Probe type. Turbonomic ships with the following probe types:  AppDynamics, Dynatrace, Arista, AWS, Azure, Cisco APIC, Cisco HyperFlex, Cisco UCS Central, Cisco UCS Director, Cisco UCS Manager, CloudFoundry, CloudStack, Dell Compellent, Docker, EMC ScaleIO, EMC VMAX, EMC VNX, EMC VPLEX, EMC XtremIO, Hitachi Data Systems, HP OneView, HPE 3PAR, Hyper-V, IBM PowerVM, JBoss, JVM, MSExchange, MySQL, NetApp, NetFlow, NetScaler, Nutanix, OpenStack, Oracle, Pivotal Ops Manager, Pure, Red Hat Virtualization Manager, sFlow, SNMP, SoftLayer, SQLServer, Tetration, Tomcat, vCenter, vCloudDirector, VMM, WebLogic, WebSphere, WMI, XenServer,  | - |
+| `type` | string | Yes | Probe type. Turbonomic ships with the following probe types: AppDynamics, Dynatrace, Arista, AWS, Azure, Cisco APIC, Cisco HyperFlex, Cisco UCS Central, Cisco UCS Director, Cisco UCS Manager, CloudFoundry, CloudStack, Dell Compellent, Docker, EMC ScaleIO, EMC VMAX, EMC VNX, EMC VPLEX, EMC XtremIO, Hitachi Data Systems, HP OneView, HPE 3PAR, Hyper-V, IBM PowerVM, JBoss, JVM, MSExchange, MySQL, NetApp, NetFlow, NetScaler, Nutanix, OpenStack, Oracle, Pivotal Ops Manager, Pure, Red Hat Virtualization Manager, sFlow, SNMP, SoftLayer, SQLServer, Tetration, Tomcat, vCenter, vCloudDirector, VMM, WebLogic, WebSphere, WMI, XenServer,  | - |
 | `uuid` | string | No | - | - |
 
 ## TemplateApiDTO
@@ -7870,7 +7934,7 @@ Model to describe a Template: contains the resources used to Deploy a VM or to A
 | `className` | string | No | className | Container, PhysicalMachine, Storage, VirtualMachine |
 | `cmdWithArgs` | string | No | Command with Arguments, used for Container templates | - |
 | `computeResources` | [ResourceApiDTO](#resourceapidto)[] | No | Compute resources: Number of CPU, CPU speed, Memory size, ... | - |
-| `cpuModel` | string | No | The model of the CPU in the Physical Machine.  This is separate from the model of the entire Physical Machine. For example: Intel Xeon Gold 6130 vs. AMD Opteron 6166 HE | - |
+| `cpuModel` | string | No | The model of the CPU in the Physical Machine. This is separate from the model of the entire Physical Machine. For example: Intel Xeon Gold 6130 vs. AMD Opteron 6166 HE | - |
 | `deploymentProfileId` | string | No | Ids of the Deployment Profiles associated with this Template | - |
 | `description` | string | No | Description | - |
 | `displayName` | string | No | Name of the template | - |
@@ -7977,11 +8041,22 @@ Model to describe a Virtual Disk
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `virtualDisks` | [VirtualDiskApiDTO](#virtualdiskapidto)[] | No | List of Virtual Disks | - |
 
 ## VMEntityAspectApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `ahublicense` | boolean | No | - | - |
+| `connectedNetworks` | [BaseApiDTO](#baseapidto)[] | No | The connected Networks | - |
+| `ebsOptimized` | boolean | No | EBS Optimized | - |
+| `ip` | string[] | No | The IP address. Can be IPv4 or IPv6 | - |
+| `numVCPUs` | integer | No | Number of VCPUs | - |
+| `os` | string | No | The operating system type | LINUX, LINUX_SQL_SERVER_ENTERPRISE, LINUX_SQL_STANDARD, LINUX_SQL_WEB, RHEL, SUSE, UNKNOWN, WINDOWS, WINDOWS_SQL_SERVER_ENTERPRISE, WINDOWS_SQL_STANDARD, WINDOWS_SQL_WEB |
+| `processorPoolName` | string | No | Processor Pool | - |
+| `sessions` | [BusinessUserSessionApiDTO](#businessusersessionapidto)[] | No | Information about sessions established by a BusinessUser to this VirtualMachine. | - |
 
 ## WidgetApiDTO
 

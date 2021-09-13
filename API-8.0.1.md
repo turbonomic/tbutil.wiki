@@ -1,7 +1,9 @@
 # REST API Reference (For Turbonomic 8.0.1)
 
 
-Date: Tue, 03 Aug 2021 23:14:58 BST
+Date: Mon, 13 Sep 2021 10:49:22 BST
+
+This page has been auto-generated from the Swagger file.
 
 ## AddClassicTarget
 
@@ -3607,7 +3609,7 @@ Options ...
 
 | Option | Required? | Type | Description | Values |
 |--------|-----------|------|-------------|--------|
-| **account_filter_type** | No | string | Filter type that drives the RI filtering for  for Account Scopes | PURCHASED_BY, USED_AND_PURCHASED_BY, USED_BY |
+| **account_filter_type** | No | string | Filter type that drives the RI filtering for for Account Scopes | PURCHASED_BY, USED_AND_PURCHASED_BY, USED_BY |
 | **include_all_usable** | No | boolean | Include All Potentially Usable RIs in the Current Scope- Relevant for Account Scopes | - |
 | **scope** | No | string | Scope Uuid | - |
 
@@ -5453,11 +5455,19 @@ Model to describe an add change in the scenario
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldApiDTO](#fieldapidto) | - | - | - |
+| `aggregation` | string | No | The type of aggregation. | AVERAGE, TOTAL |
+| `commodityAttribute` | string | No | The commodity attribute. | CAPACITY, CURRENT_UTILIZATION, PEAK, PERCENTILE_HISTORICAL_UTILIZATION, USED, WEIGHTED_HISTORICAL_UTILIZATION |
+| `commodityType` | string | No | The commodity name. | ACCESS, ACTION_PERMIT, ACTIVE_SESSIONS, APPLICATION, BALLOONING, BICLIQUE, BUFFER_COMMODITY, BURST_BALANCE, CLUSTER, COLLECTION_TIME, CONNECTION, COOLING, COUPON, CPU, CPU_ALLOCATION, CPU_PROVISIONED, CPU_REQUEST_ALLOCATION, CROSS_CLOUD_MOVE_SVC, CROSS_CLUSTER_MOVE_SVC, DATACENTER, DATASTORE, DB_CACHE_HIT_RATE, DB_MEM, DESIRED_COUPON, DISK_ARRAY_ACCESS, DRS_SEGMENTATION, DSPM_ACCESS, EXTENT, FLOW, FLOW_ALLOCATION, HA_COMMODITY, HEAP, HOST_LUN_ACCESS, HOT_STORAGE, IMAGE_CPU, IMAGE_MEM, IMAGE_STORAGE, INSTANCE_DISK_SIZE, INSTANCE_DISK_TYPE, IO_THROUGHPUT, LICENSE_ACCESS, LICENSE_COMMODITY, MEM, MEM_ALLOCATION, MEM_PROVISIONED, MEM_REQUEST_ALLOCATION, MOVE, NETWORK, NETWORK_INTERFACE_COUNT, NETWORK_POLICY, NET_THROUGHPUT, NUMBER_CONSUMERS, NUMBER_CONSUMERS_PM, NUMBER_CONSUMERS_STORAGE, NUM_DISK, NUM_VCORE, POOL_CPU, POOL_MEM, POOL_STORAGE, PORT_CHANNEL, POWER, PROCESSING_UNITS, Q16_VCPU, Q1_VCPU, Q2_VCPU, Q32_VCPU, Q3_VCPU, Q4_VCPU, Q5_VCPU, Q64_VCPU, Q6_VCPU, Q7_VCPU, Q8_VCPU, QN_VCPU, RESPONSE_TIME, RIGHT_SIZE_DOWN, RIGHT_SIZE_SVC, RIGHT_SIZE_UP, SAME_CLUSTER_MOVE_SVC, SEGMENTATION, SERVICE_LEVEL_CLUSTER, SLA_COMMODITY, SOFTWARE_LICENSE_COMMODITY, SPACE, STORAGE, STORAGE_ACCESS, STORAGE_ALLOCATION, STORAGE_AMOUNT, STORAGE_CLUSTER, STORAGE_LATENCY, STORAGE_PROVISIONED, SWAPPING, TEMPLATE_ACCESS, TENANCY_ACCESS, THREADS, TRANSACTION, TRANSACTION_LOG, UNKNOWN, VAPP_ACCESS, VCPU, VCPU_LIMIT_QUOTA, VCPU_REQUEST, VCPU_REQUEST_QUOTA, VDC, VMEM, VMEM_LIMIT_QUOTA, VMEM_REQUEST, VMEM_REQUEST_QUOTA, VMPM_ACCESS, VSTORAGE, ZONE |
 
 ## AutomatedEntityDefinitionData
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [IEntityDefinitionData](#ientitydefinitiondata) | - | - | - |
+| `entityType` | string | No | Connected entity type | ApplicationComponent, BusinessTransaction, Container, ContainerPod, DatabaseServer, Service, VirtualMachine |
+| `generationAndConnectionAttribute` | [FilterApiDTO](#filterapidto) | No | Defined criteria of connected entities | - |
+| `namePrefix` | string | No | Naming prefix for automated entity definition | - |
 
 ## BaseApiDTO
 
@@ -5486,11 +5496,15 @@ Base model to describe a Group.
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ConditionApiDTO](#conditionapidto) | - | - | - |
+| `value` | boolean | No | The value of the field must be equal to this boolean value | - |
 
 ## BooleanFieldValueApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldValueApiDTO](#fieldvalueapidto) | - | - | - |
+| `value` | boolean | No | The value. | - |
 
 ## BusinessUnitApiDTO
 
@@ -5560,6 +5574,8 @@ Model to describe relationship between a business unit and its related rate card
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `sessions` | [BusinessUserSessionApiDTO](#businessusersessionapidto)[] | No | Information about sessions to entities (VM or other) established by this BusinessUser. | - |
 
 ## BusinessUserSessionApiDTO
 
@@ -5586,11 +5602,34 @@ Session information for a connection established by BusinessUser to an entity (V
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `architecture` | string | No | If the entity is an AWS VM, this field will be populated by a value describing what is the architecture of the VM.If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | 32-bit, 64-bit |
+| `billingType` | string | No | The Cloud Billing type | - |
+| `businessAccount` | [BaseApiDTO](#baseapidto) | No | The BusinessAccount of the cloud entity | - |
+| `enaActive` | string | No | Whether ENA is active. If the entity is an AWS VM, this field will be populated by a value describing whether ENA is currently in use or not. If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | Active, Inactive |
+| `enhancedNetworking` | string | No | The type of Enhanced Networking supported. If the entity is an AWS VM, this field will be populated by a value describing what kind of enhanced networking, if any, the VM is currently using. If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | ENA, NONE |
+| `nvme` | string | No | NVMe driver support. If the entity is an AWS VM, this field will be true if NVMe driver installed. If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | Installed, Not installed |
+| `onDemandCost` | number | No | On-demand cost paid for workload per Hour (includes Compute and License on-demand costs) | - |
+| `region` | [BaseApiDTO](#baseapidto) | No | The region of the cloud entity | - |
+| `resourceGroup` | [BaseApiDTO](#baseapidto) | No | The ResourceGroup of the cloud entity | - |
+| `riCoverage` | [StatApiDTO](#statapidto) | No | Used value stores VM coupons in use, capacity stores coupon capacity | - |
+| `riCoveragePercentage` | number | No | The RI coverage percentage | - |
+| `template` | [BaseApiDTO](#baseapidto) | No | The template used to generate the entity | - |
+| `tier` | string | No | The Tier of the storage | - |
+| `virtualizationType` | string | No | The virtualization type. If the entity is an AWS VM, this field will be populated by a value describing what kind of virtualization type, if any, the VM is currently using. If the entity is not an AWS VM, this field is not relevant and will not be populated or displayed. | HVM, PVM |
+| `zone` | [BaseApiDTO](#baseapidto) | No | The zone of the cloud entity | - |
 
 ## CloudResizeActionDetailsApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ResizeActionDetailsApiDTO](#resizeactiondetailsapidto) | - | - | - |
+| `onDemandCostAfter` | number | No | - | - |
+| `onDemandCostBefore` | number | No | - | - |
+| `onDemandRateAfter` | number | No | - | - |
+| `onDemandRateBefore` | number | No | - | - |
+| `riCoverageAfter` | [StatApiDTO](#statapidto) | No | RI coupons used and capacity of the target entity after action | - |
+| `riCoverageBefore` | [StatApiDTO](#statapidto) | No | RI coupons used and capacity of the target entity before action | - |
 
 ## CloudServicePriceAdjustmentApiDTO
 
@@ -5628,6 +5667,9 @@ Cloud service + pricing model pair that is available for a business unit.
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldApiDTO](#fieldapidto) | - | - | - |
+| `commodityAttribute` | string | No | The commodity attribute. | CAPACITY, CURRENT_UTILIZATION, PEAK, PERCENTILE_HISTORICAL_UTILIZATION, USED, WEIGHTED_HISTORICAL_UTILIZATION |
+| `commodityType` | string | No | The commodity name. | ACCESS, ACTION_PERMIT, ACTIVE_SESSIONS, APPLICATION, BALLOONING, BICLIQUE, BUFFER_COMMODITY, BURST_BALANCE, CLUSTER, COLLECTION_TIME, CONNECTION, COOLING, COUPON, CPU, CPU_ALLOCATION, CPU_PROVISIONED, CPU_REQUEST_ALLOCATION, CROSS_CLOUD_MOVE_SVC, CROSS_CLUSTER_MOVE_SVC, DATACENTER, DATASTORE, DB_CACHE_HIT_RATE, DB_MEM, DESIRED_COUPON, DISK_ARRAY_ACCESS, DRS_SEGMENTATION, DSPM_ACCESS, EXTENT, FLOW, FLOW_ALLOCATION, HA_COMMODITY, HEAP, HOST_LUN_ACCESS, HOT_STORAGE, IMAGE_CPU, IMAGE_MEM, IMAGE_STORAGE, INSTANCE_DISK_SIZE, INSTANCE_DISK_TYPE, IO_THROUGHPUT, LICENSE_ACCESS, LICENSE_COMMODITY, MEM, MEM_ALLOCATION, MEM_PROVISIONED, MEM_REQUEST_ALLOCATION, MOVE, NETWORK, NETWORK_INTERFACE_COUNT, NETWORK_POLICY, NET_THROUGHPUT, NUMBER_CONSUMERS, NUMBER_CONSUMERS_PM, NUMBER_CONSUMERS_STORAGE, NUM_DISK, NUM_VCORE, POOL_CPU, POOL_MEM, POOL_STORAGE, PORT_CHANNEL, POWER, PROCESSING_UNITS, Q16_VCPU, Q1_VCPU, Q2_VCPU, Q32_VCPU, Q3_VCPU, Q4_VCPU, Q5_VCPU, Q64_VCPU, Q6_VCPU, Q7_VCPU, Q8_VCPU, QN_VCPU, RESPONSE_TIME, RIGHT_SIZE_DOWN, RIGHT_SIZE_SVC, RIGHT_SIZE_UP, SAME_CLUSTER_MOVE_SVC, SEGMENTATION, SERVICE_LEVEL_CLUSTER, SLA_COMMODITY, SOFTWARE_LICENSE_COMMODITY, SPACE, STORAGE, STORAGE_ACCESS, STORAGE_ALLOCATION, STORAGE_AMOUNT, STORAGE_CLUSTER, STORAGE_LATENCY, STORAGE_PROVISIONED, SWAPPING, TEMPLATE_ACCESS, TENANCY_ACCESS, THREADS, TRANSACTION, TRANSACTION_LOG, UNKNOWN, VAPP_ACCESS, VCPU, VCPU_LIMIT_QUOTA, VCPU_REQUEST, VCPU_REQUEST_QUOTA, VDC, VMEM, VMEM_LIMIT_QUOTA, VMEM_REQUEST, VMEM_REQUEST_QUOTA, VMPM_ACCESS, VSTORAGE, ZONE |
 
 ## ConditionApiDTO
 
@@ -5709,6 +5751,15 @@ Generic model used to describe a search criteria option
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `dbEdition` | string | No | The Database edition | - |
+| `dbEngine` | string | No | The Database engine | - |
+| `dbVersion` | string | No | The Database engine version | - |
+| `deploymentType` | string | No | The deployment type of the database engine | - |
+| `licenseModel` | string | No | The license model of the database engine | - |
+| `maxConcurrentSessions` | integer | No | Maximum concurrent sessions allowed for the DB | - |
+| `maxConcurrentWorkers` | integer | No | Maximum concurrent workers allowed for the DB | - |
+| `pricingModel` | string | No | Pricing Model followed by DB. | - |
 
 ## DemandEntityInfoDTO
 
@@ -5818,6 +5869,15 @@ Deployment Profile Target properties
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `assignmentType` | string | No | Whether the same clone is assigned each time when user logs back in | DYNAMIC, PERSISTENT |
+| `cloneType` | string | No | Type of a clone provided by the DesktopPool | FULL, INSTANT, LINKED |
+| `getvCenterClusterName` | string | No | Name of the vCenter cluster that this DesktopPool draws resources from. | - |
+| `masterTemplateUuid` | string | No | UUID of a master template that is used to create clones. Only one of master VM and master template can be set. | - |
+| `masterVirtualMachineSnapshot` | string | No | Name of the snapshot of a master virtual machine that is used to create clones. | - |
+| `masterVirtualMachineUuid` | string | No | UUID of a master virtual machine that is used to create clones. Only one of master VM and master template can be set. | - |
+| `provisionType` | string | No | How clones are provisioned in the DesktopPool | ON_DEMAND, UPFRONT |
+| `vendorId` | string | No | Vendor Identifier for the DesktopPool. | - |
 
 ## EntityActionsApiDTO
 
@@ -5896,6 +5956,8 @@ Basic informations of an entity + statistics
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldValueApiDTO](#fieldvalueapidto) | - | - | - |
+| `value` | string | No | The string representation of the value. | - |
 
 ## FieldApiDTO
 
@@ -6044,6 +6106,8 @@ Included RI/Coupon and related information in the scenario
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ConditionApiDTO](#conditionapidto) | - | - | - |
+| `value` | string[] | No | A set of strings. The value must belong to one of those. | - |
 
 ## InputFieldApiDTO
 
@@ -6054,11 +6118,8 @@ Basic informations of an entity
 | `allowedValues` | string[] | No | Potential values for this field. If nonempty, value must be one of the choices in the list. | - |
 | `className` | string | No | - | - |
 | `defaultValue` | string | No | Default value of the field | - |
-| `dependencyKey` | string | No | A key of a dependency account value field. If this value is not set, field is declared without any dependencies. If an annotated account value field has a dependency it means that it's presence is logically driven by the dependency field. 
- This field is expected to be available ONLY when field specified by {@code dependencyKey} has value {@code dependencyValue}. If this field is not available because of unmet dependency, this field will not be validated and stored in target configuration data. If a dependency for this field is unmet value of this field will be null | - |
-| `dependencyValue` | string | No | Value of a field of account values referenced by {@code dependencyKey} to enable (activate) the annotated field. Value is specified using a regular expression. Specifying just a string will also work correctly. 
-If a referenced account value field is a boolean field, only "true" or "false" are supported as values.
- If a referenced account value is an enumeration ({@code allowedValues} is specified) this value is only restricted to contain a subset of the allowed values united using a pipe {@code one|two|four}. | - |
+| `dependencyKey` | string | No | A key of a dependency account value field. If this value is not set, field is declared without any dependencies. If an annotated account value field has a dependency it means that it's presence is logically driven by the dependency field. This field is expected to be available ONLY when field specified by `dependencyKey` has value `dependencyValue`. If this field is not available because of unmet dependency, this field will not be validated and stored in target configuration data. If a dependency for this field is unmet value of this field will be null | - |
+| `dependencyValue` | string | No | Value of a field of account values referenced by `dependencyKey` to enable (activate) the annotated field. Value is specified using a regular expression. Specifying just a string will also work correctly. If a referenced account value field is a boolean field, only "true" or "false" are supported as values. If a referenced account value is an enumeration (`allowedValues` is specified) this value is only restricted to contain a subset of the allowed values united using a pipe {@code one|two|four}. | - |
 | `description` | string | No | Additional information about what the input to the field should be | - |
 | `displayName` | string | No | - | - |
 | `groupProperties` | array[] | No | Group scope structure, filled if this field represents group scope value | - |
@@ -6078,11 +6139,16 @@ If a referenced account value field is a boolean field, only "true" or "false" a
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ConditionApiDTO](#conditionapidto) | - | - | - |
+| `value` | integer | No | Value to compare against. | - |
 
 ## IntegerFieldValueApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldValueApiDTO](#fieldvalueapidto) | - | - | - |
+| `units` | string | No | Units of measurement. | - |
+| `value` | integer | No | The value. | - |
 
 ## LicenseApiDTO
 
@@ -6171,21 +6237,29 @@ Model to describe the component logging level
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [IManualConnectionsData](#imanualconnectionsdata) | - | - | - |
+| `dynamicConnectionCriteria` | [FilterApiDTO](#filterapidto)[] | No | Connection criteria to define dynamically connected entities. | - |
 
 ## ManualEntityDefinitionData
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [IEntityDefinitionData](#ientitydefinitiondata) | - | - | - |
+| `manualConnectionData` | map(IManualConnectionsData) | No | Entity connections set manually | - |
 
 ## ManualGroupConnections
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [IManualConnectionsData](#imanualconnectionsdata) | - | - | - |
+| `connectedGroup` | [BaseGroupApiDTO](#basegroupapidto) | No | Group for a connection. | - |
 
 ## ManualStaticConnections
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [IManualConnectionsData](#imanualconnectionsdata) | - | - | - |
+| `staticConnections` | string[] | No | Oids to be statically connected to the created entity | - |
 
 ## MarketApiDTO
 
@@ -6213,6 +6287,11 @@ Model to describe a Market
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `displayName` | string | No | DisplayName of the masterImage used to create new VMs | - |
+| `mem` | number | No | The amount of Mem allocated to each VM generated from the master image | - |
+| `numVcpus` | integer | No | The number of vCPUs allocated to each VM generated from the master image | - |
+| `storage` | number | No | The amount of Storage allocated to each VM generated from the master image | - |
 
 ## MaxUtilizationApiDTO
 
@@ -6224,12 +6303,16 @@ Model to describe a max utilization change in the scenario
 | `maxPercentage` | integer | No | Max utilization threshold percentage change | - |
 | `projectionDay` | integer | No | Projection day, indicate when to apply the change | - |
 | `selectedEntityType` | string | No | Type of entity to select in global scope configuration | - |
-| `target` | [BaseApiDTO](#baseapidto) | No | Target of the change, entity or group.  If empty, assumes global scope | - |
+| `target` | [BaseApiDTO](#baseapidto) | No | Target of the change, entity or group. If empty, assumes global scope | - |
 
 ## MemberFieldApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldApiDTO](#fieldapidto) | - | - | - |
+| `direct` | boolean | No | Whether this field refers to direct or indirect members (default = direct). | - |
+| `entityType` | string | No | Restricts the property to entities of this type. | Application, ApplicationComponent, ApplicationServer, AvailabilityZone, BusinessAccount, BusinessApplication, BusinessTransaction, BusinessUser, Chassis, CloudService, ComputeTier, Container, ContainerPod, ContainerSpec, DPod, DataCenter, Database, DatabaseServer, DatabaseServerTier, DatabaseTier, DesktopPool, DiskArray, HCIPhysicalMachine, HypervisorServer, IOModule, Internet, LoadBalancer, LogicalPool, Namespace, Network, PhysicalMachine, ProcessorPool, Region, ReservedInstance, Service, ServiceProvider, Storage, StorageController, StorageTier, Switch, Unknown, VPod, ViewPod, VirtualApplication, VirtualDataCenter, VirtualMachine, VirtualVolume, WorkloadController |
+| `property` | string | No | The property of interest. | COUNT |
 
 ## MigrateObjectApiDTO
 
@@ -6249,6 +6332,8 @@ Model to describe a replace change in the scenario
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldValueApiDTO](#fieldvalueapidto) | - | - | - |
+| `value` | string[] | No | The values associated with the field. | - |
 
 ## NameValueInputDTO
 
@@ -6263,16 +6348,22 @@ Deployment Profile provider parameters
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ActionDetailsApiDTO](#actiondetailsapidto) | - | - | - |
 
 ## NumberConditionApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ConditionApiDTO](#conditionapidto) | - | - | - |
+| `value` | number | No | Value to compare against. | - |
 
 ## NumberFieldValueApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldValueApiDTO](#fieldvalueapidto) | - | - | - |
+| `units` | string | No | Units of measurement. | - |
+| `value` | number | No | The value. | - |
 
 ## OrderByApiDTO
 
@@ -6406,6 +6497,11 @@ Model to describe Physical Machine's DiskGroup attributes
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `cpuModel` | string | No | The CPU model of the host | - |
+| `dedicatedFailoverHost` | boolean | No | If true, this host is a failover host. | - |
+| `diskGroups` | [PMDiskGroupAspectApiDTO](#pmdiskgroupaspectapidto)[] | No | Disk Groups | - |
+| `processorPools` | string[] | No | - | - |
 
 ## PolicyApiDTO
 
@@ -6423,7 +6519,7 @@ Model to describe a Workload policy, used to manage the entities in the Environm
 | `mergeGroups` | [BaseApiDTO](#baseapidto)[] | No | List of Groups to merge, used when type is MERGE | - |
 | `mergeType` | string | No | Type of Group that is merged, used only when type is MERGE | Cluster, DataCenter, DesktopPool, StorageCluster |
 | `name` | string | No | Name of the policy | - |
-| `providerEntityType` | string | No | The entity type for the provider. This property is only applicable when policy type is set to MUST_RUN_TOGETHER or MUST_NOT_RUN_TOGETHER. When policy type is set to MUST_RUN_TOGETHER or MUST_NOT_RUN_TOGETHER, this field  should be set with type of provider where members of consumer group must run or must not run together on it depending on the policy type. | Application, ApplicationComponent, ApplicationServer, AvailabilityZone, BusinessAccount, BusinessApplication, BusinessTransaction, BusinessUser, Chassis, CloudService, ComputeTier, Container, ContainerPod, ContainerSpec, DPod, DataCenter, Database, DatabaseServer, DatabaseServerTier, DatabaseTier, DesktopPool, DiskArray, HCIPhysicalMachine, HypervisorServer, IOModule, Internet, LoadBalancer, LogicalPool, Namespace, Network, PhysicalMachine, ProcessorPool, Region, ReservedInstance, Service, ServiceProvider, Storage, StorageController, StorageTier, Switch, Unknown, VPod, ViewPod, VirtualApplication, VirtualDataCenter, VirtualMachine, VirtualVolume, WorkloadController |
+| `providerEntityType` | string | No | The entity type for the provider. This property is only applicable when policy type is set to MUST_RUN_TOGETHER or MUST_NOT_RUN_TOGETHER. When policy type is set to MUST_RUN_TOGETHER or MUST_NOT_RUN_TOGETHER, this field should be set with type of provider where members of consumer group must run or must not run together on it depending on the policy type. | Application, ApplicationComponent, ApplicationServer, AvailabilityZone, BusinessAccount, BusinessApplication, BusinessTransaction, BusinessUser, Chassis, CloudService, ComputeTier, Container, ContainerPod, ContainerSpec, DPod, DataCenter, Database, DatabaseServer, DatabaseServerTier, DatabaseTier, DesktopPool, DiskArray, HCIPhysicalMachine, HypervisorServer, IOModule, Internet, LoadBalancer, LogicalPool, Namespace, Network, PhysicalMachine, ProcessorPool, Region, ReservedInstance, Service, ServiceProvider, Storage, StorageController, StorageTier, Switch, Unknown, VPod, ViewPod, VirtualApplication, VirtualDataCenter, VirtualMachine, VirtualVolume, WorkloadController |
 | `providerGroup` | [BaseApiDTO](#baseapidto) | No | Provider Group, used when type is any but MERGE | - |
 | `type` | string | Yes | Placement Policy Type | AT_MOST_N, AT_MOST_N_BOUND, BIND_TO_COMPLEMENTARY_GROUP, BIND_TO_GROUP, BIND_TO_GROUP_AND_LICENSE, MERGE, MUST_NOT_RUN_TOGETHER, MUST_RUN_TOGETHER |
 | `uuid` | string | No | - | - |
@@ -6464,6 +6560,9 @@ Model to describe a Port Channel
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `portChannels` | [PortChannelApiDTO](#portchannelapidto)[] | No | Port Channels | - |
+| `ports` | [StatApiDTO](#statapidto)[] | No | Independent ports | - |
 
 ## PriceAdjustmentDTO
 
@@ -6476,6 +6575,8 @@ Model to describe a Port Channel
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldApiDTO](#fieldapidto) | - | - | - |
+| `fieldName` | string | No | The name of the primitive field. | - |
 
 ## ProbeApiDTO
 
@@ -6540,6 +6641,8 @@ Model to describe Product Capability information.
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ActionDetailsApiDTO](#actiondetailsapidto) | - | - | - |
+| `subType` | string | No | - | - |
 
 ## PurchaseProfileDTO
 
@@ -6623,21 +6726,32 @@ Model to describe the Schedule for a Settings Policy
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `latitude` | number | No | The latitude of the region used along with longitude to determine physical location. | - |
+| `longitude` | number | No | The longitude of the region used along with latitude to determine physical location. | - |
+| `numWorkloads` | integer | No | Number of workloads (VMs, databases, etc.) in this region. | - |
 
 ## RelatedActionFieldApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldApiDTO](#fieldapidto) | - | - | - |
 
 ## RelatedEntityFieldApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldApiDTO](#fieldapidto) | - | - | - |
+| `property` | string | No | The related entity property of interest. | COUNT, NAMES |
+| `relatedEntityType` | string | No | The type of related entities of interest. | Application, ApplicationComponent, ApplicationServer, AvailabilityZone, BusinessAccount, BusinessApplication, BusinessTransaction, BusinessUser, Chassis, CloudService, ComputeTier, Container, ContainerPod, ContainerSpec, DPod, DataCenter, Database, DatabaseServer, DatabaseServerTier, DatabaseTier, DesktopPool, DiskArray, HCIPhysicalMachine, HypervisorServer, IOModule, Internet, LoadBalancer, LogicalPool, Namespace, Network, PhysicalMachine, ProcessorPool, Region, ReservedInstance, Service, ServiceProvider, Storage, StorageController, StorageTier, Switch, Unknown, VPod, ViewPod, VirtualApplication, VirtualDataCenter, VirtualMachine, VirtualVolume, WorkloadController |
 
 ## RelatedGroupFieldApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldApiDTO](#fieldapidto) | - | - | - |
+| `property` | string | No | The related group property of interest. | COUNT, NAMES |
+| `relatedGroupType` | string | No | The type of related groups of interest. | BillingFamily, Cluster, Group, Resource, StorageCluster, VMCluster |
 
 ## RelievePressureObjectApiDTO
 
@@ -6756,6 +6870,8 @@ Model to describe a Reserved Instance
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ActionDetailsApiDTO](#actiondetailsapidto) | - | - | - |
+| `subType` | string | No | - | - |
 
 ## ResourceApiDTO
 
@@ -6772,6 +6888,9 @@ Model to describe the Resources of a Template
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [SettingApiDTO](#settingapidto) | - | - | - |
+| `defaultValue` | [ReservedInstancePurchaseSettingsDTO](#reservedinstancepurchasesettingsdto) | No | Default value before any change | - |
+| `value` | [ReservedInstancePurchaseSettingsDTO](#reservedinstancepurchasesettingsdto) | No | Value of the RI Purchase Profiles of type ReservedInstancePurchaseSettingsDTO. | - |
 
 ## RoleApiDTO
 
@@ -6992,9 +7111,9 @@ Generic model to describe a Setting.  Sub types include StringSettingApiDTO and 
 | `sourceGroupName` | string | No | Source group name for setting value | - |
 | `sourceGroupUuid` | string | No | Source group uuid for setting value | - |
 | `uuid` | string | No | - | - |
-| `value` | object | Yes | Value of the setting.  Type indicated by the `valueObjectType` field.  The default type is `String` | - |
+| `value` | object | Yes | Value of the setting. Type indicated by the `valueObjectType` field. The default type is `String` | - |
 | `valueDisplayName` | string | No | Display Name of the Value, in case the value is a Template or another entity | - |
-| `valueObjectType` | string | No | The type of complex object values.  Defaults to 'String'. | ReservedInstancePurchaseSettingsDTO, String |
+| `valueObjectType` | string | No | The type of complex object values. Defaults to 'String'. | ReservedInstancePurchaseSettingsDTO, String |
 | `valueType` | string | No | Define the type of the value | BOOLEAN, NUMERIC, STRING |
 
 ## SettingApiDTOSerializable
@@ -7018,9 +7137,9 @@ Generic model to describe a Setting.  Sub types include StringSettingApiDTO and 
 | `sourceGroupName` | string | No | Source group name for setting value | - |
 | `sourceGroupUuid` | string | No | Source group uuid for setting value | - |
 | `uuid` | string | No | - | - |
-| `value` | object | Yes | Value of the setting.  Type indicated by the `valueObjectType` field.  The default type is `String` | - |
+| `value` | object | Yes | Value of the setting. Type indicated by the `valueObjectType` field. The default type is `String` | - |
 | `valueDisplayName` | string | No | Display Name of the Value, in case the value is a Template or another entity | - |
-| `valueObjectType` | string | No | The type of complex object values.  Defaults to 'String'. | ReservedInstancePurchaseSettingsDTO, String |
+| `valueObjectType` | string | No | The type of complex object values. Defaults to 'String'. | ReservedInstancePurchaseSettingsDTO, String |
 | `valueType` | string | No | Define the type of the value | BOOLEAN, NUMERIC, STRING |
 
 ## SettingApiDTOString
@@ -7044,9 +7163,9 @@ Generic model to describe a Setting.  Sub types include StringSettingApiDTO and 
 | `sourceGroupName` | string | No | Source group name for setting value | - |
 | `sourceGroupUuid` | string | No | Source group uuid for setting value | - |
 | `uuid` | string | No | - | - |
-| `value` | object | Yes | Value of the setting.  Type indicated by the `valueObjectType` field.  The default type is `String` | - |
+| `value` | object | Yes | Value of the setting. Type indicated by the `valueObjectType` field. The default type is `String` | - |
 | `valueDisplayName` | string | No | Display Name of the Value, in case the value is a Template or another entity | - |
-| `valueObjectType` | string | No | The type of complex object values.  Defaults to 'String'. | ReservedInstancePurchaseSettingsDTO, String |
+| `valueObjectType` | string | No | The type of complex object values. Defaults to 'String'. | ReservedInstancePurchaseSettingsDTO, String |
 | `valueType` | string | No | Define the type of the value | BOOLEAN, NUMERIC, STRING |
 
 ## SettingOptionApiDTO
@@ -7204,11 +7323,40 @@ Model to describe a single statistic, e.g. the CPU of a PM Group
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `altName` | string | No | Alternative Name  | - |
+| `deviceId` | string | No | Device ID | - |
+| `deviceName` | string | No | Device Name | - |
+| `displayName` | string | No | Display Name | - |
+| `externalNames` | string[] | No | External Names | - |
+| `failuresToTolerate` | integer | No | HCI Failures To Tolerate | - |
+| `getvSeriesDiskCount` | integer | No | VSeries Disk Count | - |
+| `getvSeriesDiskIOPSCapacity` | number | No | VSeries Disk IOPS Capacity | - |
+| `name` | string | No | Name | - |
+| `productName` | string | No | Product Name | - |
+| `productType` | string | No | Product Type | - |
+| `rawCapacity` | integer | No | HCI Raw Capacity | - |
+| `rawFreespace` | integer | No | HCI Raw Freespace | - |
+| `rawUncommitted` | integer | No | HCI Raw Uncommitted | - |
+| `redundancyMethod` | string | No | HCI Redundancy Method | - |
+| `rpm10KDiskCount` | integer | No | RPM 10K Disk Count | - |
+| `rpm10KDiskIOPSCapacity` | number | No | RPM 10K Disk IOPS Capacity | - |
+| `rpm15KDiskCount` | integer | No | RPM 15K Disk Count | - |
+| `rpm15KDiskIOPSCapacity` | number | No | RPM 15K Disk IOPS Capacity | - |
+| `rpm7200DiskCount` | integer | No | RPM 7200 Disk Count | - |
+| `rpm7200DiskIOPSCapacity` | number | No | RPM 7200 Disk IOPS Capacity | - |
+| `spaceReservationPct` | integer | No | HCI Space Reservation Percentage | - |
+| `ssdDiskCount` | integer | No | SSD Disk Count | - |
+| `ssdDiskIOPSCapacity` | number | No | SSD Disk IOPS Capacity | - |
+| `technologyType` | string | No | HCI Technology Type | - |
 
 ## StringSettingApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [SettingApiDTO](#settingapidto) | - | - | - |
+| `defaultValue` | string | No | Default value before any change | - |
+| `value` | string | No | Value of the setting. Type indicated by the `valueObjectType` field. The default type is `String` | - |
 
 ## SupplychainApiDTO
 
@@ -7279,7 +7427,7 @@ Model to describe a Target. Targets are used to discover the components to creat
 | `patchedTargets` | [PatchedTargetDataApiDTO](#patchedtargetdataapidto)[] | No | Targets patched by this target | - |
 | `readonly` | boolean | No | Whether the target cannot be changed through public APIs. | - |
 | `status` | string | No | Description of the status of the most recent Validation Operation. | - |
-| `type` | string | Yes | Probe type. Turbonomic ships with the following probe types:  AppDynamics, Dynatrace, Datadog, Arista, AWS, Azure, Cisco APIC, Cisco HyperFlex, Cisco UCS Central, Cisco UCS Director, Cisco UCS Manager, CloudFoundry, CloudStack, Dell Compellent, Docker, EMC ScaleIO, EMC VMAX, EMC VNX, EMC VPLEX, EMC XtremIO, Hitachi Vantara, HP OneView, HPE 3PAR, Hyper-V, IBM PowerVM, JBoss, JVM, MSExchange, MySQL, NetApp, NetFlow, NetScaler, Nutanix, OpenStack, Oracle, Pivotal Ops Manager, Pure, Red Hat Virtualization Manager, sFlow, SNMP, SoftLayer, SQLServer, Tetration, Tomcat, vCenter, vCloudDirector, VMM, WebLogic, WebSphere, WMI, XenServer,  | - |
+| `type` | string | Yes | Probe type. Turbonomic ships with the following probe types: AppDynamics, Dynatrace, Datadog, Arista, AWS, Azure, Cisco APIC, Cisco HyperFlex, Cisco UCS Central, Cisco UCS Director, Cisco UCS Manager, CloudFoundry, CloudStack, Dell Compellent, Docker, EMC ScaleIO, EMC VMAX, EMC VNX, EMC VPLEX, EMC XtremIO, Hitachi Vantara, HP OneView, HPE 3PAR, Hyper-V, IBM PowerVM, JBoss, JVM, MSExchange, MySQL, NetApp, NetFlow, NetScaler, Nutanix, OpenStack, Oracle, Pivotal Ops Manager, Pure, Red Hat Virtualization Manager, sFlow, SNMP, SoftLayer, SQLServer, Tetration, Tomcat, vCenter, vCloudDirector, VMM, WebLogic, WebSphere, WMI, XenServer,  | - |
 | `uiCategory` | string | No | Probe UI category. | - |
 | `uuid` | string | No | - | - |
 
@@ -7330,7 +7478,7 @@ Model to describe a Template: contains the resources used to Deploy a VM or to A
 | `className` | string | No | className | Container, PhysicalMachine, Storage, VirtualMachine |
 | `cmdWithArgs` | string | No | Command with Arguments, used for Container templates | - |
 | `computeResources` | [ResourceApiDTO](#resourceapidto)[] | No | Compute resources: Number of CPU, CPU speed, Memory size, ... | - |
-| `cpuModel` | string | No | The model of the CPU in the Physical Machine.  This is separate from the model of the entire Physical Machine. For example: Intel Xeon Gold 6130 vs. AMD Opteron 6166 HE | - |
+| `cpuModel` | string | No | The model of the CPU in the Physical Machine. This is separate from the model of the entire Physical Machine. For example: Intel Xeon Gold 6130 vs. AMD Opteron 6166 HE | - |
 | `deploymentProfileId` | string | No | Ids of the Deployment Profiles associated with this Template | - |
 | `description` | string | No | Description | - |
 | `displayName` | string | No | Name of the template | - |
@@ -7364,11 +7512,15 @@ Price adjustment information for a template within a business unit and specified
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [ConditionApiDTO](#conditionapidto) | - | - | - |
+| `value` | string | No | A regular expression to be matched against the value of the field. | - |
 
 ## TextFieldValueApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [FieldValueApiDTO](#fieldvalueapidto) | - | - | - |
+| `value` | string | No | The value. | - |
 
 ## TimeBasedTopologyChangesApiDTO
 
@@ -7471,11 +7623,22 @@ Model to describe a Virtual Disk
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `virtualDisks` | [VirtualDiskApiDTO](#virtualdiskapidto)[] | No | List of Virtual Disks | - |
 
 ## VMEntityAspectApiDTO
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `ahublicense` | boolean | No | - | - |
+| `connectedNetworks` | [BaseApiDTO](#baseapidto)[] | No | The connected Networks | - |
+| `ebsOptimized` | boolean | No | EBS Optimized | - |
+| `ip` | string[] | No | The IP address. Can be IPv4 or IPv6 | - |
+| `numVCPUs` | integer | No | Number of VCPUs | - |
+| `os` | string | No | The operating system type. E.G. 'Linux', 'Windows' and 'Unknown' if not found. | - |
+| `processorPoolName` | string | No | Processor Pool | - |
+| `sessions` | [BusinessUserSessionApiDTO](#businessusersessionapidto)[] | No | Information about sessions established by a BusinessUser to this VirtualMachine. | - |
 
 ## WhereApiDTO
 
@@ -7567,3 +7730,6 @@ Model to describe a Workflow
 
 | Property | Type | Required? | Description | Enum Values |
 | -------- | ---- | --------- | ----------- | ----------- |
+| (parent type) | [EntityAspect](#entityaspect) | - | - | - |
+| `controllerType` | string | No | Information about workload controller type. | CRON_JOB_INFO, CUSTOM_CONTROLLER_INFO, DAEMON_SET_INFO, DEPLOYMENT_INFO, JOB_INFO, REPLICATION_CONTROLLER_INFO, REPLICA_SET_INFO, STATEFUL_SET_INFO |
+| `customControllerType` | string | No | Information about custom controller type. Only set when the controllerType is CUSTOM_CONTROLLER_INFO. | - |
