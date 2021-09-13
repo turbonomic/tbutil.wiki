@@ -3,6 +3,7 @@
 In the following notes, the string "{FLAVOUR}" should be replaced by the flavour name of the TBUtil pod being considered. Valid names currently include:
 
 - base
+- chromedp
 - hotwarm
 - actionscripts
 - flexera
@@ -15,19 +16,12 @@ The `tbutil` binaries installed in the container require an "issue key" file to 
 
 To obtain a key, please reach out to your Turbonomic field representative or support. They will supply you with a single line text file that includes your name or email address and the key string. Copy the supplied file to `/home/tbutil/.tbutilissue`.
 
-<!--
-## OpenSource licenses
-
-TBUtil is built in the GO language from opensource components. Tbutil and the majority of its componets are licensed with the Apache License V2.0 (Jan 2004), but some use different licenses.
-
-The license files and source code (where the license mandates that it is provided) are available in the file `/licenses.zip` on all the container flavours. You can also browse them [here](../licenses).
--->
 
 ## Container Structure
 
 All flavours are based on the "Alpine" 3.13.4 container with a number of minor changes, as follows.
 
-- Two users called "tbutil" and "tbexport" have been created. Their home directories are maintained in a persistent Gluster-Heketi volume so any files (including the tbutil configuration) stored there are retained over container cycles.
+- Two users called "tbutil" and "tbexport" have been created. Their home directories are maintained in a persistent volume so any files (including the tbutil configuration) stored there are retained over container cycles.
 - The "tbutil" binary and a flavour-dependent selection of plugins are installed in /usr/local/bin. All of these are built for Alpine 64bit Linux using the "musl" library and loader.
 - A "Set uid/gid" version of "busybox" is added, and a selection of utilities are linked to it. The current set includes:
     - sudo
@@ -43,7 +37,7 @@ All flavours are based on the "Alpine" 3.13.4 container with a number of minor c
 
 ## File Persistence
 
-The container uses a K8S PVC (persistent volume claim) to ensure that the files in a number of key directorys are retained even when the container itself is cycled. The single PVC that contains all these directories is defined in the `volume.yaml` file and is called turbo&#x2011;{FLAVOUR}&#x2011;volume. The different mount points are defined as sub folders of the PVC.
+The container uses a K8S PVC (persistent volume claim) to ensure that the files in a number of key directorys are retained even when the container itself is cycled. The single PVC that contains all these directories is called turbo&#x2011;{FLAVOUR}&#x2011;volume. The different mount points are defined as sub folders of the PVC.
 
 | Directory Path | PVC Sub Path | Description |
 | -------------- | ------------ | ----------- |

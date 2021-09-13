@@ -2,7 +2,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 12 Sep 2021 |
+| Date | 13 Sep 2021 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil Version | 2.0i |
 
@@ -51,12 +51,12 @@ md5sum FILE-NAME-GOES-HERE
 
 | Flavour | Zip | deploy-online.yaml |
 | ------- | --- | ------------------ |
-| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-base-k8s-2.0i.zip)<br><span style="color: orange">7f696e63</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/base/deploy-online.yaml)<br><span style="color: orange">9a0071d7</span> |
-| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-actionscripts-k8s-2.0i.zip)<br><span style="color: orange">67a1c6dd</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/actionscripts/deploy-online.yaml)<br><span style="color: orange">d38362ce</span> |
-| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-hotwarm-k8s-2.0i.zip)<br><span style="color: orange">36b4aaf9</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/hotwarm/deploy-online.yaml)<br><span style="color: orange">3f99107e</span> |
-| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-chromedp-k8s-2.0i.zip)<br><span style="color: orange">75165697</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/chromedp/deploy-online.yaml)<br><span style="color: orange">314f2203</span> |
-| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-flexera-k8s-2.0i.zip)<br><span style="color: orange">be40fc11</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/flexera/deploy-online.yaml)<br><span style="color: orange">bcc318d5</span> |
-| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-full-k8s-2.0i.zip)<br><span style="color: orange">d151b177</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/full/deploy-online.yaml)<br><span style="color: orange">2abebf83</span> |
+| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-base-k8s-2.0i.zip)<br><span style="color: orange">0638d455</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/base/deploy-online.yaml)<br><span style="color: orange">9a0071d7</span> |
+| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-actionscripts-k8s-2.0i.zip)<br><span style="color: orange">9f83c2e0</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/actionscripts/deploy-online.yaml)<br><span style="color: orange">d38362ce</span> |
+| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-hotwarm-k8s-2.0i.zip)<br><span style="color: orange">40e2b480</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/hotwarm/deploy-online.yaml)<br><span style="color: orange">3f99107e</span> |
+| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-chromedp-k8s-2.0i.zip)<br><span style="color: orange">4a344a26</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/chromedp/deploy-online.yaml)<br><span style="color: orange">314f2203</span> |
+| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-flexera-k8s-2.0i.zip)<br><span style="color: orange">cbc5c1eb</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/flexera/deploy-online.yaml)<br><span style="color: orange">bcc318d5</span> |
+| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-full-k8s-2.0i.zip)<br><span style="color: orange">26d8999b</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/full/deploy-online.yaml)<br><span style="color: orange">2abebf83</span> |
 
 
 

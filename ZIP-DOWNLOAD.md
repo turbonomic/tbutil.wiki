@@ -2,7 +2,7 @@
 
 The ZIP files listed below allow installation in use-cases _other than_ the [pre-packaged Kubernetes PODs](K8S-INSTALL). For example: you can install on the OVA installation base VM or your Laptop. Please see [QUICK-INSTALL](QUICK-INSTALL) for instructions on installing and configuring TbUtil using these zip files.
 
-You can download the file by clicking the link in your browser or using a command like `wget` or `curl` to download the linked URL.
+You can download the file by clicking one of the links in the table below in your browser or using a command like `wget` or `curl` to access the linked URL.
 
 Note: If you use `curl` then you **must** use both the "-L" and "-O" options like this..
 
@@ -20,10 +20,8 @@ md5sum tbutil-2_0i-linux.zip
 
 | Platform | URL | Md5Sum |
 | -------- | --- | ------ |
-| 64-bit Linux | [tbutil-2_0i-linux.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-2_0i-linux.zip) | 98eddc8c249057c15578e0c3e5bf4458 |
-| 64-bit Apple Mac | [tbutil-2_0i-mac.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-2_0i-mac.zip) | 39cd0e28dc6b8e39d7fedd3c7fbf9341 |
-| 64-bit Windows | [tbutil-2_0i-windows.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-2_0i-windows.zip) | d7f421af7a05fa4f02a4855730dc17e0 |
+| 64-bit Linux | [tbutil-2_0i-linux.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-2_0i-linux.zip) | c4be56d7eb9adab25a1ca67f0a01f9dc |
+| 64-bit Apple Mac | [tbutil-2_0i-mac.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-2_0i-mac.zip) | 8b2e98c69ce4207beaac2e10e364df53 |
+| 64-bit Windows | [tbutil-2_0i-windows.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-2_0i-windows.zip) | 0861cb41b6ffd9e6bcf059d0e1cc0f2f |
 
-Note:
-
-   you get a "file not found" error, it is probably because the specific version you are trying to download has been withrdrawn in favour of a more up to date one - so please *dont* book-mark the URLs of the zip files above, but bookmark this page instead.
+*Note: if you get a "file not found" error, it is probably because the specific version you are trying to download has been withrdrawn in favour of a more up to date one - so please *dont* book-mark the URLs of the zip files above, but bookmark this page instead.*

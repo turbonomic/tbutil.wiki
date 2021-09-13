@@ -1,6 +1,6 @@
 # **TbUtil 2.0i - Wiki Home Page**
 
-Date: Sun 12 Sep 21:49:47 BST 2021
+Date: Mon 13 Sep 08:13:37 BST 2021
 
 
 ```diff
@@ -9,6 +9,8 @@ Date: Sun 12 Sep 21:49:47 BST 2021
 ```
 
 Welcome to the TbUtil documentation wiki.
+
+## Documentation
 
 * [Introduction to TbUtil](README)
 * [Quick install instructions](QUICK-INSTALL) - when **not** using a pre-packaged Pod.
@@ -42,3 +44,9 @@ Welcome to the TbUtil documentation wiki.
       * [SYS Plugin](sys-plugin)
       * [vCenter plugin](vcenter-plugin)
       * [XML Plugin](xml-plugin)
+
+## License
+
+TBUtil is built in the GO language from opensource components. Tbutil and the majority of its componets are licensed with the [Apache License V2.0 (Jan 2004)](https://github.com/turbonomic/tbutil/tree/master/LICENSE), but some use different licenses.
+
+The component license files and source code (where the license mandates that it is provided) can be browsed [here](https://github.com/turbonomic/tbutil/tree/master/licenses).

@@ -24,7 +24,10 @@ The `-x` file types are indicated by the file extension. Supported extensions ar
 | `.html` | A text file containing an HTML table. |
 | `.xlsx` | An Excel spread sheet. |
 
-The special names "@.csv", "@.lst", "@.txt" and "@.html" can be used to write the desired format to the standard output ("@.xlsx" is NOT supported).
+Notes:
+- if "-x" is used to write to a .csv file, the Linux end-of-line sequence (LF) is used rather than the CRLF sequence specified in RFC4180. If you want a file that uses CRLF end-of-lines, then use a tool such as "unix2dos" to convert the created file (NB: this is even true on Windows).
+- The special names "@.csv", "@.lst", "@.txt" and "@.html" can be used to write the desired format to the standard output ("@.xlsx" is NOT supported).
+
 
 The "import" commands typically take one or more of ..
 

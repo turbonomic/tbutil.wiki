@@ -11,7 +11,12 @@ Resets the identified policy to it's default configuration. The policy ID or nam
 
 If the option `-by-name` is used, then the policy name (rather than it's ID) should be used as the argument.
 
-The `all` variant resets all the existing default automation policies and deletes an existing custom automation policies. The `-v` option instructs the tool to be verbose. The `-d` option means that releated schedules will be deleted too.
+The plural `all` variant resets all the existing default automation policies and deletes any existing custom automation policies.
+
+The `-v` option instructs the tool to be verbose.
+
+The `-d` option means that related now-redundant schedules will be deleted too.
+
 
 **See also:**
 "[[delete policy|delete-policy]]",

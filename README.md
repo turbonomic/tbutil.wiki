@@ -1,6 +1,6 @@
 # TButil 2.0i - Turbonomic Command-Line Utility
 
-*Last updated: 1 Jun 2021*
+*Last updated: 12 Sep 2021*
 
 ## Introduction
 
@@ -10,19 +10,17 @@
 
 The tool is written in the Golang and JavaScript languages and makes extensive use of the Turbnomic GoLang API client library (turbo-api-client-lib).
 
-TButil includes an embedded JavaScript engine that can be used to format the output of queries or drive the API directly. A slightly extended instance of the pure-go "OTTO" JavaScript engine is used for this purpose. Note: "OTTO" is *not* "NODEJS", and attention has been paid to keeping the use of JS scripts as simple as possible (no need to wrestle with asynchronous I/O or promices).
+TButil includes an embedded JavaScript engine that can be used to format the output of queries or drive the API directly. A slightly extended instance of the pure-go "OTTO" JavaScript engine is used for this purpose. Note: "OTTO" is *not* "NODEJS", and attention has been paid to keeping the use of JS scripts as simple as possible (no need to wrestle with asynchronous I/O or promises).
 
 ## Download and Install pre-compiled binaries.
 
-Download from the project's S3 site..
+[Click here](ZIP-DOWNLOAD) to download binaries for OVA or Laptop installation.
 
-https://github.com/turbonomic/tbutil/blob/v2.0i/docs/release.md
-
-Once you've downloaded the relevant ZIP, follow the instructions contained in the QUICK-INSTALL.pdf file it contains. This takes you through the process step by step.
+Once you've downloaded the relevant ZIP, follow the instructions contained in [QUICK-INSTALL](QUICK-INSTALL). This takes you through the process step by step.
 
 ## Scripted non-interactive installation.
 
-(This information is also held in the "QUICK-INSTALL" guide).
+(This information is also held in the [QUICK-INSTALL](QUICK-INSTALL) guide).
 
 If you need to install using a script rather than by answering questions interactively, this can be achieved by setting a number of environment variables prior to running install.sh or install.bat. The variables that can be used for this purpose are..
 
@@ -35,7 +33,7 @@ It is normally enough just to set the `TARGET_DIRECTORY_PATH` - this setting dri
 
 ## Configuring credentials
 
-Note: the approach for configuring credentials for IWO is described in the IWO.pdf document. What follows refers to Turbonomic and CWOM variants only.
+Note: the approach for configuring credentials for IWO is described in the [IWO](IWO) document. What follows refers to Turbonomic and CWOM variants only.
 
 Before using "tbutil" you need to determine the API user name, password and IP address or hostname of the Turbonomic VM and an optional port number (if not the default).
 
@@ -175,17 +173,7 @@ Where a command requires textual input (for example: some of the "import" comman
 
 The tool is not intended to expose ALL the available Turbonomi API calls via mnemonic commands - just a subset that has been identified over time as useful to the EMEA CS group. However you can use the "get", "delete", "put" and "post" commands to access the missing API functions if you know the URI, query parameters and body content conventions. The swagger documentation is your friend here.
 
-The following option flags are supported by different subsets of the commands..
-
-| Flag | Meaning |
-|------|---------|
-| -j   | Write the output in "JSON" format |
-| -l   | Long output written to stdout, listing the UUID and subset of additional values |
-| -n   | Dont wait: Turbonomic executes the command asynchronously |
-| -s   | Use a JavaScript script to format the output. The path name of the script file follows the flag  |
-| -x   | Write the output to an Excel workbook (or CSV or HTML file), who's name is supplied in the argument following the flag. The file's extension must be either ".xlsx", ".csv", ".txt" or ".html". |
-| -y   | Write the output in "yaml" format |
-| -help | Display some addition sub-command-specific help (only a small subset of commands have this) |
+Many of the implemented sub-commands support a number of common option flags ([listed here](common-options)).
 
 It is the intention of the author to arrange for the tool to support all format flags on all relevant sub commands in due course. A subset of these combinations is currently avaiable - as documented in the help text that you can view by running the tool with no arguments.
 
@@ -203,30 +191,11 @@ In this example, the entitiy UUID is the string "Market".
 
 The "-x" flag above tells the program to write it's output to the Excel workbook "actions.xlsx".
 
-You can also use "-x" to write to a CSV, TXT or HTML file. If the specified file name has a ".csv" extension then a CSV file is written. If ".txt" then a text table is written. If it has a ".html" extension then an HTML TABLE is written. If the file name has a ".xlsx" extension then an EXCEL file is written. Other extensions are not permitted.
-
-Notes:
-- if "-x" is used to write to a .csv file, the Linux end-of-line sequence (LF) is used rather than the CRLF sequence specified in RFC4180. If you want a file that uses CRLF end-of-lines, then use a tool such as "unix2dos" to convert the created file (NB: this is even true on Windows).
-- Many commands that support "-x" or "-l" also support a "-columns" option which allows you to reduce the number of columns included in the output. The value passed to the option should be a list of integers, delimited by commas and combined into a single string (eg: `-colunms 0,2,9`). The first column is number 0.
-- Special file names are support by the "-x" option to write to the standard output. These are "@.csv", "@.txt" and "@.html".
 
 ## JavaScript formatters.
 
-Commands that support the "-s" option can format their output using a simple JS script. This mechanism uses the "otto" JavaScript interpreter and so the supported JS verson is that provided by "otto", and any limitations of "otto" are limitations on "tbutil" too. For fuller details, please refer to..
+Commands that support the "-s" option can format their output using a simple custom JS script. This mechanism is [described here](formatter-scripts).
 
-https://github.com/robertkrimen/otto
-
-In particular: note that "otto" is not "NodeJS" (so: there are no "promises" or asynchrous logic to get to grips with!)
-
-When tbutil makes it's API call (or calls) it formats the results into a JSON object which is made available to the JS script using the variable named `tree`. The same JSON object can be printed using the "-j" option on the command line.
-
-The script can process the contents of `tree` using any logic supported by otto and can either print the results or return them (as a single string) as the return value of the script.
-
-If the script returns an integer, tbutil will exit with that code (traditionally: 0=success, 1=warning, 2=error).
-
-If the script returns a string then tbutil will print that value to stdout.
-
-As well as the `tree` variable, tbutil provides a handful of additional built-in functions to the set normally provided by JS. These are described the JS-ADDINS.md (and JS-ADDINS.pdf) file.
 
 ## TBScript
 
@@ -254,7 +223,7 @@ If you need to specifiy credentials on the command line in this latter case you 
 $ scriptfile.js -c @demo arg1 arg2 ...
 ```
 
-Scripts run in this way have access to a number of additional built-in functions and objects that are not available to JS formatter scripts. See JS-ADDINS.md (.pdf) for details.
+Scripts run in this way have access to a number of additional built-in functions and objects that are not available to JS formatter scripts. See [JS-ADDINS](JS-ADDINS) for details.
 
 The script uses the connected "client" object to make all the API calls directly in JS code. For example, this script finds and lists the UUID and name of all entities of a specified class (this example can be found in the "examples" folder)..
 
@@ -335,14 +304,6 @@ var oddNumbers = numbers.filter(function(n) { return n % 2; });
 
 ```
 
-#### Using "babel" to give fuller ES6 syntax support
-
-If you want to write your code using all the features of true ES6, consider using the free "`babel`" utility to "compile" your ES6 source into an ES5 equivalent. There is plenty of information on the internet about this tool. But in summary, use the command:
-
-```
-babel --presets=env my-es6-script.js > es5-equivalent.js
-```
-
 ### Error handling
 
 Errors returned by Turbonomic in response to API requests made by the tool result in exceptions being thrown by the `client` API functions. You can catch these using JavaScript's try/catch syntax. You can also obtain details of the error body (if it was in a JSON format) using `client.lastException()`. This typically returns an object with two or three fields (type [integer], exception [string] and optionally: message [string]).
@@ -370,9 +331,9 @@ Just run "tbutil" with no arguments.
 TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021
 Issued To   : chris.lowth@turbonomic.com
 GIT Tag     : 2.0i
-Commit Hash : a6788e13f6342290e6bd9d8343a34d1ad0e91e81
-Commit Time : 2021-09-09 17:34:33 +0100
-Build Time  : 2021-09-12 10:30:40 +0100
+Commit Hash : c27cd5aa036b9e12377cdf705939ab580d596e59
+Commit Time : 2021-09-13 07:50:12 +0100
+Build Time  : 2021-09-13 07:52:31 +0100
 (use "tbutil -version" for more version info)
 
 Usage:
