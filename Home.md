@@ -2,12 +2,6 @@
 
 Date: Mon 13 Sep 08:13:37 BST 2021
 
-
-```diff
-- This WIKI is a work in progress please do not (yet) rely on the accuracy
-- of the information or links you find here.
-```
-
 Welcome to the TbUtil documentation wiki.
 
 ## Documentation
