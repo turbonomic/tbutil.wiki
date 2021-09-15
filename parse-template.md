@@ -12,7 +12,7 @@ tbutil parse template [-c] [-f {filename}] < input-file > output-file
 
 The `-c` option causes any comments (with a "//" prefix) and blank lines to be stripped from the output.
 
-The `-f` option allows custom functions to be loaded from the specified TbScript file. The file must contain a "return" statement, returing an object of functions. Note: for reasons of OTTO JavaScript internals, functions should use "self" where you'd expect "this" to work. Here's an example script that implements a
+The `-f` option allows custom functions to be loaded from the specified TbScript file. The file must contain a "return" statement, returing an object of functions. Note: for reasons of [Otto](Otto) JavaScript internals, functions should use "self" where you'd expect "this" to work. Here's an example script that implements a
 couple of useful functions ..
 
 ```javascript

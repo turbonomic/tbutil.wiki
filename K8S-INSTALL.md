@@ -2,9 +2,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 13 Sep 2021 |
+| Date | 15 Sep 2021 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil Version | 2.0i |
+| TBUtil Version | 2.0j |
 
 TBUtil is a command-line utility for accessing various features of Turbonomic/CWOM. It also includes a customised JavaScript 5 programming environment to allow users to develop custom scripts and reports.
 
@@ -51,12 +51,12 @@ md5sum FILE-NAME-GOES-HERE
 
 | Flavour | Zip | deploy-online.yaml |
 | ------- | --- | ------------------ |
-| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-base-k8s-2.0i.zip)<br><span style="color: orange">0638d455</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/base/deploy-online.yaml)<br><span style="color: orange">9a0071d7</span> |
-| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-actionscripts-k8s-2.0i.zip)<br><span style="color: orange">9f83c2e0</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/actionscripts/deploy-online.yaml)<br><span style="color: orange">d38362ce</span> |
-| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-hotwarm-k8s-2.0i.zip)<br><span style="color: orange">40e2b480</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/hotwarm/deploy-online.yaml)<br><span style="color: orange">3f99107e</span> |
-| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-chromedp-k8s-2.0i.zip)<br><span style="color: orange">4a344a26</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/chromedp/deploy-online.yaml)<br><span style="color: orange">314f2203</span> |
-| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-flexera-k8s-2.0i.zip)<br><span style="color: orange">cbc5c1eb</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/flexera/deploy-online.yaml)<br><span style="color: orange">bcc318d5</span> |
-| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0i/tbutil-full-k8s-2.0i.zip)<br><span style="color: orange">26d8999b</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/full/deploy-online.yaml)<br><span style="color: orange">2abebf83</span> |
+| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-base-k8s-2.0j.zip)<br><span style="color: orange">e6733925</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/base/deploy-online.yaml)<br><span style="color: orange">34d3303c</span> |
+| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-actionscripts-k8s-2.0j.zip)<br><span style="color: orange">68abb42e</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/actionscripts/deploy-online.yaml)<br><span style="color: orange">50825c76</span> |
+| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-hotwarm-k8s-2.0j.zip)<br><span style="color: orange">a66d5ab9</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/hotwarm/deploy-online.yaml)<br><span style="color: orange">9e934d0b</span> |
+| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-chromedp-k8s-2.0j.zip)<br><span style="color: orange">065eedcf</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/chromedp/deploy-online.yaml)<br><span style="color: orange">528c39d5</span> |
+| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-flexera-k8s-2.0j.zip)<br><span style="color: orange">1d8f2720</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/flexera/deploy-online.yaml)<br><span style="color: orange">00d8e732</span> |
+| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-full-k8s-2.0j.zip)<br><span style="color: orange">bc61333a</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/full/deploy-online.yaml)<br><span style="color: orange">0261787e</span> |
 
 
 
@@ -88,14 +88,14 @@ In order to complete the installation, you will need to obtain a key. Please rea
 
 Off-line installation is the process of deploying a TBUtil container POD into a Kubernetes environment that has no direct connection to the public (or private) docker hub. This will be the case on some Turbonomic OVA installations.
 
-1. Download the container `tbutil-{FLAVOUR}-k8s-2.0i.zip` file by clicking on the relevant entry in the "Zip" column in the "Downloads" table above. This should download it onto your laptop/desktop system.
+1. Download the container `tbutil-{FLAVOUR}-k8s-2.0j.zip` file by clicking on the relevant entry in the "Zip" column in the "Downloads" table above. This should download it onto your laptop/desktop system.
 
 2. Copy the downloaded zip file into the `/tmp` directory on the Turbonomic OVA system using WinSCP (on Windows), scp or sftp (on Linux or MAC) or equivalent.
 
 > For example (copying the 'hotwarm' zip file from a linux desktop)..
 > <pre>
-> [chris@song1 ]$ <b>scp tbutil-hotwarm-k8s-2.0i.zip turbo@10.11.19.111:/tmp</b>
-> tbutil-hotwarm-k8s-2.0i.zip                 100%   16MB   2.1MB/s   00:08  </pre>
+> [chris@song1 ]$ <b>scp tbutil-hotwarm-k8s-2.0j.zip turbo@10.11.19.111:/tmp</b>
+> tbutil-hotwarm-k8s-2.0j.zip                 100%   16MB   2.1MB/s   00:08  </pre>
 
 3. Log in to the Turbonomic system as user "turbo" using SSH (the popular free "putty" app is a good tool for this for windows users).
 4. Unzip the file using the `unzip` command (or your equivalent). This will create some new files in the current directory.
@@ -103,29 +103,29 @@ Off-line installation is the process of deploying a TBUtil container POD into a 
 > For example (unzipping the 'hotwarm' zip file)..
 > <pre>
 > [turbo@node1 ~]$ <b>cd /opt/turbonomic</b>
-> [turbo@node1 ~]$ <b>unzip /tmp/tbutil-hotwarm-k8s-2.0i.zip </b>
-> Archive:  tbutil-hotwarm-k8s-2.0i.zip
+> [turbo@node1 ~]$ <b>unzip /tmp/tbutil-hotwarm-k8s-2.0j.zip </b>
+> Archive:  tbutil-hotwarm-k8s-2.0j.zip
 >   inflating: README.md               
 >   inflating: deploy-lab.yaml         
 >   inflating: deploy-offline.yaml     
 >   inflating: deploy-online.yaml      
->   inflating: tbutil-hotwarm-2.0i.tgz  </pre>
+>   inflating: tbutil-hotwarm-2.0j.tgz  </pre>
 
 5. Push the container image into the local docker using the commands:
-    - `gunzip -v tbutil-{FLAVOUR}-2.0i.tgz`
-    - `sudo docker image load -i tbutil-{FLAVOUR}-2.0i.tar`
+    - `gunzip -v tbutil-{FLAVOUR}-2.0j.tgz`
+    - `sudo docker image load -i tbutil-{FLAVOUR}-2.0j.tar`
     - `sudo docker images | fgrep tbutil-{FLAVOUR}`
 
 > For example (loading and checking the 'hotwarm' image)..
 > <pre>
-> [turbo@node1 ~]$ <b>gunzip -v tbutil-hotwarm-2.0i.tgz </b>
-> tbutil-hotwarm-2.0i.tgz:  58.8% -- replaced with tbutil-hotwarm-2.0i.tar
+> [turbo@node1 ~]$ <b>gunzip -v tbutil-hotwarm-2.0j.tgz </b>
+> tbutil-hotwarm-2.0j.tgz:  58.8% -- replaced with tbutil-hotwarm-2.0j.tar
 > 
-> [turbo@node1 ~]$ <b>sudo docker image load -i tbutil-hotwarm-2.0i.tar </b>
-> Loaded image: tbutil-hotwarm:2.0i
+> [turbo@node1 ~]$ <b>sudo docker image load -i tbutil-hotwarm-2.0j.tar </b>
+> Loaded image: tbutil-hotwarm:2.0j
 > 
 > [turbo@node1 ~]$ <b>sudo docker images | fgrep tbutil-hotwarm </b>
-> tbutil-hotwarm    2.0i       6d127268e6dd        2 minutes ago        41.7MB  </pre>
+> tbutil-hotwarm    2.0j       6d127268e6dd        2 minutes ago        41.7MB  </pre>
 
 
 Now, jump to the steps listed in the section "Installing the K8S components", below.
@@ -136,8 +136,8 @@ Now, jump to the steps listed in the section "Installing the K8S components", be
 On-line installation is the process of deploying the latest TBUtil container POD into a Kubernetes environment that has direct connection to the public docker hub via the internet, or access to a private repository into which the container images has been loaded.
 
 1. Download the `deploy-online.yaml` file using "`wget`", "`curl`" or equivalent. For example you could use one of..
-   - `wget https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/{FLAVOUR}/deploy-online.yaml`
-   - `curl -O -L https://raw.githubusercontent.com/turbonomic/tbutil/v2.0i/yaml/{FLAVOUR}/deploy-online.yaml`
+   - `wget https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/{FLAVOUR}/deploy-online.yaml`
+   - `curl -O -L https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/{FLAVOUR}/deploy-online.yaml`
 
 Now, continue with the steps listed in the section "Installing the K8S components", below.
 
@@ -239,7 +239,7 @@ kubectl get pvc -n turbonomic
 > tbutil@tbutil-hotwarm-85df445bfb-nzqv6:~ $ <b>tbutil -V</b>
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021
 > Issued To   : mickey.mouse@mail.example.com
-> GIT Tag     : 2.0i
+> GIT Tag     : 2.0j
 > Commit Hash : fd883c00e0634c4b15b13df26b83d305d603e47f
 > Commit Time : 2021-05-05 12:14:47 +0100
 > Build Time  : 2021-05-05 12:16:14 +0100

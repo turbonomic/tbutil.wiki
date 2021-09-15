@@ -75,8 +75,16 @@ Here's small example that supplies the passwords and keys for seven targets..
 
 You can use the following command to create a blank template copy of this file (with all the secrets as empty strings) for the exportable targets in your Turbonomic instance, ready for you to add the actual secret strings to..
 
+If you have the pod installed on the HOT as well as the WARM (ie: when dashboards are being copied) then run the following command in the HOT system's pod and copy the resulting file to the WARM#s pod..
+
 ```bash
 tbutil create target secrets file > secretsFile.json
+```
+
+If you are NOT copying dashboards (and so the pod is running on the WARM instance only), then run the following command in the WARM instance's pod..
+
+```bash
+tbutil @hot create target secrets file > secretsFile.json
 ```
 
 ## Keeping the secrets secret.
@@ -111,7 +119,7 @@ This will return a long hexadecimal string which should be placed in the JSON fi
 The dollar at the sart of the name tells "tbutil" that what follows is an encrypted string.
 
 
-### An potentially easier way
+### A potentially easier way
 
 An easier alternative may be to populate the file with the secrets in clear text and then run `crypt target secrets` subcommand on the file, like this...
 

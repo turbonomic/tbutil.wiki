@@ -10,4 +10,4 @@ or
 tbscript [{cred}] {js-file-name} [{arguments}]
 ```
 
-Runs the specified TbScript file (otto JavaScript with extensions), passing the optional arguments to it.
+Runs the specified TbScript file ([otto JavaScript](Otto) with extensions), passing the optional arguments to it.

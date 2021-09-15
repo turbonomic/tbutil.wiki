@@ -1,14 +1,17 @@
-# **TbUtil 2.0i - Wiki Home Page**
+# **TbUtil 2.0j - Wiki Home Page**
 
-Date: Mon 13 Sep 13:40:42 BST 2021
+Date: Wed 15 Sep 14:46:08 BST 2021
 
 Welcome to the TbUtil documentation wiki.
 
 ## Documentation
 
 * [Introduction to TbUtil](README)
-* [Quick install instructions](QUICK-INSTALL) - when **not** using a pre-packaged Pod.
-* [Configuring TbUtil to access IWO](IWO)
+* Download, Installing and Configuring TbUtil
+  * [Quick install instructions](QUICK-INSTALL) - when **not** using a pre-packaged Pod.
+  * [Installing for IWO](IWO)
+  * [Pre-packaged Pod installation](K8S-INSTALL)
+* [TbUtil Credential handling - the full picture](Credentials).
 * [TbUtil sub commands](SubCommands)
 * TbUtil pre-packaged Pods
    * [Pod installation instructions](K8S-INSTALL)
@@ -21,11 +24,13 @@ Welcome to the TbUtil documentation wiki.
       * [Hot-Warm backup](K8S-HOTWARM).
       * Full Pod (all feature pods combined into one).
 * TbUtil scripting
-   * [JavaScript Add-in functions and features for TbScript](JS-ADDINS)
+   * [TbScript's Otto JavaScript interpreter](Otto)
+   * [ECMA Script 6 feature support in TbScript](JsExtensions)
+   * [JavaScript Add-in functions for TbScript](JS-ADDINS)
    * [Scripting Example: Running Plans using TbScript](RUNNING-PLANS)
    * [Turbonomic REST API documentation for TbUtil](API)
    * Plug-Ins that provide access to third party APIs or file types for TbUtil scripts.
-      * [Introduction to TbUtil Plugins](PLUGINS)
+      * [Introduction to creating new TbUtil Plugins](PLUGINS)
       * [API V1 plugin](apiv1-plugin)
       * [ArangoDB plugin](arangodb-plugin)
       * [ChromeDP Plugin](chromedp-plugin)

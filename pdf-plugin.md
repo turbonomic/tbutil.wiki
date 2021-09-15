@@ -1,6 +1,6 @@
 # PDF Plugin for TBUtil
 
-*Last updated: 1 Jun 2021*
+*Last updated: 13 Sep 2021*
 
 ---
 
@@ -26,7 +26,7 @@ See: https://godoc.org/github.com/jung-kurt/gofpdf#Fpdf.Arc
 `styleStr` can be "F" for filled, "D" for outlined only, or "DF" or "FD" for outlined and filled. An empty string will be replaced with "D". Drawing uses the current draw color, line width, and cap style centered on the arc's path. Filling uses the current fill color.
 
 
-## pdf.cell(x, y, text)
+## pdf.cell(w, h, text)
 
 See: https://godoc.org/github.com/jung-kurt/gofpdf#Fpdf.Cell
 

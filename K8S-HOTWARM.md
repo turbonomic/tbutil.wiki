@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 13 Sep 2021 |
+| Date           | 15 Sep 2021 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.0i |
+| TBUtil version | 2.0j |
 
 
 ## Introduction
@@ -48,6 +48,7 @@ The following points should be noted prior to deploying the hot/warm logic.
 - Both the hot and warm instances must be up and have a valid license.
   - The licensed features on the two instances must be the same.
 - The hot and warm instances should be running the identical versions of Turbonomic. If you update the hot instance, you should also update the warm to the same release. The mirroring will not work if there is a mismatch.
+- The two instances should be configured with the same set of feature pods enabled in their respective "yaml" files. And, ideally, all other parameters (apart from IP addresses and SSL certificates etc) should match.
 - If you choose to configure the targets on the warm by hand (see the notes below), then they must be configured to match their counterparts in the hot EXACTLY. This means:
   - The spelling and letter case used for the host name and all other parameters must match.
   - The same user accounts must be used.
@@ -179,7 +180,7 @@ In addition to these common settings, the following advanced options are availab
 | targets          | secrets_file       | Optional name of a JSON file that contains the secrets for your targets (see note#1 and note#2). |
 | targets          | random_secrets     | Boolean: should secret fields of new targets be assigned random values? |
 
-*Note#1: If you are cloning dashboards (and hence have a copy of the pod installed on the hot instance) then the JS code file and any files it refers to need to be stored on the file system of the HOT instance - ideally in the persistent volume. If you are not cloning dashboards then these files should live on the WARM instance.*
+*Note#1: If you are cloning dashboards (and hence have a copy of the pod installed on the hot instance) then the JS code file and any files it refers to need to be stored on the file system of the hot instance - ideally in the persistent volume. If you are not cloning dashboards then these files should live on the warm instance.*
 
 *Note#2: The format of the required file is described in [here](_target-secrets-file)*
 
@@ -203,7 +204,12 @@ hot-warm-setup
 
 Answer the questions asked.
 
+If you wish to review the cronjob defined by this process, just run the command `crontab -l` in the warm instance's pod.
+
+Refer to "Running the full sync in real time" below for instructions on the running the sync to test your configuration.
+
 Once completed, exit the pod shell session by typing the command `exit`.
+
 
 ## Fail over
 
@@ -219,6 +225,7 @@ If the "hot" system fails, the steps to take are.
 
 Now the warm system is managing your environment.
 
+
 ### Fail back
 
 Once the "hot" is ready to be restarted, take these steps in this order..
@@ -232,3 +239,92 @@ Once the "hot" is ready to be restarted, take these steps in this order..
 - Re-Start the tbutil-hotwarm pod on the warm system using the command:
     - `kubectl scale --replicas=1 deploy/tbutil-hotwarm`
 - If your use-case involves mirroing dashboards then make sure the tbutil-hotwarm pod is present and running on the hot instance too. If it's not, then re-install it and re-run the configuration step from the warm (see the instructions above).
+
+
+## Administration tasks
+
+
+### 1: Reviewing the Log file.
+
+The mechanism writes details of it's progress (and any errors and warnings) to the file `/home/tbutil/hot-warm.log` in the warm system's pod. Review this from time to time to check for issues.
+
+
+### 2: Running the full sync in real time.
+
+If you want to run the hot/warm sync logic immediately rather than waiting for the cron job to come round you can do it by executing the following commands in the warm instance pod..
+
+```bash
+cd
+/bin/bash /usr/local/scripts/hot-warm-cronjob.sh
+```
+
+The command will not display any output but will write to the log file which you can review after running it (see above).
+
+*Note: If you have a custom version of the hot-warm-cronjob.sh script saved in /home/tbutil then use the path name of that script instead.*
+
+
+### 3: Running the import phase by hand.
+
+If you need to re-run the import for any reason, then use the following commands in the warm instance pod..
+
+```bash
+cd
+tbutil import into warm -config /usr/local/config/hotwarm.json data.d
+```
+
+*Note 1: If you have a custom version of the hotwarm.json file in /home/tbutil then use the path name of that file instead.*
+
+
+### 4: Importing from a previous extract.
+
+*Note: this feature was introduced in version 2.0j of the tbutil and will not work with earlier versions.*
+
+The tool retains five copies of the extract directory. "data.d" is the most recent. "data.1" is the previous one, "data.2" is that one before that. etc. You can list these and see the date/time when they where created by running the running these commands in the warm instance pod..
+
+```bash
+cd
+ls -ld data.*
+```
+
+If you want to import from one of the earlier extracts by hand then run the command described in "Running the import phase by hand", above but replace the directory name "data.d" with "data.1", "data.2", "data.3" or "data.4" as appropriate.
+
+
+### 5: Pausing / restoring the mechanism.
+
+*Note: this feature was introduced in version 2.0j of the tbutil and will not work with earlier versions.*
+
+If you wish to stop the mechanism running for a while, just create the file `/home/tbutil/PAUSE-HOT-WARM` in the warm instance's pod. The following command (executed in the pod) will do that..
+
+```bash
+touch /home/tbutil/PAUSE-HOT-WARM
+```
+
+To allow the mechanism to run from the next time it's cron job executes, just delete the file again by running the following command in the warm instance pod..
+
+```bash
+rm /home/tbutil/PAUSE-HOT-WARM
+```
+
+
+### 6: Changing Turbonomic instance passwords.
+
+If you change the password of the admin user configured for the warm instance, then you need to supply the new password to the tool by running the following command in the warm instance pod..
+
+```bash
+tbutil save local credentials
+```
+
+If the password changes in the hot instance and you are NOT copying dashboards (and so have no slave copy of the pod in the hot instance), then run the following command in the warm instance pod..
+
+```bash
+tbutil @hot save local credentials
+```
+
+If the password changes in the hot instance and you are copying dashboards (and so have a slave copy of the pod in the hot instance), then run the following commands in the warm instance pod..
+
+```bash
+hot tbutil save local credentials
+exit
+```
+
+*Note: If your installation uses a release prior to 2.0j, then you will need to execute a shell in the hot instance pod and run `tbutil save local credentials` from there to change the hot instance password in the slave-pod style of deployment (the "hot" command was introduced in 2.0j).*

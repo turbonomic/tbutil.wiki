@@ -1,6 +1,6 @@
 # EXCEL plugin for TBUtil
 
-*Last updated: 1 Jun 2021*
+*Last updated: 13 Sep 2021*
 
 ---
 
@@ -23,7 +23,7 @@ The plugin supports the following methods:
 | addSheet | append a new sheet to the workbook and make it active |
 | setSheetName | change the name of the active sheet |
 | addRow | append a row to the active sheet and apply some simple formatting to the cells. |
-| freezeRows | lock and number of rows at the top of the sheet so they dont scroll with the other rows |
+| freezeRows | lock a number of rows at the top of the sheet so they dont scroll with the other rows |
 
 
 ## open()

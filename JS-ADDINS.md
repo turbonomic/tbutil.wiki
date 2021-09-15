@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 2.0i JS formatters and TBScripts
+# Add-ins available to TBUtil 2.0j JS formatters and TBScripts
 
-*Last updated: 6 Sep 2021*
+*Last updated: 14 Sep 2021*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -10,31 +10,6 @@ Note: the selection of features and functions available to scripts depends on th
 | Table output | A small subset of the built-in subcommands write sophisticated tables when the "-x" option is used. In a few cases, embedded JS scripts are used for this. In such cases, the script has an additional set of functions avalable to assist in formatting the output.  |
 | Pure-JavaScript sub-commands | Some subcommands are written purely in embedded JS. They have a handful of additional functions that allow them to perform API calls, inspect the command line arguments and handle secret payload content. |
 | TB Scripts | x |
-
-
-## Template strings
-
-tbscript has limited support for ES6 template strings (this is implemented as a patch to the "Otto" interpreter code).
-
-This feature is used when strings are specified between a pair of back-ticks. In this case, the string can span multiple lines and is passed to the function "interpolate" for processing at the point of declaration. This makes the following ...
-
-```javascript
-var a = `Hello ${who},
-Nice to see you`;
-```
-
-Equivalent to ...
-
-```javascript
-var a = interpolate("Hello ${who}\n" +
-"Nice to see you");
-```
-
-Unlike ES6, you cannot prepend the name of a function to the string to specify custom processing. Instead, you can declare an "interpolate" function of your own in the calling context.
-
-The default "interpolate" function works like the ES6 template parser.
-
-See "interpolate" function for more details.
 
 
 ## args[ ]
@@ -809,7 +784,7 @@ Note that the "`go`" command *copies* the referenced function into the new JVM, 
 
 The word "copies" (which appears twice in that sentence) is VERY important to understand. It means that..
 
-* When the referenced function runs, it runs in a different JVM to the main one and so has no access to any of the other JS functions and variables declared there (even global ones). It CAN however use the standard JS functions provided by OTTO and the specific addin functions provided by tbscript or tbutil (these are listed in this document).
+* When the referenced function runs, it runs in a different JVM to the main one and so has no access to any of the other JS functions and variables declared there (even global ones). It CAN however use the standard JS functions provided by [OTTO](Otto) and the specific addin functions provided by tbscript or tbutil (these are listed in this document).
 * The exception to the above rule is that functions in the main JVM can be copied explicitly into the new one using the "clone" function (see above). This is NOT possible for variables or data structures, however.
 * Any arguments specified to the "`go`" command are deep-copied into the new JVM. This means that changes made to them in the new JVM are NOT reflected in the main one.
 * Functions in the main JVM *cannot* be passed as arguments to the new JVM. Or rather: if they are, they cannot be called.
@@ -962,7 +937,7 @@ In this case, the string is bounded by back-ticks, and the call to "interpolate"
 
 The other advantage of back-ticked template strings is that they can span multiple lines.
 
-The TBScript version of the Otto interpreter has been extended to allow template strings to be specified between back-ticks in this way. When this feature is used, the "interpolate" function is automatically called with the provided string as argument. This mirrors a slightly reduced version of the way ES6 "template strings" feature works. The key differences being..
+The TBScript version of the [Otto](Otto) interpreter has been extended to allow template strings to be specified between back-ticks in this way. When this feature is used, the "interpolate" function is automatically called with the provided string as argument. This mirrors a slightly reduced version of the way ES6 "template strings" feature works. The key differences being..
 
 * Tagged templates are not support (you cannot prepend a function name to the string).
 * Interpolation is performed by the function "interpolate()", which can be overridden.
@@ -1149,7 +1124,7 @@ See notes for "{client}.ssh" for information about using and configuring this ap
 
 ## loadScript(fileNameOrCode)
 
-Loads a JS script from the specified file, pre-processes it to convert the V6 extensions info the format that can be executed by OTTO's V5 engine and returns the cooked script as a string.
+Loads a JS script from the specified file, pre-processes it to convert the V6 extensions info the format that can be executed by [OTTO](Otto)'s V5 engine and returns the cooked script as a string.
 
 The syntax "cooking" handles V6 arrow functions and back-ticked strings.
 
@@ -1880,7 +1855,7 @@ An object that exposes elements of the GOLang tview module. It exposes the follo
 | tview.NewTreeNode( text) | returns a new tree node. |
 | tview.NewTreeView( ) | returns a new tree view. |
 
-These functions return objects which further expose a number of operations (many of which are available to JavaScript through otto's reflection mechanism). See the tview package documentation for details: https://github.com/rivo/tview
+These functions return objects which further expose a number of operations (many of which are available to JavaScript through [Otto](Otto)'s reflection mechanism). See the tview package documentation for details: https://github.com/rivo/tview
 
 A number of core tview enumerations are also exposed using names that start with an underbar. For example "`tview._AlignLeft`". These are..
 

@@ -1,22 +1,41 @@
-# TButil 2.0i - Turbonomic Command-Line Utility
+# TButil 2.0j - Turbonomic Command-Line Utility
 
-*Last updated: 12 Sep 2021*
+*Last updated: 14 Sep 2021*
 
 ## Introduction
 
-"tbutil" is a swiss-army-knife command line utility for accessing a running Turbonomic instance using the REST API. The utility provides a number of low and high level function abstractions, the full list of which can be displayed by running "tbutil" with no command line arguments.
+"tbutil" is a swiss-army-knife command line utility for accessing a running Turbonomic instance using the REST API (and other access methods). The utility provides a number of low and high level function abstractions, the full list of which can be displayed by running "tbutil" with no command line arguments.
 
 64-bit executable binaries are available for the Linux, MAC (aka "Darwin") and Windows operating systems.
 
 The tool is written in the Golang and JavaScript languages and makes extensive use of the Turbnomic GoLang API client library (turbo-api-client-lib).
 
-TButil includes an embedded JavaScript engine that can be used to format the output of queries or drive the API directly. A slightly extended instance of the pure-go "OTTO" JavaScript engine is used for this purpose. Note: "OTTO" is *not* "NODEJS", and attention has been paid to keeping the use of JS scripts as simple as possible (no need to wrestle with asynchronous I/O or promises).
+TButil includes an embedded JavaScript engine that can be used to format the output of queries or drive the API directly. A slightly extended instance of the pure-go "[OTTO](Otto)" JavaScript engine is used for this purpose. Note: "[OTTO](Otto)" is *not* "NODEJS", and attention has been paid to keeping the use of JS scripts as simple as possible (there is no need to wrestle with the complexities asynchronous I/O or promises).
+
+
+## Deploy in a pre-packaged Kubernetes Pod.
+
+A number of pre-packaged TbUtil pod flavours are available for use. At the time of writing, these include...
+
+* Base Pod (TbUtil with no additional features or plugins).
+* [Action Script foundation](K8S-ACTIONSCRIPTS).
+* [ChromeDP](K8S-CHROMEDP) - take UI screen shots from the command shell.
+* [Flexera Integration](K8S-FLEXERA).
+* [Hot-Warm backup](K8S-HOTWARM).
+* Full Pod (all feature pods combined into one).
+
+Other related pages:
+
+* [Pod installation instructions](K8S-INSTALL)
+* [Internals of the TbUtil Pods](K8S-INTERNALS)
+
 
 ## Download and Install pre-compiled binaries.
 
 [Click here](ZIP-DOWNLOAD) to download binaries for OVA or Laptop installation.
 
 Once you've downloaded the relevant ZIP, follow the instructions contained in [QUICK-INSTALL](QUICK-INSTALL). This takes you through the process step by step.
+
 
 ## Scripted non-interactive installation.
 
@@ -31,143 +50,38 @@ If you need to install using a script rather than by answering questions interac
 
 It is normally enough just to set the `TARGET_DIRECTORY_PATH` - this setting drives defaults for the other three variables.
 
+
 ## Configuring credentials
 
-Note: the approach for configuring credentials for IWO is described in the [IWO](IWO) document. What follows refers to Turbonomic and CWOM variants only.
+TbUtil (and TbScript) need to know the login credentials required to access the Turbonomic API (and other services of interest).
 
-Before using "tbutil" you need to determine the API user name, password and IP address or hostname of the Turbonomic VM and an optional port number (if not the default).
+These can be passed to the utility in a number of ways..
 
-These can be passed to the utility in one of four ways..
+* As an optionally shortened URL, given in the first parameter of the command line when running "tbutil".
+  * Eg: `tbutil administrator:adminPassword%21@turbo.home.com list groups -l`
+* A URL passed in the environment variable "TURBO_CREDENTIALS".
+* You can save the details in the file $HOME/.tbutilrc file (using the "tbutil save credentials" command) and refer to the block name (with a leading "@") as the first argument on the command line when running "tbutil" etc.
+  * Eg: `tbutil @turbo01 list groups -l`
+* If you save the credentials as the default block then you can omit any credentials reference from the command line entirely.
+  * Eg: `tbutil list groups -l`
+* You can refer to a saved credential block using the "TURBO_CREDENTIALS" env var.
 
-* As a URL, in the first parameter of the command line when running "tbutil".
-* As a URL in the environment variable "TURBO_CREDENTIALS".
-* Saved in the file $HOME/.tbutilrc (or the file named in the TURBO_CREDENTIALS_FILE environment variable) by the "tbutil save credentials" command (DONT edit this file by hand).
-* As a reference to a saved credemtial block, named in the "TURBO_CREDENTIALS" env var.
-
-The third or fourth approaches are the recommended ones.
-
-If one of the first two options is used, the credentials should be combined into a single string, the shortest form of which looks like..
-
-```
-username:password@host
-```
-
-Note: if the username or password include any special characters (such as "/", ":", "%", "+" or "@") that are part of the URL syntax, then these should be escaped using a "%" followed by the two hex digits that represent the character. For example: use "%21" to encode an exclamation mark (you dont need to worry about this issue when using "save credentials").
-
-The fuller format follows the URL syntax standard, but *must* include the basic authentication fields ...
-
-```
-[protocol://]username:password@host[:port][/base_path]
-```
-
-Here again: special characters must be escaped.
-
-If the credentials are to be saved into the .tbutilrc file (or equivalent) then the subcommand "save credentials" should be used to do this in order to save the password in an encrypted form. When answering the questions, you should NOT escape special characters - that will be done automatically for you.
-
-In this case, sets of credentials are saved in the file against key strings (which can be the turbo instance host name or anything else). The key is specified following a "@" as the first parameter of the tbutil command line when saving or using credentials.
-
-For example:
-
-```
-$ tbutil @demo1 save credentials
-... answer the questions asked
-$ tbutil @demo1 list markets -l
-```
-
-If the first argument is neither a "@name" or a URL and the TURBO_CREDENTIALS environment variable is not set, then the tool attempts to use the "default" block in the .tbutilrc file. This means that these two commands are equivalent..
-
-```
-$ tbutil list markets -l
-$ tbutil @default list markets -l
-```
-
-The fields of the credentials are...
-
-| Component | Description                                                                      |
-| --------- | -------------------------------------------------------------------------------- |
-| protocol  | either "http" or "https". The default is "https".                                |
-| username  | (mandatory) the API access user name or "?".                                     |
-| password  | (mandatory) the password to use or "?".                                          |
-| host      | (mandatory) the IP address (or resolvable host name) of the Turbonomic instance. |
-| port      | the port number. Default is 443 (for https) or 80 (for http).                  |
-| base_path | the URI base of the REST API. Default is "/vmturbo/rest".                        |
-
-For example, to list the known clusters, you can use the enviroment variable approach ...
-
-```
-$ export TURBO_CREDENTIALS="mickey.mouse:good-boy-pluto@10.11.12.13"
-$ tbutil list clusters -l
-```
-
-or the command line argument approach ...
-
-```
-$ tbutil mickey.mouse@good-boy-pluto@10.11.12.13 list clusters -l
-```
-
-or the default block "save credentials" approach ...
-
-```
-$ tbutil save credentials
-$ tbutil list clusters -l
-```
-
-or use an explict "save credentials" block ...
-
-```
-$ tbutil @testlab save credentials
-$ tbutil @testlab list clusters -l
-```
-
-or use a credentials block named in the environment variable ...
-
-```
-$ TURBO_CREDENTIALS="@testlab"
-$ tbutil save credentials
-$ tbutil list clusters -l
-```
-
-The IP address (and optionally; the port) can be modified when using the "@xxxx" syntax, to allow the same username and password to be used for a different instance. The syntax looks like this..
-
-```
-$ tbutil @testlab:10.10.13.227 list clusters -l
-$ tbutil @testlab:10.10.13.227:1443 list clusters -l
-```
-
-This allows the credentials saved using the "@testlab" key to be used to access the turbonomic instance at 10.10.13.227 (and optionally at a different port)
-
-To change just the port, leave the IP address out and use two colons..
-
-```
-$ tbutil @testlab::1443 list clusters -l
-```
-
-### SSH and MySQL DB Credentials (V6/Classic instances)
-
-In order to use the tbutil/tbscript features that allow access to a remote Turbonomic instance's database and/or file system, you need set the SSH and MySQL credentials. This is done using two variants of the "save credentials" command as follows..
-
-```
-tbutil @key save ssh credentials
-tbutil @key save db credentials
-```
-
-Note: when running `tbutil` or `tbscript` on the Turbonomic instance itself, you should NOT configure SSH credentials.
-
-
-### Storing credentials using a non-interactive script.
-
-When you run any of the "save credentials" family of sub commands, you can provide the answers to the questions using environment variables. If all the required variables are defined, the credential saving can be fully non-interactive. If you miss any out then those particular settings well be prompted for. The environment variables used for this purpose are the "TURBO_CRED_" ones.
-
-See the output of "tbutil help env-vars TURBO_CRED_" for a description of the supported variables.
+See [Credentials](Credentials) for full details.
 
 
 ## Command line conventions
 
-The tool implements a number of API actions which are identified by multi-word sub-commands, for example: "list groups", "export dynamic group", etc. The wording of these sub-commands is designed to be moderately self-explanatory.
+The tool implements a number of actions which are identified by multi-word sub-commands, for example: "list groups", "export dynamic group", etc. The wording of these sub-commands is designed to be moderately self-explanatory.
+
+You can see the full list of available commands by running..
+
+```bash
+tbutil help all
+```
 
 Many of these sub commands take an optional flag that describes how to format the output. These are common to many commands and have the same meaning in all contexts.
 
-The "list" commands typically list the relevant entity UUIDs when no flags are specified (use the "-l" option to get more detail).
+The "list" commands typically list the relevant entity UUIDs when no flags are specified but you can use the "-l" option to get more detail.
 
 Where a command requires textual input (for example: some of the "import" commands), tbutil may take it from the standard input. So if you run one of these without an input redirection, the command can silently appear to hang (but it is actully waiting for input).
 
@@ -175,7 +89,7 @@ The tool is not intended to expose ALL the available Turbonomi API calls via mne
 
 Many of the implemented sub-commands support a number of common option flags ([listed here](common-options)).
 
-It is the intention of the author to arrange for the tool to support all format flags on all relevant sub commands in due course. A subset of these combinations is currently avaiable - as documented in the help text that you can view by running the tool with no arguments.
+It is the intention of the author to arrange for the tool to support all format flags on all relevant sub commands in due course. A subset of these combinations is currently avaiable - as documented in the help text that you can view by running `tbutil help all`.
 
 Following the flag, any arguments required by the command are specified.
 
@@ -185,11 +99,19 @@ So, consider the following command line ..
 $ tbutil list actions -x actions.xlsx Market
 ```
 
-The requested sub command is "list actions" - which (you'd guessed) lists the actions for an entity who's UUID is given.
+The requested sub command is "list actions" - which (you'd probably guessed) lists the actions for an entity who's UUID is given.
 
 In this example, the entitiy UUID is the string "Market".
 
 The "-x" flag above tells the program to write it's output to the Excel workbook "actions.xlsx".
+
+Note that placing the options immediately after the sub command words is important. So, by way of example, the following will NOT work...
+
+```bash
+$ tbutil list actions Market -x actions.xlsx
+$ tbutil -x actions.xlsx last actions Market
+.. etc ..
+```
 
 
 ## JavaScript formatters.
@@ -263,46 +185,14 @@ if (rows.length == 0) {
 
 ### JS Language syntax extensions.
 
-The "otto" interpreter used by tbutil/tbscript is EcmaScript 5 compatible but we have added limited support for a couple of nice ES6 features too.
+The "[Otto](Otto)" interpreter used by tbutil/tbscript is EcmaScript 5 compatible but we have added limited support for a handful of nice ES6 features too, these are..
 
-#### Template strings
+* Template strings
+* Fat Arrow functions
+* Optional chaining
 
-Template strings are enclosed in back-tick quotes and can..
-- Span mutiple lines
-- Have embeded expressions that are expanded on evaluation.
+See [JsExtensions](JsExtensions) for details.
 
-Our implemented does NOT support the use of a leading function name to provide custom expansion but makes use of a fixed name function called "`interpolate`" instead. If you wish, you can provide an alternative implementation of this function. See the JS-ADDONS document for details.
-
-This feature is currently implemented as a custom patch to the "Otto" interpreter code.
-
-#### Arrow functions
-
-Arrow functions are "syntactic sugar" that are typically used to declare callback functions in a more visually appealing way. For example, the code...
-
-```
-myList.forEach(entity => { println(entity.name); });
-```
-
-Is equivalent to...
-
-```
-myList.forEach(function(entity) { println(entity.name); });
-```
-
-Our implementation of this feature works by performing source code parsing when scripts are loaded into tbscript (rather than by patching the otto interpreter). The following differences exists between tbscript's implementation and the full ES6 versions...
-- The code MUST be enclosed in braces or brackets following the arrow. Brackets are used to represent a single expression and a "return" is implied in this case. Braces are used to contain more complex logic and if the function returns a value, the code must include a "return" statement.
-- The function has the same scope conventions as a regular anonymous function. In particular there is no special handling of the "this" variable (so it's use should be avoided).
-
-Example: given the list of numbers, the three following lines are equivalent.
-
-```
-var numbers = [1,2,3,4,5,6];
-
-var oddNumbers = numbers.filter(n => ( n % 2 ));
-var oddNumbers = numbers.filter(n => { return n % 2; });
-var oddNumbers = numbers.filter(function(n) { return n % 2; });
-
-```
 
 ### Error handling
 
@@ -330,10 +220,10 @@ Just run "tbutil" with no arguments.
 ```text
 TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021
 Issued To   : chris.lowth@turbonomic.com
-GIT Tag     : 2.0i
-Commit Hash : c27cd5aa036b9e12377cdf705939ab580d596e59
-Commit Time : 2021-09-13 07:50:12 +0100
-Build Time  : 2021-09-13 07:52:31 +0100
+GIT Tag     : 2.0j
+Commit Hash : e10ed30311d502e49f5cd5f4ed6f4f4640249d5f
+Commit Time : 2021-09-15 14:09:04 +0100
+Build Time  : 2021-09-15 14:09:46 +0100
 (use "tbutil -version" for more version info)
 
 Usage:
@@ -382,7 +272,7 @@ The optional '{cred}' argument provides the credentials for the connection with 
 * Absent but no TURBO_CREDENTIALS defined: the "@default" block from .tbutilrc is used.
 
 Download code and docs from:
-   https://github.com/turbonomic/tbutil/blob/v2.0i/docs/release.md
+   https://github.com/turbonomic/tbutil/wiki
 ```
 
 ### Get the list of clusters
