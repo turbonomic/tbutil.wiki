@@ -1,6 +1,6 @@
 # PDF Plugin for TBUtil
 
-*Last updated: 13 Sep 2021*
+*Last updated: 16 Sep 2021*
 
 ---
 
@@ -62,6 +62,10 @@ If automatic page breaking is enabled and the cell goes beyond the limit, a page
 
 ## pdf.color[colourName]
 
+pdf.color is a JavaScript object that maps lower-case colour names to an array of their RGB codes.
+
+For example: `pdf.color.blue` has the value `[0, 0, 255]`.
+
 
 ## pdf.ellipse(x, y, rx, ry, degRotate, styleStr)
 
@@ -80,6 +84,9 @@ See: https://godoc.org/github.com/jung-kurt/gofpdf#Fpdf.GetFontSize
 
 `getFontSize()` returns the size of the current font in points the size in the unit of measure specified in `new()`. The second value can be used as a line height value in drawing operations. The return is a JS object with two fields: `ptSize` and `unitSize`.
 
+## pdf.getMargins()
+
+## pdf.getPageSize()
 
 ## pdf.getXY()
 
@@ -89,6 +96,29 @@ See: https://godoc.org/github.com/jung-kurt/gofpdf#Fpdf.GetXY
 
 Note: the value returned for the abscissa will be affected by the current cell margin. To account for this, you may need to either add the value returned by `getCellMargin()` to it or call `setCellMargin(0)` to remove the cell margin. 
 
+The return is an object with fields `x` and `y`.
+
+
+## pdf.imageOptions(imageNameStr, x, y, w, h, flow, options, link, linkStr)
+
+See: https://godoc.org/github.com/jung-kurt/gofpdf#Fpdf.ImageOptions
+
+`imageOptions` puts a JPEG, PNG or GIF image in the current page. The size it will take on the page can be specified in different ways. If both `w` and `h` are 0, the image is rendered at 96 dpi. If either `w` or `h` is zero, it will be calculated from the other dimension so that the aspect ratio is maintained. If `w` and/or `h` are -1, the dpi for that dimension will be read from the ImageInfoType object. PNG files can contain dpi information, and if present, this information will be populated in the ImageInfoType object and used in Width, Height, and Extent calculations. Otherwise, the SetDpi function can be used to change the dpi from the default of 72.
+
+If `w` and `h` are any other negative value, their absolute values indicate their dpi extents.
+
+Supported JPEG formats are 24 bit, 32 bit and gray scale. Supported PNG formats are 24 bit, indexed color, and 8 bit indexed gray scale. If a GIF image is animated, only the first frame is rendered. Transparency is supported. It is possible to put a link on the image.
+
+`imageNameStr` may be the name of an image as registered with a call to `registerImage()`. In this case, the image is loaded as a file. Alternatively, `imageNameStr` may directly specify a sufficiently qualified filename.
+
+However the image is loaded, if it is used more than once only one copy is embedded in the file.
+
+If `x` is negative, the current abscissa is used.
+
+If `flow` is true, the current `y` value is advanced after placing the image and a page break may be made if necessary.
+
+If `link` refers to an internal page anchor (that is, it is non-zero; see `addLink()`), the image will be a clickable internal link. Otherwise, if `linkStr` specifies a URL, the image will be a clickable external link.
+
 
 ## pdf.line(x1, y1, x2, y2)
 
@@ -97,11 +127,11 @@ See: https://godoc.org/github.com/jung-kurt/gofpdf#Fpdf.Line
 `line()` draws a line between points (`x1`, `y1`) and (`x2`, `y2`) using the current draw color, line width and cap style.
 
 
-## pdf.ln(n)
+## pdf.ln(h)
 
 See: https://godoc.org/github.com/jung-kurt/gofpdf#Fpdf.Ln
 
-`ln()` performs a line break. The current abscissa goes back to the left margin and the ordinate increases by the amount passed in parameter. A negative value of h indicates the height of the last printed cell. 
+`ln()` performs a line break. The current abscissa goes back to the left margin and the ordinate increases by the amount passed in parameter. A negative value of `h` indicates the height of the last printed cell. 
 
 
 ## pdf.multiCell(w, h, txtStr, borderStr, alignStr, fill)
@@ -147,6 +177,14 @@ See: https://godoc.org/github.com/jung-kurt/gofpdf#Fpdf.Rect
 `rect()` outputs a rectangle of width `w` and height `h` with the upper left corner positioned at point (`x`, `y`).
 
 It can be drawn (border only), filled (with no border) or both. `styleStr` can be "F" for filled, "D" for outlined only, or "DF" or "FD" for outlined and filled. An empty string will be replaced with "D". Drawing uses the current draw color and line width centered on the rectangle's perimeter. Filling uses the current fill color. 
+
+
+## pdf.registerImageOptions(fileStr, options)
+
+See: https://godoc.org/github.com/jung-kurt/gofpdf#Fpdf.RegisterImageOptions
+
+`registerImageOptions` registers an image, adding it to the PDF file but not adding it to the page. Use `imageOptions()` with the same filename to add the image to the page. Note that `imageOptions()` calls this function, so this function is only necessary if you need information about the image before placing it. See `imageOptions()` for restrictions on the image and the "tp" parameters.
+
 
 ## pdf.setColor(type, r, g, b)
 

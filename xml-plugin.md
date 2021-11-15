@@ -1,6 +1,6 @@
 # XML Plugin for TBUtil
 
-*Last updated: 1 Jun 2021*
+*Last updated: 22 Oct 2021*
 
 ---
 
@@ -18,7 +18,7 @@ var x = plugin("xml-plugin");
 ```
 
 
-## loadXml(fileName)
+## loadXml(fileName [, cast])
 
 Loads the spcified local XML file, parses it and populates a JS object with it's contents using a simplified schema.
 
@@ -39,7 +39,7 @@ Using `loadXml`...
 See also: `parseXml()`
 
 
-## loadXmlSeq(fileName)
+## loadXmlSeq(fileName [, cleanup [, cast [, trimWhite]]])
 
 Loads the spcified local XML file, parses it and populates a JS object with it's contents, supporting all XML features using special field names that begin with a "#" character.
 
@@ -55,6 +55,12 @@ var obj = x.loadXmlSeq("/srv/tomcat/data/topology/DefaultGroups.group.topology")
 
 This style of object is more complex to nagivate but is suitable for writing back using the `writeXmlSeq()` method.
 
+If `cleanup` is specified and set to true then the returned JSON will have some simplification applied to it (you cant use the resulting JSON in writeXmlSeq however).
+
+If `cast` is specified and set to true then boolean, float and integer fields will be cast to the relevent type, if possible.
+
+If `trimWhite` is specified and set to true, then white space will be trimmed from text fields.
+
 
 ## parseXml(xml_document_text)
 
@@ -65,7 +71,7 @@ var obj = x.parseXml(xml_doc);
 ```
 
 
-## writeXmlSeq(fileName, object)
+## writeXmlSeq(fileName, object [, indent])
 
 Writes the contents of an object that was created using `loadXmlSeq` to the specified XML file.
 
@@ -74,3 +80,5 @@ Provided the strucure of the object is maintained between `loadXmlSeq` and `writ
 ```javascript
 x.writeXmlSeq("DefaultGroups.group.topology", obj);
 ```
+
+If `indent` is true, then the output will be indented for readability.

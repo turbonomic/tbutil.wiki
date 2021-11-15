@@ -1,6 +1,6 @@
 # ChromeDP Plugin for TBUtil
 
-*Last updated: 21 Aug 2021*
+*Last updated: 14 Oct 2021*
 
 ---
 
@@ -83,7 +83,7 @@ var table1rows = p.nodes("tr", [ "byQueryAll", p.fromNode(tables[0].nodeID) ]);
 
 ```
 
-A call to `nodes` with no `cacheNodes` option clears the cache. Calls with the `cacheNodes` option set augment any existing cache with the newly mached node details. Other plugin methods (such as `get` dont change the cache contents).
+A call to `nodes` with no `cacheNodes` option clears the cache. Calls with the `cacheNodes` option set augments any existing cache with the newly mached node details. Other plugin methods (such as `get` dont change the cache contents).
 
 
 ## Exposed methods
@@ -283,6 +283,8 @@ If no selector or options are specified then a screen-shot of the visible screen
 
 The `fileName` **must** have an extension of ".png".
 
+If the `options` list includes the string "**--save-trimmed**" then a copy of the image, trimmed of white spaces around the edges will be saved in a directory called "trimmed" in the same parent directory as the specified `fileName`.
+
 Example:
 
 ```javascript
@@ -305,6 +307,19 @@ If `name` is null, then a map of all attributes is returned, otherwise just the 
 
 If `value` is null then RemoveAttribute is called, otherwise `SetAttributeValue`.
 
+
+### callFunction(selection, jsFunction [, jsArgs [, options]])
+
+Executes the jsFunction (must be a JS function), passing the jsArgs to it. The `selection` and `options` identify a DOM object that will be the "this" for the function call.
+
+The function must include a return value (which cannot be `null` or `undefined`).
+
+Example:
+
+```javaScript
+var rtn = p.callFunction("html", "function (mesg) { console.log(mesg); return true; }", [ "hello world"]);
+
+```
 
 ### focus(selection [, options])
 

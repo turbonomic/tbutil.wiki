@@ -1,6 +1,6 @@
 # SMTP Plugin for TBUtil
 
-*Last updated: 7 Sep 2021*
+*Last updated: 10 Nov 2021*
 
 ---
 
@@ -28,19 +28,21 @@ Where `config` is an object that contains the follow fields..
 
 | Field name | Description |
 | ---------- | ----------- |
-| authType   | The type of authentication to use. Valid values are "none", "plain" (default if password is specified) or "cramMd5" (default if secret is specified). |
+| authType   | The type of authentication to use. Valid values are "none", "plain" (default if password is specified), "cramMd5" (default if secret is specified), "login" or "ntlm". |
 | bcc        | An array of strings containing blind-carbon-copy recipient email addresses. |
 | cc         | An array of strings containing carbon-copy recipient email addresses. |
-| enableSsl  | Boolean: should an SSL-encrypted connection to the server be used? |
-| enableTls  | Boolean: should a TLS-encrypted connection to the server be used? |
+| enableSsl  | Boolean: should an SSL-encrypted connection to the server be used?<br>This style of encryption starts full encrypted like HTTPS does. |
+| enableTls  | Boolean: should a TLS-encrypted connection to the server be used?<br>This starts the protocol in clear text and uses "STARTTLS" to switch to an encrypted exchange early on in the handshake. |
 | from       | The email address of the sender of the email. |
 | headers    | A JS object containing additional headers for the email. This must be a string-to-string map. The following headers should NOT be specified here because they are populated using other fields.. `to`, `cc`, `bcc`, `subject`, `from`, `date`, `mime-version`, `content-type`, `x-sent-using`. |
 | host       | If authType is "plain", then this is the name of the host. |
 | identity   | If authType is "plain", then this is the optional identity string. |
+| ntlmVersion | Specifies the NTLM protocol version to use. May be "1" or "2". Only relevant if authType is "ntlm". |
 | parts      | An array of email content objects. See below. |
 | password   | If authType is "plain", then this is the password. |
 | secret     | If authType is "cramMd5", then this is the authentication secret. |
 | server     | The SMTP server and port (delimited by a colon) to connect to. |
+| skipHostChecks | boolean: If "true", then local checks on the validity of the specified host name are skipped. (not recommended). |
 | subject    | The subject for the email. |
 | to         | An array of strings containing recipient email addresses. |
 | user       | If authType is "plain" or "cramMd5", then this is the user name. |
@@ -54,6 +56,8 @@ The `authType` field determines which of the authentication fields are relevant 
 | none      | none. |
 | plain     | identity, user, password, host |
 | cramMd5   | user, secret. |
+| login     | user, password. |
+| ntlm      | host, user, password, ntlmVersion. |
 
 The `parts` field is an array of sub-objects, each of which contains the following fields.
 

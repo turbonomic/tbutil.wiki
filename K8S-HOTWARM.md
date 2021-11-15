@@ -2,9 +2,19 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 15 Sep 2021 |
+| Date           | 15 Nov 2021 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.0j |
+| TBUtil version | 2.0k |
+
+
+## Important note: Use cases.
+
+_This tool copies configuration data from an active "HOT" Turbonomic V8 (CWOM 3) system to a standby "WARM" one that runs the EXACT SAME VERSION of software._
+
+_If, however you need a way to migrate configuration from one Turbonomic V8 instance to another of an earlier release, then you should first upgrade the older instance to match the newer, then (and only then) you can use the tool described here in "single shot" mode to perform the migration (see the "Single-Shot mode" section, below)._
+
+_If you are looking for an approach to migrating from Turbonomic V6 to V8 (or CWOM 2 to 3), then "[TbMigrate](https://github.com/turbonomic/tbmigrate)" is what you need, not this tool._
+
 
 
 ## Introduction
@@ -130,7 +140,7 @@ Install the container as a K8S pod onto the warm instance by following [these in
 
 If your requirements including the mirroring of dashboards, then:
 * install the pod on the hot system as well, following the same instructions as above for the warm.
-* once the pod has been installed on the hot, give it's "tbutil" user a temporary password..
+* once the pod has been installed on the hot, give its "tbutil" user a temporary password..
   * `kubectl get pods`  (note the tbutil-hotwarm pod's full name)
   * `kubectl exec -ti TBUTIL-HOTWARM-POD-FULL-NAME-HERE -- sudo passwd tbutil`
   * note: you should NOT do this on the warm instance.
@@ -241,12 +251,34 @@ Once the "hot" is ready to be restarted, take these steps in this order..
 - If your use-case involves mirroing dashboards then make sure the tbutil-hotwarm pod is present and running on the hot instance too. If it's not, then re-install it and re-run the configuration step from the warm (see the instructions above).
 
 
+### Single-shot mode.
+
+An increasinly common request is for a mechanism to migrate configuration between two V8 instances, potentialy of different versions. Whilest that is not what this tool was originally designed for, it can aid in that task. The approach to take is outlined below.
+
+We call this "single-shot" mode because the intention, in this use case, is not to run the logic regularly on a timer but to run it by hand for the purpose of performing a one-off migration.
+
+1. Install the new target instance, supply it with a license and administrator password but DO NOT configure any targets. The version of the new instance should be the same (or later) than the version of the original instance (you cannot "downgrade" using this tool).
+2. Bring the older of the two instances into line with the newer in terms of version by applying the required update and allow it to come all the way back up. Then verify that the update has "taken" correctly and resolve any issues before proceeding.
+3. Install the HOT-WARM tool as described in this document, defining the new (currently empty) instance as the "warm" and the original (populated and now updated) version as the "hot".
+4. Configure the tool as described in this document but when the "hot-warm-setup" script asks about the time for scheduled execution answer "N" for "never".
+5. Run the following command in the warm (new) instance's pod (replacing the text HOT_IP with the hot (source) instance's IP address)..
+   - `/bin/sh /usr/local/scripts/hot-warm-cronjob.sh HOT_IP`
+6. Log in to the warm (new) instance's UI and fill out the credential secrets (eg: passwords) for all the targets and wait for them to validate and discover - this could take a couple of hours (or more) for large infrastructures.
+7. Once discovery is fully complete, repeat step 5 to migrate groups and other elements that could not be built first time round because of the non-validated targets.
+8. Immediately repeat step 5 again if you have any "scoped" targets (like SMTP, SqlServer, etc). Then use the UI to update their credentials (if any) and wait for ALL the targets to validate and complete their discovery.
+9. Finally: once all the targets have validated and discovered, run step 5 one last time.
+10. Review the log file (but note that it is expected that the earlier runs will all report errors - you should focus on errors reported for the last run only).
+11. Manually configure any action scripts or other integrations to refer to the new instance.
+12. Check and check again that the new instance configuration is correct (allowing for the fact that no actions will be generated yet).
+13. Once you are happy with the results of the migration, follow the "fail over" instructions, above to cause the new instance to become the master.
+
+
 ## Administration tasks
 
 
 ### 1: Reviewing the Log file.
 
-The mechanism writes details of it's progress (and any errors and warnings) to the file `/home/tbutil/hot-warm.log` in the warm system's pod. Review this from time to time to check for issues.
+The mechanism writes details of its progress (and any errors and warnings) to the file `/home/tbutil/hot-warm.log` in the warm system's pod. Review this from time to time to check for issues.
 
 
 ### 2: Running the full sync in real time.
@@ -277,9 +309,9 @@ tbutil import into warm -config /usr/local/config/hotwarm.json data.d
 
 ### 4: Importing from a previous extract.
 
-*Note: this feature was introduced in version 2.0j of the tbutil and will not work with earlier versions.*
+*Note: this feature was introduced in version 2.0j of tbutil and will not work with earlier versions.*
 
-The tool retains five copies of the extract directory. "data.d" is the most recent. "data.1" is the previous one, "data.2" is that one before that. etc. You can list these and see the date/time when they where created by running the running these commands in the warm instance pod..
+The tool retains five copies of the extract directory. The directory "data.d" is the most recent, "data.1" is the previous one, "data.2" is that one before that. etc. You can list these and see the date/time when they where created by running the running these commands in the warm instance pod..
 
 ```bash
 cd
@@ -291,18 +323,20 @@ If you want to import from one of the earlier extracts by hand then run the comm
 
 ### 5: Pausing / restoring the mechanism.
 
-*Note: this feature was introduced in version 2.0j of the tbutil and will not work with earlier versions.*
+*Note: this feature was introduced in version 2.0j of tbutil and will not work with earlier versions.*
 
-If you wish to stop the mechanism running for a while, just create the file `/home/tbutil/PAUSE-HOT-WARM` in the warm instance's pod. The following command (executed in the pod) will do that..
+If you wish to stop the mechanism running for a while, just create the file `/home/tbutil/PAUSE-HOT-WARM` in the warm instance's pod. The following commands (executed in the pod) will do that..
 
 ```bash
-touch /home/tbutil/PAUSE-HOT-WARM
+cd
+touch PAUSE-HOT-WARM
 ```
 
-To allow the mechanism to run from the next time it's cron job executes, just delete the file again by running the following command in the warm instance pod..
+To allow the mechanism to run from the next time its cron job executes, just delete the file again by running the following commands in the warm instance pod..
 
 ```bash
-rm /home/tbutil/PAUSE-HOT-WARM
+cd
+rm PAUSE-HOT-WARM
 ```
 
 
@@ -324,7 +358,6 @@ If the password changes in the hot instance and you are copying dashboards (and 
 
 ```bash
 hot tbutil save local credentials
-exit
 ```
 
 *Note: If your installation uses a release prior to 2.0j, then you will need to execute a shell in the hot instance pod and run `tbutil save local credentials` from there to change the hot instance password in the slave-pod style of deployment (the "hot" command was introduced in 2.0j).*

@@ -2,9 +2,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 15 Sep 2021 |
+| Date | 15 Nov 2021 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil Version | 2.0j |
+| TBUtil Version | 2.0k |
 
 TBUtil is a command-line utility for accessing various features of Turbonomic/CWOM. It also includes a customised JavaScript 5 programming environment to allow users to develop custom scripts and reports.
 
@@ -26,14 +26,13 @@ The following flavours are currently available:
 | [chromedp](K8S-CHROMEDP) | An experimental TBUtil container with features that allow a headless Chrome browser to be controlled. This can be used to extract PNG images of Turbo UI widgets - etc. This is quite a big pod because it includes the "chromium" browser package. |
 | [hotwarm](K8S-HOTWARM) | A TBUtil container with features for hot/warm standby backup of the Turbonomic system. |
 | [flexera](K8S-FLEXERA) | A TButil container with features for extracting VM, Host and Cluster details into CSV files that can be imported into Flexera. |
-| full | All the above the features, merged into a single container. Note: if you want to use the "chromedp" plugin, then you will need to add the "chromium" package to the pod. It is omitted from the standard pod in order to reduce its size. |
-
-
+| healthcheck | A TBUtil container with the features need to auto-generate a health-check document. This is designed for use by the Turbonomic field team only, and requires a PIN number to be entered before it can be used. |
+| full | All the above the features (except "healthcheck"), merged into a single container. Note: if you want to use the "chromedp" plugin, then you will need to add the "chromium" package to the pod. It is omitted from the standard pod in order to reduce its size. |
 
 
 ## Downloads
 
-When the instructions that follow require a file to be downloaded, refer to the following table and click on the relevant link. You will not need all of these, so please read on and come back to this table to download the files that the instructions refer to.
+When the instructions that follow require a file to be downloaded, refer to the following table and click on the relevant link. You will not need all of these, so please read on and come back to this table to download the file that the instructions refer to.
 
 Please note: `github` uses URL redirection for released files (such as those listed in the table below). This means that if you download using the `curl` Linux command, you need to use the options "-O" and "-L" (not just "-O") when downloading. For example:
 
@@ -41,38 +40,25 @@ Please note: `github` uses URL redirection for released files (such as those lis
 curl -O -L https://...........
 ```
 
-And **always** check the MD5 sum of any files downloaded before attempting to use them. You can do this by running the `md5sum` command and comparing the last eight characters of the hex string it displays against the file in the table below. The Linux command for this is..
+And **always** check the MD5 sum of any files downloaded before attempting to use them. You can do this by running the `md5sum` command and comparing the hex string it displays against the "Check Sum" column in the table below.
+
+The Linux command for this is..
 
 ```base
 md5sum FILE-NAME-GOES-HERE
 ```
 
-<span style="color:  red">;**NOTE:** If you get a "file not found" or equivalent error when donwloading any of these files, then (a) check that you are using the right URL but also (b) check that you are referring to the most recent release (we sometimes take the downloads for old releases down).</span>
+<span style="color:  red">**NOTE:** If you get a "file not found" or equivalent error when donwloading any of these files, then (a) check that you are using the right URL but also (b) check that you are referring to the most recent release (we sometimes take the downloads for old releases down).</span>
 
-| Flavour | Zip | deploy-online.yaml |
-| ------- | --- | ------------------ |
-| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-base-k8s-2.0j.zip)<br><span style="color: orange">e6733925</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/base/deploy-online.yaml)<br><span style="color: orange">34d3303c</span> |
-| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-actionscripts-k8s-2.0j.zip)<br><span style="color: orange">68abb42e</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/actionscripts/deploy-online.yaml)<br><span style="color: orange">50825c76</span> |
-| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-hotwarm-k8s-2.0j.zip)<br><span style="color: orange">a66d5ab9</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/hotwarm/deploy-online.yaml)<br><span style="color: orange">9e934d0b</span> |
-| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-chromedp-k8s-2.0j.zip)<br><span style="color: orange">065eedcf</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/chromedp/deploy-online.yaml)<br><span style="color: orange">528c39d5</span> |
-| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-flexera-k8s-2.0j.zip)<br><span style="color: orange">1d8f2720</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/flexera/deploy-online.yaml)<br><span style="color: orange">00d8e732</span> |
-| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0j/tbutil-full-k8s-2.0j.zip)<br><span style="color: orange">bc61333a</span> | [click here](https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/full/deploy-online.yaml)<br><span style="color: orange">0261787e</span> |
-
-
-
-## Volume type
-
-As a rule: Turbonomic OVA versions before 8.1.5 used Gluster/Heketi volumes, as do installations that were updated to 8.1.5 from earlier versions. Newly installed version 8.1.5 systems and later use a local storage volume type. Installations built directly on customer's K8S infrastructure may use other types.
-
-You will need to know what type is in use in your case before installing the TbUtil container. To discover this, run the following command and look at the contents of the STORAGECLASS column.
-
-```
-kubectl get pvc -n turbonomic
-```
-
-If the storage class is "gluster-heketi", "turbo-local-storage" or "ibmc-file-gold-gid" then the volume and PVC will be created for you automatically (though you will first need to create a specific folder if the class is "turbo-local-storage" - more on this later).
-
-If the storage class is not one of those, then you will need to create a K8S PVC called "tbutil-{FLAVOUR}-volume" by hand in the "turbonomic" namespace before deploying the tbutil pod.
+| Flavour | Zip File | Check Sum |
+| ------- | -------- | --------- |
+| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-actionscripts-k8s-2.0k.zip) | <span style="color: orange">bf3f8a0c88e8788dedff678bf36c2ffb</span> |
+| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-base-k8s-2.0k.zip) | <span style="color: orange">31a8b304918e944bd43f01412797316f</span> |
+| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-chromedp-k8s-2.0k.zip) | <span style="color: orange">085aadf68a17975271898fde83bc4868</span> |
+| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-flexera-k8s-2.0k.zip) | <span style="color: orange">bd2080b9fedd7040b1f7c4255d2c9d8f</span> |
+| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-full-k8s-2.0k.zip) | <span style="color: orange">81966376b080091bffbe4a354420b0b0</span> |
+| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-healthcheck-k8s-2.0k.zip) | <span style="color: orange">ede270855b07466b2bb1103f37859324</span> |
+| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-hotwarm-k8s-2.0k.zip) | <span style="color: orange">2e1dd6396634967e1af338a55e2fc799</span> |
 
 
 ## Unlock key.
@@ -88,110 +74,99 @@ In order to complete the installation, you will need to obtain a key. Please rea
 
 Off-line installation is the process of deploying a TBUtil container POD into a Kubernetes environment that has no direct connection to the public (or private) docker hub. This will be the case on some Turbonomic OVA installations.
 
-1. Download the container `tbutil-{FLAVOUR}-k8s-2.0j.zip` file by clicking on the relevant entry in the "Zip" column in the "Downloads" table above. This should download it onto your laptop/desktop system.
+1. Download the container `tbutil-{FLAVOUR}-k8s-2.0k.zip` file by clicking on the relevant entry in the "Zip" column in the "Downloads" table above. This should download it onto your laptop/desktop system.
 
 2. Copy the downloaded zip file into the `/tmp` directory on the Turbonomic OVA system using WinSCP (on Windows), scp or sftp (on Linux or MAC) or equivalent.
 
 > For example (copying the 'hotwarm' zip file from a linux desktop)..
 > <pre>
-> [chris@song1 ]$ <b>scp tbutil-hotwarm-k8s-2.0j.zip turbo@10.11.19.111:/tmp</b>
-> tbutil-hotwarm-k8s-2.0j.zip                 100%   16MB   2.1MB/s   00:08  </pre>
+> [chris@song1 ]$ <b>scp tbutil-hotwarm-k8s-2.0k.zip turbo@10.11.19.111:/tmp</b>
+> tbutil-hotwarm-k8s-2.0k.zip                 100%   16MB   2.1MB/s   00:08  </pre>
 
 3. Log in to the Turbonomic system as user "turbo" using SSH (the popular free "putty" app is a good tool for this for windows users).
+
 4. Unzip the file using the `unzip` command (or your equivalent). This will create some new files in the current directory.
 
 > For example (unzipping the 'hotwarm' zip file)..
 > <pre>
 > [turbo@node1 ~]$ <b>cd /opt/turbonomic</b>
-> [turbo@node1 ~]$ <b>unzip /tmp/tbutil-hotwarm-k8s-2.0j.zip </b>
-> Archive:  tbutil-hotwarm-k8s-2.0j.zip
+> [turbo@node1 ~]$ <b>unzip /tmp/tbutil-hotwarm-k8s-2.0k.zip </b>
+> Archive:  tbutil-hotwarm-k8s-2.0k.zip
 >   inflating: README.md               
->   inflating: deploy-lab.yaml         
->   inflating: deploy-offline.yaml     
->   inflating: deploy-online.yaml      
->   inflating: tbutil-hotwarm-2.0j.tgz  </pre>
+>   inflating: tbutil-hotwarm-2.0k.tgz
+>   inflating: yamlmaker  </pre>
 
 5. Push the container image into the local docker using the commands:
-    - `gunzip -v tbutil-{FLAVOUR}-2.0j.tgz`
-    - `sudo docker image load -i tbutil-{FLAVOUR}-2.0j.tar`
+    - `gunzip -v tbutil-{FLAVOUR}-2.0k.tgz`
+    - `sudo docker image load -i tbutil-{FLAVOUR}-2.0k.tar`
     - `sudo docker images | fgrep tbutil-{FLAVOUR}`
 
 > For example (loading and checking the 'hotwarm' image)..
 > <pre>
-> [turbo@node1 ~]$ <b>gunzip -v tbutil-hotwarm-2.0j.tgz </b>
-> tbutil-hotwarm-2.0j.tgz:  58.8% -- replaced with tbutil-hotwarm-2.0j.tar
+> [turbo@node1 ~]$ <b>gunzip -v tbutil-hotwarm-2.0k.tgz </b>
+> tbutil-hotwarm-2.0k.tgz:  58.8% -- replaced with tbutil-hotwarm-2.0k.tar
 > 
-> [turbo@node1 ~]$ <b>sudo docker image load -i tbutil-hotwarm-2.0j.tar </b>
-> Loaded image: tbutil-hotwarm:2.0j
+> [turbo@node1 ~]$ <b>sudo docker image load -i tbutil-hotwarm-2.0k.tar </b>
+> Loaded image: tbutil-hotwarm:2.0k
 > 
 > [turbo@node1 ~]$ <b>sudo docker images | fgrep tbutil-hotwarm </b>
-> tbutil-hotwarm    2.0j       6d127268e6dd        2 minutes ago        41.7MB  </pre>
+> tbutil-hotwarm    2.0k       6d127268e6dd        2 minutes ago        41.7MB  </pre>
 
 
-Now, jump to the steps listed in the section "Installing the K8S components", below.
+Now, jump to the steps listed in the section "Installing the K8S components", below. When running the "yamlmaker" tool you should select "no repository" in answer to the question "container image repository".
 
 
 ## On-Line installation
 
-On-line installation is the process of deploying the latest TBUtil container POD into a Kubernetes environment that has direct connection to the public docker hub via the internet, or access to a private repository into which the container images has been loaded.
+On-line installation is the process of deploying the latest TBUtil container POD into a Kubernetes environment that has direct connection to the public docker hub via the internet, or access to a private repository into which the container image has been loaded.
 
-1. Download the `deploy-online.yaml` file using "`wget`", "`curl`" or equivalent. For example you could use one of..
-   - `wget https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/{FLAVOUR}/deploy-online.yaml`
-   - `curl -O -L https://raw.githubusercontent.com/turbonomic/tbutil/v2.0j/yaml/{FLAVOUR}/deploy-online.yaml`
+1. Download the `yamlmaker` tool into the `turbo` user's home directory on the OVA (or a location from which your local copy of the `kubectl` utility can be called to access your K8S cluster) using "`wget`", "`curl`" or equivalent. For example you could use one of..
+   - `wget https://github.com/turbonomic/tbutil/releases/download/v2.0k/yamlmaker`
+   - `curl -O -L https://github.com/turbonomic/tbutil/releases/download/v2.0k/yamlmaker`
 
 Now, continue with the steps listed in the section "Installing the K8S components", below.
 
 
 ## Installing the K8S components.
 
-1. Identify which storage class your installation uses. You do this by running the following command, and looking the value in the STORAGECLASS column.
+1. Run the `yamlmaker` tool (note: it will use your "kubectl" command to access the cluster).
+   - `./yamlmaker`
+   - The following questions will be asked..
+     | Question    | Notes |
+     | ----------- | ----- |
+     | Pod Flavour | Press the space bar and select the flavour of pod you wish to install. |
+     | TBUtil Pod Version | enter "2.0k" or other TbUtil version if you wish. |
+     | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
+     | Repository  | Press the space bar to select the repository to use. If you choose "other reachable repository", then you wil need to edit the generated yaml file to update it with the details. Choose "no repository" for an off-line installation. |
+     | Timezone    | Enter a valid timezone. This must be have a value that is known to the [IANA Time zone database](https://www.iana.org/time-zones) as used in Alpine Linux. For example "Europe/London", or "GMT". |
+   - You can use the following keys when using `yamlmaker`..
+     | Key | Description |
+     | --- | ----------- |
+     | Tab or Down arrow | Move to next field |
+     | Up arrow | Move to previous field |
+     | Space | Open the selector list (if any) for the current field or select the highlighted selection. |
+     | Enter | Open the selector list (if any) for the current field or select the highlighted selection or button. |
+   - Select the "SAVE" when all questions have been answered.
+   - This will create one more yaml files and potentially display some warning messages (which you should read and take action on).
 
-```
-kubectl get pvc -n turbonomic
+2. Review the created yaml files and make any required edits (including those mentioned in the warnings displayed by the tool). The files that are created will be listed against the message "`**** Written: `" displayed when the tool finishes. There are two possibilities, depending on your answers to the questions and the status of the K8S cluster..
+   - `deploy-tbutil-{FLAVOUR}.yaml`
+   - `pv-tbutil-{FLAVOUR}.yaml`
 
-```
+3. If a `pv-tbutil-{FLAVOUR}.yaml` file was created, apply it to create the persistent volume.
+   - `kubectl apply -f pv-tbutil-{FLAVOUR}.yaml`
 
-> For example (showing that this system uses 'gluster-heketi' volumes)..
-> <pre>
-> [turbo@node1 ~]$ <b>kubectl get pvc -n turbonomic</b>
-> NAME       STATUS  VOLUME                   CAPACITY  ACCESS MODES  STORAGECLASS    AGE
-> api        Bound   pvc-66fe88cd-d31a-11ea   1Gi       RWO           gluster-heketi  279d
-> api-certs  Bound   pvc-66ff87d5-d31a-11ea   1Gi       RWO           gluster-heketi  279d
-> arangodb   Bound   pvc-66ff84eb-d31a-11ea   100Gi     RWO           gluster-heketi  279d </pre>
+4. Then apply the deployment yaml using the commmand..
+   - `kubectl apply -f deploy-tbutil-{FLAVOUR}.yaml`
 
-2. If the storage class was shown as "`turbo-local-storage`" then create the required directory using the following commands:
-    - `sudo mkdir /data/turbonomic/tbutil-{FLAVOUR}`
-    - `sudo chmod 777 /data/turbonomic/tbutil-{FLAVOUR}`
-
-> For example (creating the directory for the 'hotwarm' flavour)..
-> <pre>
-> [turbo@node1 ~]$ <b>sudo mkdir /data/turbonomic/tbutil-hotwarm</b>
-> [turbo@node1 ~]$ <b>sudo chmod 777 /data/turbonomic/tbutil-hotwarm</b> </pre>    
-
-3. If the volume type is _not_ "gluster-heketi", "turbo-local-storage" or "ibmc-file-gold-gid", then create a Kubernetes PVC called "tbutil-{FLAVOUR}-volume" by hand and check that it is created correctly.
-
-4. Review the downloaded deployment yaml files and make any required edits.
-   - Review "deploy-online.yaml" or "deploy-offline.yaml" as appropriate.
-   - You might need to change the timezone ("TZ" environment variable) in the deploy yaml file (in the field group: `spec / template / spec / containers / env`). This must be have a value that is known to the [IANA Time zone database](https://www.iana.org/time-zones) as used in Alpine Linux. For example "Europe/London", or "GMT".
-   - If you are using a private container repository, then you will need to change the image name in the yaml file. This field is found at `spec / template / spec / containers / image`.
-
-5. Create the deployment and POD by running one of these two commands (depending on whether you are doing an on-line or off-line installation).
-    - `kubectl apply -f deploy-online.yaml`
-    - `kubectl apply -f deploy-offline.yaml`
-
-> For example (creating the 'hotwarm' flavour deployment, off line)..
-> <pre>
-> [turbo@node1 ~]$ <b>kubectl apply -f deploy-offline.yaml </b>
-> deployment.apps/tbutil-hotwarm created
->
-> [turbo@node1 ~]$ <b>kubectl get pods | grep tbutil-hotwarm</b>
-> tbutil-hotwarm-85df445bfb-nzqv6   1/1   Running   0   25s </pre>
-
-  You may see a tbutil-{FLAVOUR} pod get created, then another and then the original one be deleted. Wait until this activity has settled down and you have a single "Running" POD with a state of "1/1".
+5. Check the status of the pod using the following command (where {NAMESPACE} should be replaced with "turbonomic" or "tbutil", depending on the answer you gave to the namespace question asked by `yamlmaker`).
+   - `kubectl get pods -n {NAMESPACE}`
 
 6. Open the bash shell in the pod using the commands:
-    - `pod=$(kubectl get pods | awk '/tbutil-{FLAVOUR}/ {print $1}')`
-    - `kubectl exec -ti "$pod" -- /bin/bash`
+   - `kubectl exec -ti deploy/tbutil-{FLAVOUR} -- /bin/bash`
+   - If that reports that the `deploy/..` syntax is not supported in your kubectl version, then use..
+   - `pod=$(kubectl get pods | awk '/tbutil-{FLAVOUR}/ {print $1}')`
+   - `kubectl exec -ti "$pod" -- /bin/bash`
 
 > For example (for the 'hotwarm' flavour deployment)..
 > <pre>
@@ -212,22 +187,11 @@ kubectl get pvc -n turbonomic
 > 
 > tbutil@tbutil-hotwarm-85df445bfb-nzqv6:~ $ </pre>
 
-7. Save the unlock key you obtained earlier into `/home/tbutil/.tbutilissue`. There are several ways to do this using standard linux commands. One easy way is to use the shell "read" command to allow the unlock key to be pasted into a shell variable and then written to the file. To use this approach; make sure you are logged into the pod (as described above) and run the command:
-    - `read -p "Key: " key`
+7. Save the unlock key you obtained earlier into `/home/tbutil/.tbutilissue`. The web page will have given you some hints on how to apply the key it generated. Follow those instructions now. Then check that this has worked by running the following command..
 
-    You should see the prompt "Key:".
+   - `tbutil -V`
 
-    Cut-and-paste the unlock text into the putty window and press return - you should get the shell prompt back.
-
-    Next: save the contents of the variable into the file using the command..
-
-    - `echo "$key" > /home/tbutil/.tbutilissue`
-
-    Then check that this has worked by running the following command..
-
-    - `tbutil -V`
-
-    This should show the tbutil version information, WITHOUT the "Please install a valid unlock key file" message.
+   This should show the tbutil version information, WITHOUT the "Please install a valid unlock key file" message.
 
 > For example (using the cut-and-paste approach described above)..
 > <pre>
@@ -239,7 +203,7 @@ kubectl get pvc -n turbonomic
 > tbutil@tbutil-hotwarm-85df445bfb-nzqv6:~ $ <b>tbutil -V</b>
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021
 > Issued To   : mickey.mouse@mail.example.com
-> GIT Tag     : 2.0j
+> GIT Tag     : 2.0k
 > Commit Hash : fd883c00e0634c4b15b13df26b83d305d603e47f
 > Commit Time : 2021-05-05 12:14:47 +0100
 > Build Time  : 2021-05-05 12:16:14 +0100

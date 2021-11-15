@@ -90,7 +90,7 @@ println(x?.one?.two());
 
 ## Custom functions and global variables.
 
-TbScript supports an extensive set of functions, global variables, object types and addition object methods that go beyond those supported by the [Otto](Otto) interpreter. These are documented in [JS-ADDINS](JS-ADDINS). They include (but are not limited to)..
+TbScript supports an extensive set of functions, global variables, object types and additional object methods that go beyond those supported by the [Otto](Otto) interpreter. These are documented in [JS-ADDINS](JS-ADDINS). They include (but are not limited to)..
 
 * Functions for printing and formatting text.
 * Functions to support the creation of tables, spreadsheets etc.

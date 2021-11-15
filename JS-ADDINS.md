@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 2.0j JS formatters and TBScripts
+# Add-ins available to TBUtil 2.0k JS formatters and TBScripts
 
-*Last updated: 14 Sep 2021*
+*Last updated: 12 Nov 2021*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -25,13 +25,18 @@ myscript.js -c @demo 009128713-123--123 -x
 In this specific style, the "-c" flag is reserved and the value that follows does NOT show up in "args". So args[0] would be "009128713-123--123" and args[1] would be "-x".
 
 
-## {array}.includes(value)
+## {array}.contains(value)
 
 The `includes` method is an extension to the Array object type in JavaScript.
 
 It returns true if the array contains one or more instances of the specified value.
 
 It returns false if the value is not present in the array.
+
+
+## {array}.includes(value)
+
+This is an alias for the `{array}.contains(value)` method.
 
 
 ## call(subCommand [,arguments ...])
@@ -83,18 +88,24 @@ Note: `client` is implemented internally as an alias to a function call, so tryi
 Closes the client connection, meaning that it cannot be used for any further API calls,
 
 
-### {client}.findByName(type, name [, multipleOk])
+### {client}.findByName(type, name [, multipleOk [, caseSensitive]])
 
+This is an updated version of `findInstance` for XL Turbonomic instances.
 
 
 ### {client}.findInstance(type, displayName)
 
 Searches for an instance with the specified type and/or display name. Returns the instance or null if none (or more than one) is found. This leverages the "search" endpoint with the "types" and "q" fields set.
 
+Note: this function should not be used with an XL Turbonomic instance.
+
 
 ### {client}.findInstances(type, displayName)
 
 Searches for instances with the specified type and/or display name. Returns the instance list - which may be empty. This call leverages the "search" endpoint with the "types" and "q" fields set.
+
+
+### {client}.findMultiple(type, names)
 
 
 ### {client}.getCookie(name)
@@ -116,7 +127,11 @@ Returns the specified persistent fact string for the client connection. Facts ar
 Note: facts are stored during the API login phase. If no REST API calls have yet been made on the client connection, then the fact will come back empty.
 
 
-### {client}.getGroupByNameOrUuid()
+### {client}.getGroupByNameOrUuid(nameOrUuid)
+
+This function gets the group who's name or uuid is supplied and returns the DTO of the group thus found.
+
+It throws an error if the group is not found.
 
 
 ### {client}.getHost( )
@@ -299,10 +314,37 @@ while (cursor !== "") {  // an empty cursor string marks the end of the results.
 }
 ```
 
-See also `{client}.totalRecordCount()`
+See also `{client}.totalRecordCount()`, `{client}.paginate()`
 
 
-### {client}.paginate(funcName, [args, ]opts[, body], callback)
+### {client}.paginate(funcName, [args..., ]opts[, body], callback)
+
+This function can be used to handle the pagination of results from many Turbonomic API functions.
+
+`funcName` is the name of the API function to use. For example "getSearchResults".
+
+`args` are the arguments that the function takes. You should use as many `args` values as the function expects (_not_ an array of arguments).
+
+`opts` is the options object for the function. If you wish, you can set the `limit` field here to override the default value of 500. If no options are to be password you should pass an empty object.
+
+`body` is required if the function takes a body, but should be omitted otherwise.
+
+`callback` is the function to called for each item returned by the function.
+
+The `paginate` method can be used for all API functions that return an array of objects whether or not pagination is supported. This allows code to avoid the need to be aware of changes in pagination support between API versions.
+
+Example ..
+
+```javascript
+var opts = {
+	scopes: [ "Market" ],
+	types: [ "VirtualMachine" ]
+};
+
+client.paginate("getSearchResults", opts, item => {
+	// handle the found VM here.
+});
+```
 
 
 ### {client}.setCache([duration, directory_or_null])
@@ -552,6 +594,8 @@ var now = new Date();
 println(now.format("2006-01-02"));
 ```
 
+Note: the reference date used by this function is `Mon Jan 2 15:04:05 MST 2006`
+
 
 ## dnsLookup(host [, dnsServerAndPort])
 
@@ -686,6 +730,9 @@ The `filepath` object gives acess to a subset of the GOLang filepath features, a
 
 
 ### {F}.getFilterFunc
+
+
+### {F}.getTargetName
 
 
 ### {F}.getUniquePaths(tree)
@@ -1035,7 +1082,7 @@ listenAndServe("0.0.0.0:8111");
 
 ## loadCredentials(cred_key)
 
-Loads the credentials for the specified credential key. Note that the passwords are not exposed by this function.
+Loads the credentials for the specified credential key and returns the details as a JavaScript object. Note that the passwords are not exposed by this function.
 
 
 ## loadCsv(fileName)
@@ -1306,7 +1353,7 @@ This function gives access to the GO language API for IPNets (see https://golang
 
 For example, the following code prints "true".
 
-```
+```javascript
 var net = parseCIDR("192.168.0.0/24");
 var ip = parseCIDR("192.168.0.115/32");
 println(net.Contains(ip.IP));
@@ -1420,11 +1467,34 @@ Loads the named JS source file, passes the object to it in the variable "`tree`"
 This is equivalent to the logic used by tbutil's sub commands that handle the "-s" formatter option.
 
 
-## readDir(pattern)
+## readDir(pattern [, options])
 
 This function returns a list of files who's names match the pattern. For details of the syntax of the pattern see..
 
 https://golang.org/pkg/path/filepath/#Match
+
+
+The `options` is an optional string with a set of characters that modify the behaviour as follows.
+
+| Letter | Meaning |
+| ------ | ------- |
+| -      | reverse the sort order |
+| !      | negate the sense of the filter |
+| F      | follow sym links when inspecting files |
+| M      | sort by modification time |
+| N      | sort by name |
+| S      | sort by size |
+| D      | filter directories only |
+| L      | filter sym links only |
+| P      | filter named pipes only |
+| R      | filter regular files only |
+| Z      | filter zero length regular files only (with "!" it finds regular files with length greater than zero only) |
+
+Only one of the "sort" options and only one of the "filter" options can be specified.
+
+Spaces and commas can be included and are ignored.
+
+Options can be specified in either upper or lower case.
 
 
 ## require(module_name_or_path [, arguments])
@@ -1460,21 +1530,19 @@ Notes:
 
 If any arguments are specified after the file name, these are visible to the module code in the JS "arguments" structure.
 
-The value returned by "`require`" is the merged value of the "`exports`" and "`module.exports`" objects populated by the module script.
-
-You can use either "module.exports" (for NodeJS compatibility) or "exports" (for tbutil legacy compatibility). interchangeably.
+The value returned by "`require`" is the merged value of the "`exports`" and "`module.exports`" objects populated by the module script. This means that can use either "module.exports" (for NodeJS compatibility) or "exports" (for tbutil legacy compatibility). interchangeably.
 
 The module code should not try to access variables or functions in the caller's script unless they are passed as parameters to module functions. In most cases, such back-references are prevented but it is possible (though bad practice) to gain access through global variables.
 
 TBScript keeps a note of the modules that have been loaded and aims to prevent the same module being loaded more than once.
 
-If the module file path has no extension specified, then the extension ".js" is assumed.
+If the module file path has no extension specified, then the extension ".js" is added.
 
 If the module file path name contains any slashes, then the script is loaded from the location specified. So using the prefix "./" causes the module to be loaded from the working directory.
 
 If the module file name starts with "@/" then the module is loaded from the internal module repository embedded in the tbutil/tbscript binary itself.
 
-If the module file name does NOT contain any slashes then tbutil  searches the directories listed below. The directories are checked in the order shown and the search stops at the first directory in the list that contains the module file.
+If the module file name does NOT contain any slashes then tbutil searches the directories listed below. The directories are checked in the order shown and the search stops at the first directory in the list that contains the module file.
 
 * The directory "tbscript.d" in the working directory
 * The directoy "tbscript.d" in the user's home directory.
@@ -1501,7 +1569,7 @@ try {
 
 ## readPassword(prompt, askTwice)
 
-Returns: encrypted password
+Returns an encrypted version of the password typed by the user.
 
 
 ## return
@@ -1535,6 +1603,18 @@ When running a script who's file name is specified on the tbutil or tbscript com
 
 
 ## setenv(name, value)
+
+Sets the named environment variable to the specified value (which is converted to a string in the process).
+
+The following env vars cannot be set..
+
+* Vars with a name that contains characters other than letters, digits and "_".
+* The following read-only vars:
+  * TURBO_API_TARGET
+  * TURBO_BUILD_DATE
+  * TURBO_COMMIT
+  * TURBO_COMMIT_DATE
+  * TURBO_TAG
 
 
 ## sshConnect(client_or_credential_key)
@@ -1719,7 +1799,6 @@ Escapes the string to quote any regexp meta characters it contains. This returns
 var found = client.getSearchResults( { q: groupName.quoteRegexpMeta(true) } );
 ```
 
-
 ## {string}.repeat(n)
 
 Returns the string, repeated `n` times.
@@ -1808,7 +1887,7 @@ The returned handle supports the following methods..
 
 This function uses the "GO" template mechanism to populate and return a text document by combining the template contained in `fileName` with the specified object `obj` and the function map in `funcMap`. The resulting text is returned.
 
-For a description of the accepted template file format, see https://golang.org/pkg/text/template/.
+For a description of the accepted template file format, see https://golang.org/pkg/text/template/. A number of functions have been added to the list of those available in the standard package. These are documented below.
 
 For example, with the following text in the file `t1.tmpl` ..
 
@@ -1824,6 +1903,51 @@ function add(n1, n2) { return n1 + n2; }
 var funcs = { "add": add };
 var a = template("t1.tmpl", values, funcs);
 ```
+
+Additional template functions provided (beyond those documented for the standard GoLang template module)..
+
+| Name | Description |
+| ---- | ----------- |
+| add {n}.. | Returns the sum of all supplied arguments |
+| call {cmd} {args}.. | Returns the standard output resulting from calling the TBUtil command (or throws an error). See the `call` function, above. |
+| date {fmt} {d} | Returns the specified time/date in `d` formatted using `d.format(fmt)`. If d is null, the current time/date is used. If `fmt` is null then "Monday, 2 Jan 2006" is used. |
+| equals {a} {b} | Type-agnostic version of the standard `eq` template function. |
+| eval {str} | Equivalent to `eval(str)` in JavaScript. |
+| getenv {name} | Equivalent to `getenv(name)` in TBScript. |
+| hasPrefix {str} {substr} | Equivalent to `str.hasPrefix(substr)` in TBScript. |
+| hasSuffix {str} {substr} | Equivalent to `str.hasSuffix(substr)` in TBScript. |
+| ifelse {cond} {then} {else} | If `cond` is true, then return `then` else return `else`. |
+| ifNull {val} {default} | Return `default` if `val` is null, otherwise return `val`. |
+| include {fileName} [{obj}] | Include the specified template file, optionally passing `obj` as the context. |
+| ifNull {val} {repl} | Returns `val` unless it is null, in which case `repl` is returned. |
+| isNull {val} | Returns true if `val` is null (or undefined). |
+| json {obj} | Equivalent to `JSON.stringify(obj, "", "    ")` in JavaScript. |
+| join {array} { str} | Equivalent to `array.join(str)` in TBScript. |
+| keys {obj} | Eqivalent to `_.keys(obj)` in TBScript. |
+| length {a} | Eqivalent to `a.length` in JavaScript. |
+| list {args}.. | Return a list containing all the specified arguments. |
+| lower {str} | Returns the `str` converted to all lower case . |
+| mult {n}.. | Returns the product of all supplied arguments. |
+| neg {n} | Return `-n`. |
+| null | Returns `null` value. |
+| numSort {list} | Sort a list of numbers and return the sorted list. |
+| parseJson {str} | Eqivalent to `JSON.parse(str)` in JavaScript.|
+| readFile {filename} | Returns the content as the specified file as a string. |
+| replace {str} {a} {b} | Equivalent to `str.replace(a, b)` in JavaScript. |
+| replaceAll {str} {re} {with} | Replaces all matches of the regexp `re` in `str` with `with`. |
+| shell {command} | Runs the specified shell command and returns the displayed standard input text. |
+| split {str} {delim} | Eqivalent to `str.split(delim)` in TBScript. |
+| sprintf {format} {args..} | Equivalent to `sprintf(format, args...)` in TBSript. |
+| strcat {str}.. | Concatinate all the supplied arguments into a single string. |
+| toFloat {value} | Converts the integer, float or string value to a float. |
+| toInt {value} | Converts the integer, float or string value to an integer. |
+| trim {str} | Returns `str` with all leading and trailing white space removed. |
+| trimPrefix {str} {prefix} | Eqivalent to `str.trimPrefix(prefix)` in TBScript. |
+| trimSuffix {str} {suffix} | Eqivalent to `str.trimSuffix(suffix)` in TBScript. |
+| upper {str} | Returns the `str` converted to all upper case . |
+| wrap {str} {len} | Eqivalent to `str.wordWrap(len)` in TBScript. |
+| yaml {obj} | Return a string containing a YAML foratted representation of `obj`. |
+
 
 ## tree
 

@@ -1,17 +1,30 @@
-# **TbUtil 2.0j - Wiki Home Page**
+# **TbUtil 2.0k - Wiki Home Page**
 
-Date: Wed 15 Sep 14:46:08 BST 2021
+Date: Mon 15 Nov 12:13:10 GMT 2021
 
-Welcome to the TbUtil documentation wiki.
+Welcome to the TbUtil documentation wiki!
+
+"tbutil" is a swiss-army-knife command line utility for accessing a running Turbonomic instance using the REST API (and other access methods). The utility provides a number of low and high level function abstractions, the full list of which can be displayed by running "tbutil" with no command line arguments.
+
+64-bit executable binaries are available for the Linux, MAC (aka "Darwin") and Windows operating systems.
+
+The tool is written in the Golang and JavaScript languages and makes extensive use of the Turbnomic GoLang API client library (turbo-api-client-lib).
+
+TButil includes an embedded JavaScript engine that can be used to format the output of queries or drive the API directly. A slightly extended instance of the pure-go "[OTTO](Otto)" JavaScript engine is used for this purpose. Note: "[OTTO](Otto)" is *not* "NODEJS", and attention has been paid to keeping scripts as simple as possible (there is no need to wrestle with the complexities asynchronous I/O or promises).
+
 
 ## Documentation
 
 * [Introduction to TbUtil](README)
+  * [Command line conventions](_cmd_conventions)
+  * [Usage examples](_examples)
+  * [Environment variables used by TbUtil](_environ)
+  * [Files used by TbUtil](_files)
 * Download, Installing and Configuring TbUtil
   * [Quick install instructions](QUICK-INSTALL) - when **not** using a pre-packaged Pod.
   * [Installing for IWO](IWO)
   * [Pre-packaged Pod installation](K8S-INSTALL)
-* [TbUtil Credential handling - the full picture](Credentials).
+* [TbUtil Credential handling](Credentials).
 * [TbUtil sub commands](SubCommands)
 * TbUtil pre-packaged Pods
    * [Pod installation instructions](K8S-INSTALL)
@@ -24,17 +37,20 @@ Welcome to the TbUtil documentation wiki.
       * [Hot-Warm backup](K8S-HOTWARM).
       * Full Pod (all feature pods combined into one).
 * TbUtil scripting
+   * [A brief introduction](_tbscript-intro)
    * [TbScript's Otto JavaScript interpreter](Otto)
-   * [ECMA Script 6 feature support in TbScript](JsExtensions)
+   * [ECMA Script 6 features supported in TbScript](JsExtensions)
    * [JavaScript Add-in functions for TbScript](JS-ADDINS)
    * [Scripting Example: Running Plans using TbScript](RUNNING-PLANS)
    * [Turbonomic REST API documentation for TbUtil](API)
+   * [REST API error handling](_api-error-handling)
    * Plug-Ins that provide access to third party APIs or file types for TbUtil scripts.
       * [Introduction to creating new TbUtil Plugins](PLUGINS)
       * [API V1 plugin](apiv1-plugin)
       * [ArangoDB plugin](arangodb-plugin)
       * [ChromeDP Plugin](chromedp-plugin)
       * [EXCEL plugin](excel-plugin)
+      * [Image plugin for TbUtil](img-plugin)
       * [Kafka plugin](kafka-plugin)
       * [MySQL Plugin](mysql-plugin)
       * [PDF Plugin](pdf-plugin)
@@ -43,6 +59,8 @@ Welcome to the TbUtil documentation wiki.
       * [SYS Plugin](sys-plugin)
       * [vCenter plugin](vcenter-plugin)
       * [XML Plugin](xml-plugin)
+* Tutorials
+  * [Configuration export and import](_export-import)
 
 ## License
 
