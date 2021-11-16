@@ -59,7 +59,8 @@ The optional '{cred}' argument provides the credentials for the connection with 
 * Absent but no TURBO_CREDENTIALS defined: the "@default" block from .tbutilrc is used.
 
 Download code and docs from:
-   https://github.com/turbonomic/tbutil/wiki```
+   https://github.com/turbonomic/tbutil/wiki
+```
 
 ## Get the list of clusters
 

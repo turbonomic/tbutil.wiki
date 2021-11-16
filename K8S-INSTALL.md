@@ -124,12 +124,16 @@ On-line installation is the process of deploying the latest TBUtil container POD
    - `wget https://github.com/turbonomic/tbutil/releases/download/v2.0k/yamlmaker`
    - `curl -O -L https://github.com/turbonomic/tbutil/releases/download/v2.0k/yamlmaker`
 
+2. Verify that the downloaded ok using the command below. Check that the message `yamlmaker: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped` is displayed.
+   - `file yamlmaker`
+
 Now, continue with the steps listed in the section "Installing the K8S components", below.
 
 
 ## Installing the K8S components.
 
 1. Run the `yamlmaker` tool (note: it will use your "kubectl" command to access the cluster).
+   - `chmod +x yamlmaker`
    - `./yamlmaker`
    - The following questions will be asked..
      | Question    | Notes |
