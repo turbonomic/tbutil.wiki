@@ -2,7 +2,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 15 Nov 2021 |
+| Date | 16 Nov 2021 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil Version | 2.0k |
 
@@ -52,13 +52,13 @@ md5sum FILE-NAME-GOES-HERE
 
 | Flavour | Zip File | Check Sum |
 | ------- | -------- | --------- |
-| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-actionscripts-k8s-2.0k.zip) | <span style="color: orange">bf3f8a0c88e8788dedff678bf36c2ffb</span> |
-| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-base-k8s-2.0k.zip) | <span style="color: orange">31a8b304918e944bd43f01412797316f</span> |
-| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-chromedp-k8s-2.0k.zip) | <span style="color: orange">085aadf68a17975271898fde83bc4868</span> |
-| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-flexera-k8s-2.0k.zip) | <span style="color: orange">bd2080b9fedd7040b1f7c4255d2c9d8f</span> |
-| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-full-k8s-2.0k.zip) | <span style="color: orange">81966376b080091bffbe4a354420b0b0</span> |
-| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-healthcheck-k8s-2.0k.zip) | <span style="color: orange">ede270855b07466b2bb1103f37859324</span> |
-| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-hotwarm-k8s-2.0k.zip) | <span style="color: orange">2e1dd6396634967e1af338a55e2fc799</span> |
+| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-actionscripts-k8s-2.0k.zip) | <span style="color: orange">5b687e1908cdca263ee8a38693ec1d16</span> |
+| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-base-k8s-2.0k.zip) | <span style="color: orange">584b7d70a13d179b6f458153035fc7ae</span> |
+| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-chromedp-k8s-2.0k.zip) | <span style="color: orange">3d1650896682b2a6ca5dc06279f56c14</span> |
+| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-flexera-k8s-2.0k.zip) | <span style="color: orange">0629bb2f425c7c69cf8d025b4881ce95</span> |
+| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-full-k8s-2.0k.zip) | <span style="color: orange">76133e51ad982b182f3e4bef28e37e47</span> |
+| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-healthcheck-k8s-2.0k.zip) | <span style="color: orange">4d6b836b2ff9dd0bd6790b9507b91650</span> |
+| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-hotwarm-k8s-2.0k.zip) | <span style="color: orange">5a8b2c139e1485bd2f2a0702e9c1a025</span> |
 
 
 ## Unlock key.
