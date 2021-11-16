@@ -52,13 +52,13 @@ md5sum FILE-NAME-GOES-HERE
 
 | Flavour | Zip File | Check Sum |
 | ------- | -------- | --------- |
-| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-actionscripts-k8s-2.0k.zip) | <span style="color: orange">5b687e1908cdca263ee8a38693ec1d16</span> |
-| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-base-k8s-2.0k.zip) | <span style="color: orange">584b7d70a13d179b6f458153035fc7ae</span> |
-| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-chromedp-k8s-2.0k.zip) | <span style="color: orange">3d1650896682b2a6ca5dc06279f56c14</span> |
-| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-flexera-k8s-2.0k.zip) | <span style="color: orange">0629bb2f425c7c69cf8d025b4881ce95</span> |
-| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-full-k8s-2.0k.zip) | <span style="color: orange">76133e51ad982b182f3e4bef28e37e47</span> |
-| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-healthcheck-k8s-2.0k.zip) | <span style="color: orange">4d6b836b2ff9dd0bd6790b9507b91650</span> |
-| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-hotwarm-k8s-2.0k.zip) | <span style="color: orange">5a8b2c139e1485bd2f2a0702e9c1a025</span> |
+| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-actionscripts-k8s-2.0k.zip) | <span style="color: orange">9f8f76d348b4da4d41bcd716e5b3dc13</span> |
+| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-base-k8s-2.0k.zip) | <span style="color: orange">9b8e84653f987b6515ab69e00aebdec2</span> |
+| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-chromedp-k8s-2.0k.zip) | <span style="color: orange">069d3e42b7a0ae2bec87cf761bb0c30a</span> |
+| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-flexera-k8s-2.0k.zip) | <span style="color: orange">a37465712d567523561b960a45a60a64</span> |
+| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-full-k8s-2.0k.zip) | <span style="color: orange">a4899265f3871e2fb526ed821af68624</span> |
+| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-healthcheck-k8s-2.0k.zip) | <span style="color: orange">72bf6f79b95b75789fb224f9a03d0dfb</span> |
+| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0k/tbutil-hotwarm-k8s-2.0k.zip) | <span style="color: orange">7003eb9cf0ad24d9dadc7b7184ab780a</span> |
 
 
 ## Unlock key.
@@ -124,7 +124,7 @@ On-line installation is the process of deploying the latest TBUtil container POD
    - `wget https://github.com/turbonomic/tbutil/releases/download/v2.0k/yamlmaker`
    - `curl -O -L https://github.com/turbonomic/tbutil/releases/download/v2.0k/yamlmaker`
 
-2. Verify that the downloaded ok using the command below. Check that the message `yamlmaker: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped` is displayed.
+2. Verify that the file downloaded correctly using the command below. Check that the message "`yamlmaker: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped`" is displayed.
    - `file yamlmaker`
 
 Now, continue with the steps listed in the section "Installing the K8S components", below.
