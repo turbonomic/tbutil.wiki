@@ -120,3 +120,4 @@
 * [8.3.3](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.3.3.html)
 * [8.3.4](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.3.4.html)
 * [8.3.5](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.3.5.html)
+* [8.3.6](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.3.6.html)

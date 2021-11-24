@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 2.0k JS formatters and TBScripts
+# Add-ins available to TBUtil 2.0l JS formatters and TBScripts
 
-*Last updated: 12 Nov 2021*
+*Last updated: 18 Nov 2021*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -792,6 +792,7 @@ Some special env_var_name strings are handled...
 | @IS_XL_OVA_PLATFORM | Boolean: is this an XL OVA-built platform? |
 | @IS_XL_CONTAINER | Boolean: is this an XL K8S pod? |
 | @ISSUEDTO | The name (or email address) of the person to whom this copy of tbutil has been issued to |
+| @ISSUEEXPIRES | The time and date (if any) when the issue key expires (format: yyyy-mm-dd hh:mm), otherwise null. |
 | @LOCAL_IP | The local IP address (if possible to determine), or null. |
 | @MACHINE_ID | The real (or synthetic) machine ID. |
 | @PATH | The system path, as a list of directory names. |

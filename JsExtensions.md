@@ -62,7 +62,7 @@ var oddNumbers = numbers.filter(function(n) { return n % 2; });
 
 ## Optional Chaining
 
-TbScript provides partial support for the "?." optional chaining operator. This is typically used with traversing the fields of a hierarchical object and returns null (rather than throwing an exception) when the left hand side is null or undefined.
+TbScript provides partial support for the "?." optional chaining operator. This is typically used when traversing the fields of a hierarchical object and returns null (rather than throwing an exception) when the left hand side is null or undefined.
 
 For example, the following code prints "undefined" and then fails with the exception "Cannot access member 'two' of undefined" ...
 
@@ -80,7 +80,7 @@ println(x?.one);
 println(x?.one?.two);
 ```
 
-Unlike true ES6, this does not work when used to call functions. The following code fails with the error "undefined is not a function" (where is true ES6 would print "undefined").
+Unlike true ES6, this does not work when used to call functions. The following code fails with the error "undefined is not a function" (where as true ES6 would print "undefined").
 
 ```javascript
 var x = { };
