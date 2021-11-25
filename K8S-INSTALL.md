@@ -26,7 +26,7 @@ The following flavours are currently available:
 | [chromedp](K8S-CHROMEDP) | An experimental TBUtil container with features that allow a headless Chrome browser to be controlled. This can be used to extract PNG images of Turbo UI widgets - etc. This is quite a big pod because it includes the "chromium" browser package. |
 | [hotwarm](K8S-HOTWARM) | A TBUtil container with features for hot/warm standby backup of the Turbonomic system. |
 | [flexera](K8S-FLEXERA) | A TButil container with features for extracting VM, Host and Cluster details into CSV files that can be imported into Flexera. |
-| healthcheck | A TBUtil container with the features need to auto-generate a health-check document. This is designed for use by the Turbonomic field team only, and requires a PIN number to be entered before it can be used. |
+| healthcheck | A TBUtil container with the features needed to generate a health-check document (for use by the Turbonomic field team). |
 | full | All the above the features (except "healthcheck"), merged into a single container. Note: if you want to use the "chromedp" plugin, then you will need to add the "chromium" package to the pod. It is omitted from the standard pod in order to reduce its size. |
 
 
@@ -52,13 +52,13 @@ md5sum FILE-NAME-GOES-HERE
 
 | Flavour | Zip File | Check Sum |
 | ------- | -------- | --------- |
-| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-actionscripts-k8s-2.0l.zip) | <span style="color: orange">e39a1446c91fad5d9b65ab7afd9c5ec0</span> |
-| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-base-k8s-2.0l.zip) | <span style="color: orange">adbb968d73b73523f94e8d6229088b9b</span> |
-| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-chromedp-k8s-2.0l.zip) | <span style="color: orange">d81f3c73e903d48d3d0f2805805c216d</span> |
-| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-flexera-k8s-2.0l.zip) | <span style="color: orange">dfdcd25992338a1e950fcb8aa68ce110</span> |
-| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-full-k8s-2.0l.zip) | <span style="color: orange">3553a426d8b2e9effe056e8c998abb24</span> |
-| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-healthcheck-k8s-2.0l.zip) | <span style="color: orange">182e4eb0efa54abb4f2ce240bc6f7661</span> |
-| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-hotwarm-k8s-2.0l.zip) | <span style="color: orange">3c230aaaee61a07cb7d5fe4958a33895</span> |
+| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-actionscripts-k8s-2.0l.zip) | <span style="color: orange">998e2cba1cfdca8a916075424ac6b5ac</span> |
+| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-base-k8s-2.0l.zip) | <span style="color: orange">5e59f37ad5f97f6f22b55c72ec21a4fd</span> |
+| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-chromedp-k8s-2.0l.zip) | <span style="color: orange">7e8688c7c47968598853581decdf7348</span> |
+| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-flexera-k8s-2.0l.zip) | <span style="color: orange">141268289235704ccd209746f80dca0b</span> |
+| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-full-k8s-2.0l.zip) | <span style="color: orange">5d06c49e16e3ce419dc3864164f48dd0</span> |
+| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-healthcheck-k8s-2.0l.zip) | <span style="color: orange">48529e1aed805f6c23ef7259f772f970</span> |
+| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0l/tbutil-hotwarm-k8s-2.0l.zip) | <span style="color: orange">59c03037330218a6d5f83f82c6171c11</span> |
 
 
 ## Unlock key.
