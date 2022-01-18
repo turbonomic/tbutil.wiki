@@ -3,5 +3,5 @@
 **Usage:**
 
 ```
-tbutil [{cred}] list businessunits [-l|-j|-s ..|-y|-x ..] [-columns ..]
+tbutil [{cred}] list businessunits [-l|-j|-s ..|-y|-x ..] [-columns ..] [-jsfilter ..]
 ```

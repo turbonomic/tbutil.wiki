@@ -3,5 +3,5 @@
 **Usage:**
 
 ```
-tbutil [{cred}] list clusters [-l|-j|-s ..|-y|-x ..] [-columns ..]
+tbutil [{cred}] list clusters [-l|-j|-s ..|-y|-x ..] [-columns ..] [-jsfilter ..]
 ```
