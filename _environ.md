@@ -300,7 +300,7 @@ This needs to be set when running tbutil (etc) on systems such as docker contain
 
 ### TURBO_SOURCE_DIR
 
-For development "dynamic" builds only - the name of the directory where the "commands", "js" and "jsmodules" folders reside. The default value is $HOME/turbo-util.
+For development "dynamic" builds only - the name of the directory where the "commands", "js" and "jsmodules" folders reside.
 
 ### TURBO_TABLE_STRIPE
 

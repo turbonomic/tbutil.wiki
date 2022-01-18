@@ -1,6 +1,6 @@
-# **TbUtil 2.0l - Wiki Home Page**
+# **TbUtil 2.0m - Wiki Home Page**
 
-Date: Thu 25 Nov 06:45:31 GMT 2021
+Date: Tue 18 Jan 10:42:30 GMT 2022
 
 Welcome to the TbUtil documentation wiki!
 
@@ -20,6 +20,7 @@ TButil includes an embedded JavaScript engine that can be used to format the out
   * [Usage examples](_examples)
   * [Environment variables used by TbUtil](_environ)
   * [Files used by TbUtil](_files)
+  * [Change Log](changelog)
 * Download, Installing and Configuring TbUtil
   * [Quick install instructions](QUICK-INSTALL) - when **not** using a pre-packaged Pod.
   * [Installing for IWO](IWO)
@@ -34,6 +35,7 @@ TButil includes an embedded JavaScript engine that can be used to format the out
       * [Action Script foundation](K8S-ACTIONSCRIPTS).
       * [ChromeDP](K8S-CHROMEDP) - take UI screen shots from the command shell.
       * [Flexera Integration](K8S-FLEXERA).
+      * [Health-Check](K8S-HEALTHCHECK) - automated documentaion creator (for Turbonomic field staff use).
       * [Hot-Warm backup](K8S-HOTWARM).
       * Full Pod (all feature pods combined into one).
 * TbUtil scripting

@@ -13,7 +13,7 @@ Creates a new user by importing details from a file that contains the output of 
 
 The name of the file is specified in the `file_name` argument.
 
-The command line options are common to many `import` commands. See [[common formatting options|common-options]] for details.
+A number of the command line options are common to many `import` commands. See [[common formatting options|common-options]] for details.
 
 The usual process for exporting and re-importing a user is as follows..
 

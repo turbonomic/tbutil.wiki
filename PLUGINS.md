@@ -25,7 +25,7 @@ In the above example, the loaded plugin object (`X`) is used to request the plug
 
 ## Tutorial - Hello-World: Writing a simple plugin.
 
-NB #1: The completed "hello" plugin is included in the plugins folder of the turbo-util get repository.
+NB #1: The completed "hello" plugin is included in the plugins folder of the turbo-util git repository.
 
 NB #2: These notes have been tested on a linux build environment (if you dont have one, see the notes in the Dockerfile to create a suitable docker build environment).
 

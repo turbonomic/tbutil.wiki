@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 24 Nov 2021 |
+| Date           | 18 Jan 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.0l |
+| TBUtil version | 2.0m |
 
 
 ## Important note: Use cases.
@@ -47,7 +47,7 @@ It does not copy:
 - Custom report definitions.
 - Custom K8S pods (eg: action scripts).
 
-Since the two instances target the same infrastructure, all actions are disabled in the warm and should only turned on in the event of a failure of the hot instance.
+Since the two instances target the same infrastructure, all actions are disabled in the warm and should only be turned on in the event of a failure of the hot instance.
 
 ## Dependencies and notes
 
@@ -219,6 +219,13 @@ If you wish to review the cronjob defined by this process, just run the command 
 Refer to "Running the full sync in real time" below for instructions on the running the sync to test your configuration.
 
 Once completed, exit the pod shell session by typing the command `exit`.
+
+
+## Uninstalling
+
+If you wish to uninstall the hot/warm mechanism then follow the instructions under the "Uninstalling" section of [these instructions](K8S-INSTALL) using the word "hotwarm" as the pod flavour.
+
+Note: if you have installed the pod on the hot instance as well as the warm (to satisfy the requirements when cloning user dashboards), then we suggested you uninstall both the warm and hot copies of the pod.
 
 
 ## Fail over

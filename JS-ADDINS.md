@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 2.0l JS formatters and TBScripts
+# Add-ins available to TBUtil 2.0m JS formatters and TBScripts
 
-*Last updated: 18 Nov 2021*
+*Last updated: 4 Jan 2022*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -76,7 +76,7 @@ var groups = client.getGroups();
 
 The list of methods that can be called using this object includes...
 
-* The methods listed in the REFERENCE.md (and REFERENCE.pdf) files from the turbo-api-client-lib project.
+* The methods listed for the relevant turbonomic version selected from https://github.com/turbonomic/tbutil/wiki/API
 * The methods declared in the "jsmodules/client_addins.js" script.
 * The methods listed below.
 
@@ -375,7 +375,9 @@ Note: the `newClient` function call performs some API queries so to specifiy a t
 
 ### {client}.ssh
 
-This is an object that allows the "loadXXX()" commands to be used to access files on a remote Turbonomic instance using SSH. For example ..
+This is an object that allows the "loadXXX()" commands to be used to access files on a remote Turbonomic instance using SSH (provided the relevant credentials are defined). This mechanism is more useful for managing a "classic" instance than an "XL" one though - and may be deprecated in future.
+
+For example ..
 
 ```javascript
 var data = client.ssh.loadCsv("/tmp/data-file.csv");
@@ -1535,13 +1537,15 @@ The value returned by "`require`" is the merged value of the "`exports`" and "`m
 
 The module code should not try to access variables or functions in the caller's script unless they are passed as parameters to module functions. In most cases, such back-references are prevented but it is possible (though bad practice) to gain access through global variables.
 
-TBScript keeps a note of the modules that have been loaded and aims to prevent the same module being loaded more than once.
+TBScript keeps a note of the modules that have been loaded without arguments and aims to prevent the same module being loaded more than once.
 
 If the module file path has no extension specified, then the extension ".js" is added.
 
 If the module file path name contains any slashes, then the script is loaded from the location specified. So using the prefix "./" causes the module to be loaded from the working directory.
 
 If the module file name starts with "@/" then the module is loaded from the internal module repository embedded in the tbutil/tbscript binary itself.
+
+In order to faciltate re-use of the embedded command scripts as libraries, you can require files from internal "`@/commands`" directory . In this case, the `subCommand` is set to the value 0 in the loaded script.
 
 If the module file name does NOT contain any slashes then tbutil searches the directories listed below. The directories are checked in the order shown and the search stops at the first directory in the list that contains the module file.
 
@@ -1812,6 +1816,8 @@ Returns the `length` right-most characters of the string. If `length` is greater
 
 ## {string}.template(obj, funcMap)
 
+This is equivalent to using the `template()` function, but using the specified string as the source rather than the contents of a named file.
+
 
 ## {string}.trimSuffix(sub_string)
 
@@ -1825,6 +1831,10 @@ If the strings starts with the sub_string then the return is the result of remov
 
 ## {string}.wordWrap(len)
 
+Returns a copy of the string with sufficient newlines inserted between words such that it can be printed in an area of width `len`.
+
+Note: this function does NOT understand terminal escape sequences.
+
 
 ## subCommand
 
@@ -1833,6 +1843,8 @@ This variable contains the subcommand being executed.
 For example, it will contain the text "`list groups`" if the command "`tbutil @dev01 list groups -s myscipt.js`" is executed.
 
 When a tbscript script is run, it will contain the string "-s".
+
+When a command script is loaded using the syntax `require("@/commands/...")`, the `subCommand` is 0.
 
 In other contexts it will be blank.
 
@@ -1948,6 +1960,9 @@ Additional template functions provided (beyond those documented for the standard
 | upper {str} | Returns the `str` converted to all upper case . |
 | wrap {str} {len} | Eqivalent to `str.wordWrap(len)` in TBScript. |
 | yaml {obj} | Return a string containing a YAML foratted representation of `obj`. |
+
+
+See also: the `{string}.template(obj, funcMap)` method for a way to use the same logic on a string instead of a file.
 
 
 ## tree

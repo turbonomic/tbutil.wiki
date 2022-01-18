@@ -1,4 +1,4 @@
-## TbUtil 2.0l Sub-Commands
+## TbUtil 2.0m Sub-Commands
 
 # General Info
 
@@ -10,6 +10,7 @@
 # Built-in Sub-Commands
 
 * [[accept action, reject action|accept-action]]
+* [[TbUtil GIT Log (source code change history)|changelog]]
 * [[cluster headroom|cluster-headroom]]
 * [[create local user|create-local-user]]
 * [[create static group|create-static-group]]

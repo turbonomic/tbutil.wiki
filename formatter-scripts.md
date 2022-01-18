@@ -1,6 +1,6 @@
 # Formatter Scripts
 
-A number of commands dislay lists of data in a variety of formats, depending on the command line options used. Many of these commands allow you to write your own custom formatting logic in tbscript's JavaScript dialect. The script can then be used by specifying the `-s` option on the command line (but only for commands that support it).
+A number of commands display lists of data in a variety of formats, depending on the command line options used. Many of these commands allow you to write your own custom formatting logic in tbscript's JavaScript dialect. The script can then be used by specifying the `-s` option on the command line (but only for commands that support it).
 
 For example: you could write a script called `vm-summary.js` and use it to format the output of the "[[list vms|list-vms]]" command using the syntax ...
 
@@ -8,7 +8,7 @@ For example: you could write a script called `vm-summary.js` and use it to forma
 tbutil list vms -s vm-summary.js
 ```
 
-When this feature is used, the tbutil command collects all the data needed by making one or more Turbonomic API calls and optionally performs some basic pre-processing of the result. The tool then places the data into a JS object (which the script can reference using the `tree` variable) and calls the script. The script typically inspects the contents of "tree" and uses "`print...()`" functions to output the data to screen. Alternatively, the script can use one of the `tbutil` plugins to write to other file types or systems (eg: MySQL. SqLite, Excel, XML, etc).
+When this feature is used, the tbutil command collects all the data needed by making one or more Turbonomic API calls and optionally performs some basic pre-processing of the result. The tool then places the data into a JS object (which the script can reference using the `tree` variable) and calls the script. The script typically inspects the contents of `tree` and uses the `print...()` functions to output the data to screen. Alternatively, the script can use one of the `tbutil` plugins to write to other file types or systems (eg: MySQL. SqLite, Excel, XML, etc).
 
 In the vast majority of cases, the `tree` object contains an array of JS object records, but there are small number of instances where `tree` is a single JS hash object.
 

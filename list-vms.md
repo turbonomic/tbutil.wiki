@@ -18,18 +18,15 @@ The command's output can be filtered by state..
 
 | State | Meaning |
 | ----- | ------- |
-| &nbsp; | No state filter is apply if none is specified. Both IDLE and ACTIVE VMs are listed. |
+| &nbsp; | No state filter is applied if none is specified. Both IDLE and ACTIVE VMs are listed. |
 | idle | Limit the list to VMs that are flagged as IDLE. |
 | active | Limit the list to VMs that are flagged as ACTIVE. |
 
 And/Or it can be filtered by environment type..
 
-| Environment | Meaning |
-| ----------- | ------- |
-| &nbsp; | |
-| hybrid | |
-| cloud | |
-| onprem | |
+- hybrid
+- cloud
+- onprem
 
 Examples:
 

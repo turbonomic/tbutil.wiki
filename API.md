@@ -1,5 +1,6 @@
 # Turbonomic REST API Documentation for TbUtil
 
+* [6.1.7.1](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/6.1.7.1.html)
 * [6.1.8](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/6.1.8.html)
 * [6.1.10](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/6.1.10.html)
 * [6.1.11](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/6.1.11.html)
@@ -121,3 +122,9 @@
 * [8.3.4](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.3.4.html)
 * [8.3.5](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.3.5.html)
 * [8.3.6](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.3.6.html)
+* [8.4.0](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.4.0.html)
+* [8.4.1.1](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.4.1.1.html)
+* [8.4.1.2](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.4.1.2.html)
+* [8.4.1](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.4.1.html)
+* [8.4.2](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.4.2.html)
+* [8.4.3](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.4.3.html)

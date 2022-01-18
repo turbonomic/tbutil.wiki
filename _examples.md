@@ -5,14 +5,19 @@
 Just run "tbutil" with no arguments to get a high-level usage summary.
 
 ```text
-TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021
+TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 Issued To   : Developer
-GIT Tag     : 2.0l
-Commit Hash : 3fa94dc75bd5ab15bf3a7d34b21ef003321cf2e7
-Commit Time : 2021-11-24 22:17:38 +0000
-Build Time  : 2021-11-24 22:20:49 +0000
+GIT Tag     : 2.0m
+Commit Hash : a3185e4a6843929c7a423717789e0848d6d745a7
+Commit Time : 2022-01-18 08:53:59 +0000
+Build Time  : 2022-01-18 08:56:44 +0000
 (use "tbutil -version" for more version info)
 
+[93m+------------------------------------------------+
+|  Development version - NOT for production use  |
+|  TAG 'dynamic' set                             |
++------------------------------------------------+
+[0m
 Usage:
   tbutil [{cred}] [32maccept[0m|[32mreject[0m [32maction[0m {action_uuid}
   tbutil [{cred}] [32mcreate[0m|[32mdelete[0m|[32mexport[0m|[32mimport[0m|[32mlist[0m|[32mlint[0m|[32mlogging[0m|[32mprint[0m|[32mpsql[0m|[32mreset[0m|[32mscreenshot[0m [[36m-help[0m] ...
