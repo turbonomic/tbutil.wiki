@@ -7,15 +7,15 @@
 
 ## Installation (into a customer environment)
 
-1. Following [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL) using the text "`healthcheck`" as the flavour name.
+1. Follow [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL) using the text "`healthcheck`" as the flavour name.
 
 
 ## Running the tool
 
-1. Set up the tbutil credentials (answer the questions the command asks)
-    - `tbutil save local credentials`
-2. If you're not already running a shell in the tbutil-healthcheck pod then start one..
+1. If you're not already running a shell in the tbutil-healthcheck pod then start one..
     - `kubectl exec -ti deploy/tbutil-healthcheck -- /bin/bash`
+2. Set up the tbutil credentials (answer the questions the command asks)
+    - `tbutil save local credentials`
 3. Move to the "xl-healthcheck" folder by running the command.
     - `cd xl-healthcheck`
 4. Run the script by running the following command and answering the questions.
