@@ -26,7 +26,7 @@ The following flavours are currently available:
 | [chromedp](K8S-CHROMEDP) | An experimental TBUtil container with features that allow a headless Chrome browser to be controlled. This can be used to extract PNG images of Turbo UI widgets - etc. This is quite a big pod because it includes the "chromium" browser package. |
 | [hotwarm](K8S-HOTWARM) | A TBUtil container with features for hot/warm standby backup of the Turbonomic system. |
 | [flexera](K8S-FLEXERA) | A TButil container with features for extracting VM, Host and Cluster details into CSV files that can be imported into Flexera. |
-| healthcheck | A TBUtil container with the features needed to generate a health-check document (for use by the Turbonomic field team). |
+| [healthcheck](K8S-HEALTHCHECK) | A TBUtil container with the features needed to generate a health-check document (for use by the Turbonomic field team). |
 | full | All the above the features (except "healthcheck"), merged into a single container. Note: if you want to use the "chromedp" plugin, then you will need to add the "chromium" package to the pod. It is omitted from the standard pod in order to reduce its size. |
 
 
@@ -57,7 +57,6 @@ md5sum FILE-NAME-GOES-HERE
 | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0m/tbutil-chromedp-k8s-2.0m.zip) | <span style="color: orange">1fa06d2efca369850625fa3be5a7584c</span> |
 | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0m/tbutil-flexera-k8s-2.0m.zip) | <span style="color: orange">90d8089a94a23438d04d48b16c9d8018</span> |
 | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0m/tbutil-full-k8s-2.0m.zip) | <span style="color: orange">9d53e14f59a13ce41cef564427c3b5cb</span> |
-| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0m/tbutil-healthcheck-k8s-2.0m.zip) | <span style="color: orange">0db899e3fd1872f8fd242afa7e3770fb</span> |
 | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0m/tbutil-hotwarm-k8s-2.0m.zip) | <span style="color: orange">4024c4488cb72d61f30eab69cc6e09d5</span> |
 
 
