@@ -19,7 +19,7 @@ To obtain a key, please reach out to your Turbonomic field representative or sup
 
 ## Container Structure
 
-All flavours are based on the "Alpine" 3.13.4 container with a number of minor changes, as follows.
+All flavours are based on the "Alpine" 3.13.4 as build container with a number of minor changes, as follows.
 
 - Two users called "tbutil" and "tbexport" have been created. Their home directories are maintained in a persistent volume so any files (including the tbutil configuration) stored there are retained over container cycles.
 - The "tbutil" binary and a flavour-dependent selection of plugins are installed in /usr/local/bin. All of these are built for Alpine 64bit Linux using the "musl" library and loader.

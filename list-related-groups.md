@@ -10,6 +10,8 @@ Lists the groups that the specified entity is a member of. The entity may be a V
 
 If the `all` option not is specified then only "leaf" groups that contain the entity are listed. If `all` is specified, then the parent, grand parent, great gaand parent (etc) groups are listed.
 
+This command supports the following set of [[common formatting options|common-options]]: `-l`, `-j`, `-s`, `-y`, `-x` and `-columns`.
+
 If the `-jsfilter` option is specified then the tool loads and runs the specified [[filter script|filter-scripts]]. Only the sub-set of groups for which the function returns true are included in the listing.
 
 **See also:**

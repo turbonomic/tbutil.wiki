@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 2.0m JS formatters and TBScripts
+# Add-ins available to TBUtil 2.0o JS formatters and TBScripts
 
-*Last updated: 4 Jan 2022*
+*Last updated: 15 Feb 2022*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -1112,6 +1112,8 @@ See notes for "{client}.ssh" for information about using and configuring this ap
 
 ## loadDiscoveryData(filename)
 
+Note: this function is not useful with Turbonomic XL (v7 or later) instances.
+
 A number of the files written by Turbonomic (classic) to the instance's local /srv/tomcat/data/discoveries folder use a DTO structured format that is neither JSON, XML or CSV. This function loads such files into a JS object to allow its contents to be inspected. The files in the folder have both a ".dto" and a ".txt" file with the same base name. This function should be used to load the ".txt" file.
 
 Example:
@@ -1176,9 +1178,11 @@ See notes for "{client}.ssh" for information about using and configuring this ap
 
 Loads a JS script from the specified file, pre-processes it to convert the V6 extensions info the format that can be executed by [OTTO](Otto)'s V5 engine and returns the cooked script as a string.
 
-The syntax "cooking" handles V6 arrow functions and back-ticked strings.
+The syntax "cooking" handles V6 arrow functions and back-ticked strings (and more).
 
 If the `fileNameOrCode` contains "{" and "}" characters then the argument is assumed to contain the JS code rather than the name of a file containing the code. In this case the `fileNameOrCode` is pre-processed to "cook" the V6 elements and convert to V5.
+
+The `loadScript` command can read the encrypted equivalent of the file if either the TURBO_PIN or TURBO_KEY environment variable is set. In this case, if a copy of the file with a ".cr" extension exists, that will be decrypted and loaded in place of the original.
 
 
 ## loadText(fileName)
@@ -1204,6 +1208,8 @@ var data = client.ssh.loadText("/tmp/vms.txt");
 ```
 
 See notes for "{client}.ssh" for information about using and configuring this approach.
+
+The `loadText` command can read the encrypted equivalent of the file if either the TURBO_PIN or TURBO_KEY environment variable is set. In this case, if a copy of the file with a ".cr" extension exists, that will be decrypted and loaded in place of the original.
 
 
 ## loadXml(filename)
@@ -1350,6 +1356,11 @@ Executes the specified code (which is passed as a string) in the JSVM. The value
 Returns a new, random UUID string.
 
 
+## osexec(prog, args...)
+
+Execute the specified OS command in the foreground and return the command's exit status number (usually 0, 1 or 2).
+
+
 ## parseCIDR(cidr_string)
 
 This function gives access to the GO language API for IPNets (see https://golang.org/pkg/net/#ParseCIDR). It returns a net.IPNet object that can be used to inspect the information related to the network described by the string. This can be an IPv4 or IPv6 address. The fields and operators for the IPNet object can be accessed from the returned object.
@@ -1396,7 +1407,7 @@ var p = plugin("excel-plugin");
 p.shutdown();
 ```
 
-If you use a plugin from within a "go()" JVM, its "shutdown()" function will be called automatically when the JVM thread terminates.
+Beware: If you use a plugin from within a "go()" JVM, its "shutdown()" function will be called automatically when the JVM thread terminates.
 
 
 ## print(value ...)
@@ -1405,6 +1416,10 @@ Prints the specified values on the standard output one after the other, NOT foll
 
 
 ## printCsv([headers,] rows)
+
+Prints the contents of `rows` using CSV format.
+
+`rows` must be an array of simple sub-arrays, each of which contains only scalar values. No deeper nesting of arrays or objects is supported.
 
 If headers is missing, null or an empty array then no header line is written.
 
@@ -1437,7 +1452,7 @@ The "options" argument is a string containing any combination of:
 
 The default value of options is "ni"
 
-Note that "printJson" and "writeJson" differ in there default values for "options".
+Note that "printJson" and "writeJson" differ in their default values for "options".
 
 
 ## println(value ...)
@@ -1535,7 +1550,7 @@ If any arguments are specified after the file name, these are visible to the mod
 
 The value returned by "`require`" is the merged value of the "`exports`" and "`module.exports`" objects populated by the module script. This means that can use either "module.exports" (for NodeJS compatibility) or "exports" (for tbutil legacy compatibility). interchangeably.
 
-The module code should not try to access variables or functions in the caller's script unless they are passed as parameters to module functions. In most cases, such back-references are prevented but it is possible (though bad practice) to gain access through global variables.
+The module code should not try to access variables or functions in the caller's script unless they are passed as parameters to module functions. In most cases, such back-references are prevented but it is possible (but dangerous) though bad practice to gain access to global variables.
 
 TBScript keeps a note of the modules that have been loaded without arguments and aims to prevent the same module being loaded more than once.
 
@@ -1555,10 +1570,14 @@ If the module file name does NOT contain any slashes then tbutil searches the di
 
 This search can be changed by setting the environment variable TBSCRIPTPATH to contain the list of desired directories in the required order, and delimited by colons (on Linux and Darwin) or semi-colons (on Windows).
 
+The `require` command can read the encrypted equivalent of the file if either the TURBO_PIN or TURBO_KEY environment variable is set. In this case, if a copy of the file with a ".cr" extension exists, that will be decrypted and loaded in place of the original.
 
-## readLine(prompt)
 
-Displays the prompt string and then reads a line of text from the standard input and returns it. If EOF is encountered (if the user pressed ^D on Linux or Mac or ^Z on Windows) then an error is thrown with a message of "EOF".
+## readLine(prompt[, secret])
+
+Displays the prompt string and then reads a line of text from the standard input and returns it.
+
+If `secret` is present and true, then the characters typed are not echoed and EOF is not handled. Otherwise the user's typing is echoed and if EOF is encountered (if the user pressed ^D on Linux or Mac or ^Z on Windows) then an error is thrown with a message of "EOF".
 
 ```
 var input = null;
@@ -1577,6 +1596,11 @@ try {
 Returns an encrypted version of the password typed by the user.
 
 
+## rename(oldName, newName)
+
+Rename or move a file.
+
+
 ## return
 
 The "return" keyword is NOT an add-in as such but it is worth noting it's behaviour when used at the script's outer-most scope to exit it..
@@ -1593,7 +1617,7 @@ Example..
 return 2; // something failed
 ```
 
-If a string is returned in formatter context, tbutil prints that string and exists with status 0.
+If a string is returned in formatter context, tbutil prints that string and exits with status 0.
 
 Other return types in other contexts have context-specific meanings.
 
@@ -1624,16 +1648,16 @@ The following env vars cannot be set..
 
 ## sshConnect(client_or_credential_key)
 
+This function establishes an SSH connection with the specified Turbonomic client. The client MUST have SSH credentials configured.
+
+The returned objected can be used to execute shell commands or open a TCP/IP tunnel to a service running on the instance. For Turbonomic XL, please note that this approach for getting access to one of the internal services works for instances installed in a VM using the OVA. It does not work for SAAS instances or instances installed in OpenShift (etc). The following methods are implmented by the returned object..
+
 ```javascript
 s.execute(cmd, input, env...);
 s.tunnel(address, multiConnect);
 s.isOpen();
 s.close();
 ```
-
-This function establishes an SSH connection with the specified Turbonomic client. The the client MUST have SSH credentials configured.
-
-The returned objected can be used to execute shell commands or open a TCP/IP tunnel to a service running on the instance. For Turbonomic XL, please note that this approach for getting access to one of the internal services works for instances installed in a VM using the OVA. It does not work for SAAS instances or instances installed in OpenShift (etc).
 
 The "tunnel" method is largely equivalent to using the "ssTunnel" function, described below but gives a little more control.
 
@@ -1709,11 +1733,11 @@ return 0;
 
 ## startProgram(path, argsArray)
 
-Runs the specified program as a separate process, with the specified arguments passed to it.
+Runs the specified external program as a separate process, with the specified arguments passed to it.
 
 The standard output and error are discarded.
 
-Returns PID of the started program
+The call returns PID of the started program.
 
 Use "stopProgram" to kill it (if it is still running) and clean up.
 
@@ -1964,6 +1988,8 @@ Additional template functions provided (beyond those documented for the standard
 
 See also: the `{string}.template(obj, funcMap)` method for a way to use the same logic on a string instead of a file.
 
+The `template` command can read the encrypted equivalent of the file if either the TURBO_PIN or TURBO_KEY environment variable is set. In this case, if a copy of the file with a ".cr" extension exists, that will be decrypted and loaded in place of the original.
+
 
 ## tree
 
@@ -2056,7 +2082,7 @@ The "options" argument is a string containing any combination of:
 * "a": the output is appended to the exsting content of the file (if any)
 * all other characters are silently ignored.
 
-The default value options is an empty string (the output replaces the file contents entirely).
+The default value of `options` is an empty string (so: the output replaces the file contents entirely).
 
 
 ## writeJson(fileName, object_or_array [, options])
@@ -2079,8 +2105,8 @@ With no option "i", this call is equivalent to ...
 writeFile(fileName, JSON.stringify(object_or_array));
 ```
 
-
 Note that "printJson" and "writeJson" differ in that their default value of the "options" flag.
+
 
 ## writeTable(filename, [headers,] rows)
 
@@ -2089,8 +2115,9 @@ Writes the table to the specified file. The file extension determines the type o
 | Extension | Description |
 | --------- | ----------- |
 | csv       | Writes a CSV file |
-| txt       | Writes a text table looking like the output of the "-l" option on many of the "List" sub commands |
 | html or htm | Writes a HTML table |
+| lst       | Writes a text table using the ascii bar character as the field delimiter. |
+| txt       | Writes a text table looking like the output of the "-l" option on many of the "List" sub commands |
 | xlsx      | Writes an excel spread sheet |
 
 See the "printTable" function for information on how the "headers" and "rows" parameters are handled.

@@ -1,16 +1,20 @@
 # TbUtil HealthCheck POD [Proof-of-concept]
 
-- Version: 2.0m / Tue 18 Jan 15:09:51 GMT 2022
+- Version: 2.0o / Mon 21 Feb 23:15:32 GMT 2022
 - By: Chris Lowth
 - Status: Early proof of concent (for use by Turbonomic field staff only).
 
 
 ## Installation (into a customer environment)
 
-1. Follow [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL) using the text "`healthcheck`" as the flavour name.
+Follow [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL) using the text "`healthcheck`" as the flavour name.
+
+Note: at this time, the download URL for required POD container image is not shown in the above document. Please email chris.lowth@turbonomic to register your interest in the tool and obtain the URL.
 
 
 ## Running the tool
+
+Once installed...
 
 1. If you're not already running a shell in the tbutil-healthcheck pod then start one..
     - `kubectl exec -ti deploy/tbutil-healthcheck -- /bin/bash`

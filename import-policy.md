@@ -15,9 +15,9 @@ The `-clean` flag causes all policies not listed in the directory to be deleted 
 
 The single versions of the commands import a single policy. `-create` or `-edit` can be used to mandate that the policy does not pre-exist (`-create`) or does (`-edit`).
 
-The `-reset-defaults` flag resets ALL fields in the policy to their default values before applying the subset of values specified in the import file.
+The `-reset-defaults` flag resets ALL fields in the policy to their default values BEFORE applying the subset of values specified in the import file.
 
-If `-disable-actions` is specified, then 
+If `-disable-actions` is specified, then the global "disable all actions" flag in the defaults/Global policy is set as part of the process.
 
 
 **See also:**

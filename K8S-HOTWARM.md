@@ -2,12 +2,14 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 18 Jan 2022 |
+| Date           | <no value> |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.0m |
+| TBUtil version | 2.0o |
 
 
-## Important note: Use cases.
+## Important notes
+
+**#1: Use cases.**
 
 _This tool copies configuration data from an active "HOT" Turbonomic V8 (CWOM 3) system to a standby "WARM" one that runs the EXACT SAME VERSION of software._
 
@@ -15,6 +17,9 @@ _If, however you need a way to migrate configuration from one Turbonomic V8 inst
 
 _If you are looking for an approach to migrating from Turbonomic V6 to V8 (or CWOM 2 to 3), then "[TbMigrate](https://github.com/turbonomic/tbmigrate)" is what you need, not this tool._
 
+**#2: Restarting the mechanism after a software update.**
+
+_If your tbutil-hotwarm pods are terminated following a software update, refer to the section "Restarting the mechanism after updating the Turbonomic release" at the end of this document._
 
 
 ## Introduction
@@ -57,7 +62,7 @@ The following points should be noted prior to deploying the hot/warm logic.
   - It can not be used with IWO or earlier versions of CWOM or Turbonomic.
 - Both the hot and warm instances must be up and have a valid license.
   - The licensed features on the two instances must be the same.
-- The hot and warm instances should be running the identical versions of Turbonomic. If you update the hot instance, you should also update the warm to the same release. The mirroring will not work if there is a mismatch.
+- The hot and warm instances should be running identical versions of Turbonomic. If you update the hot instance, you should also update the warm to the same release. The mirroring will not work if there is a mismatch.
 - The two instances should be configured with the same set of feature pods enabled in their respective "yaml" files. And, ideally, all other parameters (apart from IP addresses and SSL certificates etc) should match.
 - If you choose to configure the targets on the warm by hand (see the notes below), then they must be configured to match their counterparts in the hot EXACTLY. This means:
   - The spelling and letter case used for the host name and all other parameters must match.
@@ -79,13 +84,13 @@ The following points should be noted prior to deploying the hot/warm logic.
 
 ***Dashboards***
 
-In order to copy dashboards (particularly those created by users other than the administrator), the tool needs access to the MySQL database on both the hot and warm systems.
+In order to copy dashboards created by users other than the administrator, the tool needs access to the MySQL database on both the hot and warm systems.
 
 In this case you will run the tool, as usual, on the warm system, and it will use an "ssh" connection to the hot to collect the information needed. To allow this to happen, we need to install the tool on both instances and set up a one-way SSH trust between them. The process involved in setting this up is handled for you by the `hot-warm-setup` script.
 
 Although the tool is installed on both instances in this case, you will still drive the configuration and operation of the pod from the warm instance alone. The hot instance pod acts as the warm's slave in this context.
 
-If you dont need to copy dashboards then the hot/warm pod should only be installed on the warm instance.
+If you dont need to copy dashboards (other than those created by the administrator) then the hot/warm pod need only be installed on the warm instance.
 
 
 ***Target secrets***
@@ -131,14 +136,14 @@ Note #2 - the "administrator" user is never touched by the import process.
 
 The hot/warm tool is installed as a K8S pod in the Turbonomic name space in the warm instance.
 
-If your requirements include the mirroring of dashboards, then a second copy of the pod needs to be installed on the hot instance as well, but nearly all the configuration and control will still be done from the warm.
+If your requirements include the mirroring of dashboards created by users other than the administrator, then a second copy of the pod needs to be installed on the hot instance as well, but nearly all the configuration and control will still be done from the warm.
 
 
 ### Step 1: Install the pod(s)
 
 Install the container as a K8S pod onto the warm instance by following [these instructions](K8S-INSTALL) using the word "hotwarm" as the pod flavour.
 
-If your requirements including the mirroring of dashboards, then:
+If your requirements include the mirroring of dashboards, then:
 * install the pod on the hot system as well, following the same instructions as above for the warm.
 * once the pod has been installed on the hot, give its "tbutil" user a temporary password..
   * `kubectl get pods`  (note the tbutil-hotwarm pod's full name)
@@ -190,9 +195,9 @@ In addition to these common settings, the following advanced options are availab
 | targets          | secrets_file       | Optional name of a JSON file that contains the secrets for your targets (see note#1 and note#2). |
 | targets          | random_secrets     | Boolean: should secret fields of new targets be assigned random values? |
 
-*Note#1: If you are cloning dashboards (and hence have a copy of the pod installed on the hot instance) then the JS code file and any files it refers to need to be stored on the file system of the hot instance - ideally in the persistent volume. If you are not cloning dashboards then these files should live on the warm instance.*
+*Note #1: If you are cloning dashboards created by users other than the administrator (and hence have a copy of the pod installed on the hot instance) then the JS code file and any files it refers to need to be stored on the file system of the hot instance - ideally in the persistent volume. If you are not cloning non-administrator dashboards then these files should live on the warm instance.*
 
-*Note#2: The format of the required file is described in [here](_target-secrets-file)*
+*Note #2: The format of the required file is described in [here](_target-secrets-file)*
 
 The configuration file also contains a section called "unsafe" that includes options that should NOT normally be set to true. In some rare cases you may consider turning them on, however we suggest that you seek advise from Turbonomic's professional services team first.
 
@@ -225,7 +230,7 @@ Once completed, exit the pod shell session by typing the command `exit`.
 
 If you wish to uninstall the hot/warm mechanism then follow the instructions under the "Uninstalling" section of [these instructions](K8S-INSTALL) using the word "hotwarm" as the pod flavour.
 
-Note: if you have installed the pod on the hot instance as well as the warm (to satisfy the requirements when cloning user dashboards), then we suggested you uninstall both the warm and hot copies of the pod.
+Note: if you have installed the pod on the hot instance as well as the warm (to satisfy the requirements when cloning non-admin dashboards), then we suggested you uninstall both the warm and hot copies of the pod.
 
 
 ## Fail over
@@ -255,7 +260,7 @@ Once the "hot" is ready to be restarted, take these steps in this order..
     - Settings / Policies / Defaults / Global Defaults / Disable all actions = off
 - Re-Start the tbutil-hotwarm pod on the warm system using the command:
     - `kubectl scale --replicas=1 deploy/tbutil-hotwarm`
-- If your use-case involves mirroing dashboards then make sure the tbutil-hotwarm pod is present and running on the hot instance too. If it's not, then re-install it and re-run the configuration step from the warm (see the instructions above).
+- If your use-case involves mirroring dashboards created by users other than the administrator, then make sure the tbutil-hotwarm pod is present and running on the hot instance too. If it's not, then re-install it and re-run the configuration step from the warm (see the instructions above).
 
 
 ### Single-shot mode.
@@ -294,7 +299,7 @@ If you want to run the hot/warm sync logic immediately rather than waiting for t
 
 ```bash
 cd
-/bin/bash /usr/local/scripts/hot-warm-cronjob.sh
+/bin/sh /usr/local/scripts/hot-warm-cronjob.sh
 ```
 
 The command will not display any output but will write to the log file which you can review after running it (see above).
@@ -355,16 +360,25 @@ If you change the password of the admin user configured for the warm instance, t
 tbutil save local credentials
 ```
 
-If the password changes in the hot instance and you are NOT copying dashboards (and so have no slave copy of the pod in the hot instance), then run the following command in the warm instance pod..
+If the password changes in the hot instance and you are NOT copying dashboards created by users other than the administrator (and so have no slave copy of the pod in the hot instance), then run the following command in the warm instance pod..
 
 ```bash
 tbutil @hot save local credentials
 ```
 
-If the password changes in the hot instance and you are copying dashboards (and so have a slave copy of the pod in the hot instance), then run the following commands in the warm instance pod..
+If the password changes in the hot instance and you are copying dashboards created by users other than the administrator (and so have a slave copy of the pod in the hot instance), then run the following commands in the warm instance pod..
 
 ```bash
 hot tbutil save local credentials
 ```
 
 *Note: If your installation uses a release prior to 2.0j, then you will need to execute a shell in the hot instance pod and run `tbutil save local credentials` from there to change the hot instance password in the slave-pod style of deployment (the "hot" command was introduced in 2.0j).*
+
+
+### 7: Restarting the mechanism after updating the Turbonomic release.
+
+If you update the version of your Turbonomic (or CWOM) instances you may well find that the tbutil-hotwarm pod has been terminated. If this happens, you will need to run the following command on the warm instance (and the hot, if you have configured full dashboard backup)..
+
+```bash
+kubectl scale deploy/tbutil-hotwarm --replicas=1
+```

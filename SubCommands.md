@@ -1,4 +1,4 @@
-## TbUtil 2.0m Sub-Commands
+## TbUtil 2.0o Sub-Commands
 
 # General Info
 
@@ -58,6 +58,7 @@
 * [[import target, import targets|import-target]]
 * [[import template, import templates|import-template]]
 * [[import user, import users|import-user]]
+* [[lint|lint]]
 * [[list accepted actions|list-accepted-actions]]
 * [[list actions|list-actions]]
 * [[list ad groups|list-ad-groups]]
@@ -78,6 +79,7 @@
 * [[list related groups|list-related-groups]]
 * [[list related|list-related]]
 * [[list scenarios|list-scenarios]]
+* [[list schedules|list-schedules]]
 * [[list supplychain|list-supplychain]]
 * [[list target types|list-target-types]]
 * [[list targets|list-targets]]

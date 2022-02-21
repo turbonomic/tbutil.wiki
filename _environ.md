@@ -286,6 +286,10 @@ The timeout applied to the REST API exchanges (including connections and any red
 
 A duration string is a possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". 
 
+### TURBO_INITSCRIPT
+
+The name of a JS file that should be loaded and executed before the requested subcommand's code. This only works for JS-coded subcommands and is provided primarily to allow setting up mocking for test purposes.
+
 ### TURBO_JS_DEBUG
 
 If this variable is set to "on", then the interactive debugger is enabled. It will be started when the keyword "debugger" is encountered in the JS source code.
@@ -297,6 +301,10 @@ No other values are valid.
 ### TURBO_MACHINE_ID_FILE
 
 This needs to be set when running tbutil (etc) on systems such as docker containers that do not provide a machine ID. It defines the name of the file that tbutil will use to create, store and read a random pseudo machine Id. If the variable is not populated and there is no OS-supplied machine ID, then tbutil will fail to load.
+
+### TURBO_ONLY_ALLOW_GET
+
+REST API calls for methods other than "GET" are blocked unless they are mocked. This feature is provided to provide a safety net during testing.
 
 ### TURBO_SOURCE_DIR
 

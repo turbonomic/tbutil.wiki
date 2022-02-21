@@ -1,6 +1,6 @@
 # Kafka plugin for TBUtil
 
-*Last updated: 5 Aug 2021*
+*Last updated: 16 Feb 2022*
 
 ---
 
@@ -86,8 +86,10 @@ kafka.seek(topic, partition, offset)
 
 ```
 var info = kafka.pry()
-
 ```
+
+Returns information about the kafka connection as a JSON object.
+
 
 ## QueryWatermarkOffset
 

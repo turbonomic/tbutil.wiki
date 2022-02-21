@@ -1,6 +1,6 @@
 # ChromeDP Plugin for TBUtil
 
-*Last updated: 14 Oct 2021*
+*Last updated: 10 Feb 2022*
 
 ---
 
@@ -117,9 +117,15 @@ Example:
 
 ```javascript
 p.navigate("https://10.11.12.13/");
-
 ```
 
+The following special `url` strings are handled..
+
+| URL | Description |
+| --- | ------------|
+| @back | equivalent to the "NavigateBack" function. |
+| @forward | equivalent to the "NavigateForward" function. |
+| @reload | equivalent to the "Reload" function. |
 
 ### query(selector [, options])
 
@@ -283,13 +289,12 @@ If no selector or options are specified then a screen-shot of the visible screen
 
 The `fileName` **must** have an extension of ".png".
 
-If the `options` list includes the string "**--save-trimmed**" then a copy of the image, trimmed of white spaces around the edges will be saved in a directory called "trimmed" in the same parent directory as the specified `fileName`.
-
 Example:
 
 ```javascript
 p.screenShot("widget.png", widget.nodeId, [ "byNodeID" ]);
 ```
+
 
 ### waitQuiet(num_seconds)
 
