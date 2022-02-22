@@ -20,8 +20,8 @@ md5sum tbutil-2_0o-linux.zip
 
 | Platform | URL | Md5Sum |
 | -------- | --- | ------ |
-| 64-bit Linux | [tbutil-2_0o-linux.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-2_0o-linux.zip) | 0eff3b003bf2142e06b16eda41fca468 |
-| 64-bit Apple Mac | [tbutil-2_0o-mac.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-2_0o-mac.zip) | 42d3df48ffbc83994adba69bc07eff9c |
-| 64-bit Windows | [tbutil-2_0o-windows.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-2_0o-windows.zip) | 2eff6ffb6183d26280b786d000911672 |
+| 64-bit Linux | [tbutil-2_0o-linux.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-2_0o-linux.zip) | fb23d25bdd55f58ab7f1eae66abbdcde |
+| 64-bit Apple Mac | [tbutil-2_0o-mac.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-2_0o-mac.zip) | 52486e4fa2fa4c63758a5f7dc61278dd |
+| 64-bit Windows | [tbutil-2_0o-windows.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-2_0o-windows.zip) | 37e2f6f850094801cd633c672b9a5ac9 |
 
 *Note: if you get a "file not found" error, it is probably because the specific version you are trying to download has been withrdrawn in favour of a more up to date one - so please *dont* book-mark the URLs of the zip files above, but bookmark this page instead.*

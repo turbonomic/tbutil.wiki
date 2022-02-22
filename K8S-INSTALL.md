@@ -52,13 +52,13 @@ md5sum FILE-NAME-GOES-HERE
 
 | Flavour | Zip File | Check Sum |
 | ------- | -------- | --------- |
-| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-base-k8s-2.0o.zip) | <span style="color: orange">ab5d83626e3981ef4d87f9a85a53c85a</span> |
-| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-actionscripts-k8s-2.0o.zip) | <span style="color: orange">e509f7cb74d9fd3cd5cb3f6a2cf35a56</span> |
-| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-chromedp-k8s-2.0o.zip) | <span style="color: orange">e9add9684cb781c5b8209c46d4efdf7e</span> |
-| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-flexera-k8s-2.0o.zip) | <span style="color: orange">3983d15dac5753624c3451f272c20a09</span> |
-| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-healthcheck-k8s-2.0o.zip) | <span style="color: orange">54fc61208fbc87179a0a82e4e118ad47</span> |
-| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-hotwarm-k8s-2.0o.zip) | <span style="color: orange">aac3af8b839b40ac3f52e0c5bb08a353</span> |
-| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-full-k8s-2.0o.zip) | <span style="color: orange">e2b7aa5783ad9a4749e45f167735d9f7</span> |
+| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-base-k8s-2.0o.zip) | <span style="color: orange">9cf6b9a334958f0c477d07bff7284125</span> |
+| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-actionscripts-k8s-2.0o.zip) | <span style="color: orange">6687980c4c73222ec841d79af72b0128</span> |
+| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-chromedp-k8s-2.0o.zip) | <span style="color: orange">a64a1df98b280a05e80fe962c87cf570</span> |
+| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-flexera-k8s-2.0o.zip) | <span style="color: orange">0d7ce8bf1c4cd60d67cfc9c9571dcb6f</span> |
+| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-healthcheck-k8s-2.0o.zip) | <span style="color: orange">d38ff39fd4bc72cba48bc076a161c62b</span> |
+| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-hotwarm-k8s-2.0o.zip) | <span style="color: orange">a9c3206fcc70f4a76df269f6204d4e46</span> |
+| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-full-k8s-2.0o.zip) | <span style="color: orange">e621fff37ff60d18b383380bf50f91a9</span> |
 
 
 ## Unlock key.
@@ -176,9 +176,9 @@ Now, continue with the steps listed in the section "Installing the K8S component
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 > GIT Tag     : 2.0o
-> Commit Hash : 01a7b89e4379955319bdaade5fba5570909d1fff
-> Commit Time : 2022-02-21 22:54:04 +0000
-> Build Time  : : 2022-02-21 22:59:37 +0000
+> Commit Hash : a069c65b11f12451eff0891312004cdabe3644cc
+> Commit Time : 2022-02-22 14:28:45 +0000
+> Build Time  : : 2022-02-22 14:29:39 +0000
 > 
 > **********************************************
 > *                                            *
@@ -201,9 +201,9 @@ Now, continue with the steps listed in the section "Installing the K8S component
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 > Issued To   : mickey.mouse@mail.example.com
 > GIT Tag     : 2.0o
-> Commit Hash : 01a7b89e4379955319bdaade5fba5570909d1fff
-> Commit Time : 2022-02-21 22:54:04 +0000}
-> Build Time  : : 2022-02-21 22:59:37 +0000
+> Commit Hash : a069c65b11f12451eff0891312004cdabe3644cc
+> Commit Time : 2022-02-22 14:28:45 +0000}
+> Build Time  : : 2022-02-22 14:29:39 +0000
 
 Now you are ready to run through the flavour-specific set up steps (click on the relevant link in the left-hand column of the "container flavours" table at the top of this page for more details).
 
