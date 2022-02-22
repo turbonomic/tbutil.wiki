@@ -22,7 +22,7 @@ Once installed...
 4. Run the script by running the following command and answering the questions.
     - `sh run.sh`
 
-The script will ask you for a PIN number (which changes every day). Contact chris.lowth@turbononic.com with brief details about the customer's installation and your reasons for wanting to run the tool to obtain the current PIN code.
+The script will ask you for a PIN number (which changes every day). Contact chris.lowth@turbonomic.com with brief details about the customer's installation and your reasons for wanting to run the tool to obtain the current PIN code.
 
 The script can take quite a long time to run, so wait until the message appears to say that it is finished.
 
