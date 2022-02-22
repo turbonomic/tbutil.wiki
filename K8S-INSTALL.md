@@ -24,9 +24,9 @@ The following flavours are currently available:
 | base | A basic TBUtil installation with no plugins or other extended features. This forms the basis of all other flavours. |
 | actionscripts | This adds some skeleton action scripts (and an openssh server) to the base flavour. You can use this as the starting point for building your own real actions script integrations. |
 | chromedp | An experimental TBUtil container with features that allow a headless Chrome browser to be controlled. This can be used to extract PNG images of Turbo UI widgets - etc. This is quite a big pod because it includes the "chromium" browser package. |
-| hotwarm | A TBUtil container with features for hot/warm standby backup of the Turbonomic system. |
 | flexera | A TButil container with features for extracting VM, Host and Cluster details into CSV files that can be imported into Flexera. |
 | healthcheck | A TBUtil container with the features needed to generate a health-check document (for use by the Turbonomic field team). |
+| hotwarm | A TBUtil container with features for hot/warm standby backup of the Turbonomic system. |
 | full | All the above the features (except "healthcheck"), merged into a single container. Note: if you want to use the "chromedp" plugin, then you will need to add the "chromium" package to the pod. It is omitted from the standard pod in order to reduce its size. |
 
 
@@ -52,14 +52,13 @@ md5sum FILE-NAME-GOES-HERE
 
 | Flavour | Zip File | Check Sum |
 | ------- | -------- | --------- |
-| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-actionscripts-k8s-2.0o.zip) | <span style="color: orange">e509f7cb74d9fd3cd5cb3f6a2cf35a56</span> |
 | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-base-k8s-2.0o.zip) | <span style="color: orange">ab5d83626e3981ef4d87f9a85a53c85a</span> |
+| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-actionscripts-k8s-2.0o.zip) | <span style="color: orange">e509f7cb74d9fd3cd5cb3f6a2cf35a56</span> |
 | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-chromedp-k8s-2.0o.zip) | <span style="color: orange">e9add9684cb781c5b8209c46d4efdf7e</span> |
 | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-flexera-k8s-2.0o.zip) | <span style="color: orange">3983d15dac5753624c3451f272c20a09</span> |
-| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-full-k8s-2.0o.zip) | <span style="color: orange">e2b7aa5783ad9a4749e45f167735d9f7</span> |
+| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-healthcheck-k8s-2.0o.zip) | <span style="color: orange">54fc61208fbc87179a0a82e4e118ad47</span> |
 | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-hotwarm-k8s-2.0o.zip) | <span style="color: orange">aac3af8b839b40ac3f52e0c5bb08a353</span> |
-
-*NOTE: Contact chris.lowth@turbonomic.com to obtain the download for the "healthcheck" flavour pod.*
+| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-full-k8s-2.0o.zip) | <span style="color: orange">e2b7aa5783ad9a4749e45f167735d9f7</span> |
 
 
 ## Unlock key.
@@ -118,8 +117,6 @@ Now, jump to the steps listed in the section "Installing the K8S components", be
 
 
 ## On-Line installation
-
-*NOTE: "on-line" installation of the "healthcheck" flavour pod is not currently supported. Please refer to the "off-line" method, above.*
 
 On-line installation is the process of deploying the latest TBUtil container POD into a Kubernetes environment that has direct connection to the public docker hub via the internet, or access to a private repository into which the container image has been loaded.
 

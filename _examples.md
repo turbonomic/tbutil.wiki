@@ -13,11 +13,6 @@ Commit Time : 2022-02-21 22:54:04 +0000
 Build Time  : 2022-02-21 22:59:37 +0000
 (use "tbutil -version" for more version info)
 
-[93m+------------------------------------------------+
-|  Development version - NOT for production use  |
-|  TAG 'dynamic' set                             |
-+------------------------------------------------+
-[0m
 Usage:
   tbutil [{cred}] [32maccept[0m|[32mreject[0m [32maction[0m {action_uuid}
   tbutil [{cred}] [32mcreate[0m|[32mdelete[0m|[32mexport[0m|[32mimport[0m|[32mlist[0m|[32mlint[0m|[32mlogging[0m|[32mprint[0m|[32mpsql[0m|[32mreset[0m|[32mscreenshot[0m [[36m-help[0m] ...
