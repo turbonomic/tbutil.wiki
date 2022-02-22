@@ -22,11 +22,11 @@ The following flavours are currently available:
 | Name | Description |
 | ------- | ----------- |
 | base | A basic TBUtil installation with no plugins or other extended features. This forms the basis of all other flavours. |
-| actionscripts | This adds some skeleton action scripts (and an openssh server) to the base flavour. You can use this as the starting point for building your own real actions script integrations. |
-| chromedp | An experimental TBUtil container with features that allow a headless Chrome browser to be controlled. This can be used to extract PNG images of Turbo UI widgets - etc. This is quite a big pod because it includes the "chromium" browser package. |
-| flexera | A TButil container with features for extracting VM, Host and Cluster details into CSV files that can be imported into Flexera. |
-| healthcheck | A TBUtil container with the features needed to generate a health-check document (for use by the Turbonomic field team). |
-| hotwarm | A TBUtil container with features for hot/warm standby backup of the Turbonomic system. |
+| [actionscripts](K8S-ACTIONSCRIPTS) | This adds some skeleton action scripts (and an openssh server) to the base flavour. You can use this as the starting point for building your own real actions script integrations. |
+| [chromedp](K8S-CHROMEDP) | An experimental TBUtil container with features that allow a headless Chrome browser to be controlled. This can be used to extract PNG images of Turbo UI widgets - etc. This is quite a big pod because it includes the "chromium" browser package. |
+| [flexera](K8S-FLEXERA) | A TButil container with features for extracting VM, Host and Cluster details into CSV files that can be imported into Flexera. |
+| [healthcheck](K8S-HEALTHCHECK) | A TBUtil container with the features needed to generate a health-check document (for use by the Turbonomic field team). |
+| [hotwarm](K8S-HOTWARM) | A TBUtil container with features for hot/warm standby backup of the Turbonomic system. |
 | full | All the above the features (except "healthcheck"), merged into a single container. Note: if you want to use the "chromedp" plugin, then you will need to add the "chromium" package to the pod. It is omitted from the standard pod in order to reduce its size. |
 
 
