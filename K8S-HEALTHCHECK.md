@@ -5,12 +5,9 @@
 - Status: Early proof of concent (for use by Turbonomic field staff only).
 
 
-## Installation (into a customer environment)
+## Installation
 
 Follow [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL) using the text "`healthcheck`" as the flavour name.
-
-Note: at this time, the download URL for required POD container image is not shown in the above document. Please email chris.lowth@turbonomic to register your interest in the tool and obtain the URL.
-
 
 ## Running the tool
 
@@ -24,6 +21,8 @@ Once installed...
     - `cd xl-healthcheck`
 4. Run the script by running the following command and answering the questions.
     - `sh run.sh`
+
+The script will ask you for a PIN number (which changes every day). Contact chris.lowth@turbonomic.com with brief details about the customer's installation and your reasons for wanting to run the tool to obtain the current PIN code.
 
 The script can take quite a long time to run, so wait until the message appears to say that it is finished.
 
