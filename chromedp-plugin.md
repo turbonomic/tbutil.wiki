@@ -1,6 +1,6 @@
 # ChromeDP Plugin for TBUtil
 
-*Last updated: 10 Feb 2022*
+*Last updated: 23 Feb 2022*
 
 ---
 
@@ -302,6 +302,9 @@ This is not a standard chromedp method.
 
 This waits for all the requests to URLs on the navigated-to host to complete (for a maximum of `num_seconds` seconds).
 
+The function returns true if a quiet state was arrived at within the specified number of seconds. Otherwise it 
+returns false.
+
 
 ### attributeValue(selector, name [, options])
 
@@ -345,3 +348,12 @@ var rtn = p.callFunction("html", "function (mesg) { console.log(mesg); return tr
 
 
 ### setCookie(cookieObject)
+
+
+### ignoreWarning( [pattern] )
+
+This is not a standard chromedp method.
+
+Configures the plugin to ignore any warning or error messages written to the chrome console that match the regex 
+pattern specified. Each call to this function appends to the list of ignored messages unless the pattern argument is 
+omitted (or contains an empty string) in which case the list is wiped.

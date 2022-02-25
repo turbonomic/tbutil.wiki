@@ -1,13 +1,52 @@
-# TbUtil HealthCheck POD [Proof-of-concept]
+# TbUtil HealthCheck POD
 
-- Version: 2.0o / Tue 22 Feb 14:50:00 GMT 2022
+- Version: 2.0p / Fri 25 Feb 14:34:11 GMT 2022
 - By: Chris Lowth
-- Status: Early proof of concent (for use by Turbonomic field staff only).
+- Status: Available for Testing (for use by Turbonomic field staff only).
 
 
-## Installation
+## Pre-Requisites.
+
+Before running the tool, confirm that you have..
+
+- Either the pod image zip file (for off-line installations) or a recent copy of the `yamlmaker` tool (for on-line installations).
+  - This is quite large, so it could be worth asking the customer to do the download in advance.
+- A TbUtil unlock key string.
+- The tool's PIN code for the day you are going to run it (email chris.lowth@turbonomic.com in advance with brief details about the customer).
+
+The links for downloading the zip file or yamlmaker tool and for getting an unlock key are included in [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL).
+
+
+## Installing the tool POD.
 
 Follow [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL) using the text "`healthcheck`" as the flavour name.
+
+
+## Using a customer logo image.
+
+If you provide a suitable image file containing the customer's logo, this can be embedded in the cover page of the document. You can do this in one of two ways..
+
+- Copy the image into the tool's directory structure - in which case it can be embedded automatically.
+- Apply the image to the created MS Word document by hand after it has been created.
+
+You should follow the steps below before running the tool for the first of these two options (I'll assume you know enough about using "Word" for the second option).
+
+If you do not have a logo image available, or you choose to follow the second option (copying it into the doc by hand) then leave the "logo image file" field of the form blank when you run the tool.
+
+1. Locate a suitable image (ideally with a white background). It..
+  - SHOULD not be a particularly large file (1Mb is about right).
+  - MUST be one of the following formats .png, .jpg, jpeg or .gif.
+  - MUST be named "logo.png", "logo.jpg", "logo.jpeg" or "logo.gif".
+  - The extension MUST be one of the four above and MUST be right for the file format.
+2. If you will be running the tool on an OVA Turbonomic/CWOM installation then copy the file to the /tmp directory of the OVA.
+3. If you are NOT going to run on an OVA installation, then copy the file to the /tmp directory of pod using `kubectl cp` like this..
+  - `kubectl get pods` (note the full pod name)
+  - `kubectl cp LOGO-FILE-NAMEHERE FULL-POD-NAME-HERE:/tmp/LOGO-FILE-NAME-HERE`
+  - For example: `kubectl cp logo.png tbutil-healthcheck-64ff4895d9-jzj89:/tmp/logo.png`
+4. When you run the tool, it should find the logo file and fill it's path name in the form for you. But if not - type it in yourself. For example
+  - `/local-tmp/logo.png` (on an OVA installation)
+  - `/tmp/logo.png` (on a non-OVA installation)
+
 
 ## Running the tool
 
@@ -21,8 +60,6 @@ Once installed...
     - `cd xl-healthcheck`
 4. Run the script by running the following command and answering the questions.
     - `sh run.sh`
-
-The script will ask you for a PIN number (which changes every day). Contact chris.lowth@turbonomic.com with brief details about the customer's installation and your reasons for wanting to run the tool to obtain the current PIN code.
 
 The script can take quite a long time to run, so wait until the message appears to say that it is finished.
 

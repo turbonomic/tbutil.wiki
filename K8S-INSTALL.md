@@ -4,7 +4,7 @@
 | ---- | ----- |
 | Date | <no value> |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil Version | 2.0o |
+| TBUtil Version | 2.0p |
 
 TBUtil is a command-line utility for accessing various features of Turbonomic/CWOM. It also includes a customised JavaScript 5 programming environment to allow users to develop custom scripts and reports.
 
@@ -52,13 +52,13 @@ md5sum FILE-NAME-GOES-HERE
 
 | Flavour | Zip File | Check Sum |
 | ------- | -------- | --------- |
-| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-base-k8s-2.0o.zip) | <span style="color: orange">9cf6b9a334958f0c477d07bff7284125</span> |
-| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-actionscripts-k8s-2.0o.zip) | <span style="color: orange">6687980c4c73222ec841d79af72b0128</span> |
-| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-chromedp-k8s-2.0o.zip) | <span style="color: orange">a64a1df98b280a05e80fe962c87cf570</span> |
-| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-flexera-k8s-2.0o.zip) | <span style="color: orange">0d7ce8bf1c4cd60d67cfc9c9571dcb6f</span> |
-| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-healthcheck-k8s-2.0o.zip) | <span style="color: orange">d38ff39fd4bc72cba48bc076a161c62b</span> |
-| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-hotwarm-k8s-2.0o.zip) | <span style="color: orange">a9c3206fcc70f4a76df269f6204d4e46</span> |
-| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0o/tbutil-full-k8s-2.0o.zip) | <span style="color: orange">e621fff37ff60d18b383380bf50f91a9</span> |
+| base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-base-k8s-2.0p.zip) | <span style="color: orange">68fa387ed67af6a81bb1237217ba3484</span> |
+| actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-actionscripts-k8s-2.0p.zip) | <span style="color: orange">7b31bd6bbd1da960eb69c28888460b95</span> |
+| chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-chromedp-k8s-2.0p.zip) | <span style="color: orange">a696535eedcc63c5adf73f60e8040abe</span> |
+| flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-flexera-k8s-2.0p.zip) | <span style="color: orange">e407d07018af71f6b39aa3cbc237a2e2</span> |
+| healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-healthcheck-k8s-2.0p.zip) | <span style="color: orange">a65ab96ddf3cbf421043d0f49a4f968c</span> |
+| hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-hotwarm-k8s-2.0p.zip) | <span style="color: orange">2ddb17c8bba1586c8f0473a5263ae678</span> |
+| full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-full-k8s-2.0p.zip) | <span style="color: orange">8ffe48279f0e2d611d41f508bc794917</span> |
 
 
 ## Unlock key.
@@ -74,14 +74,14 @@ In order to complete the installation, you will need to obtain a key. Please rea
 
 Off-line installation is the process of deploying a TBUtil container POD into a Kubernetes environment that has no direct connection to the public (or private) docker hub. This will be the case on some Turbonomic OVA installations.
 
-1. Download the container `tbutil-{FLAVOUR}-k8s-2.0o.zip` file by clicking on the relevant entry in the "Zip" column in the "Downloads" table above. This should download it onto your laptop/desktop system.
+1. Download the container `tbutil-{FLAVOUR}-k8s-2.0p.zip` file by clicking on the relevant entry in the "Zip" column in the "Downloads" table above. This should download it onto your laptop/desktop system.
 
 2. Copy the downloaded zip file into the `/tmp` directory on the Turbonomic OVA system using WinSCP (on Windows), scp or sftp (on Linux or MAC) or equivalent.
 
 > For example (copying the 'hotwarm' zip file from a linux desktop)..
 > <pre>
-> [chris@song1 ]$ <b>scp tbutil-hotwarm-k8s-2.0o.zip turbo@10.11.19.111:/tmp</b>
-> tbutil-hotwarm-k8s-2.0o.zip                 100%   16MB   2.1MB/s   00:08  </pre>
+> [chris@song1 ]$ <b>scp tbutil-hotwarm-k8s-2.0p.zip turbo@10.11.19.111:/tmp</b>
+> tbutil-hotwarm-k8s-2.0p.zip                 100%   16MB   2.1MB/s   00:08  </pre>
 
 3. Log in to the Turbonomic system as user "turbo" using SSH (the popular free "putty" app is a good tool for this for windows users).
 
@@ -90,27 +90,27 @@ Off-line installation is the process of deploying a TBUtil container POD into a 
 > For example (unzipping the 'hotwarm' zip file)..
 > <pre>
 > [turbo@node1 ~]$ <b>cd /opt/turbonomic</b>
-> [turbo@node1 ~]$ <b>unzip /tmp/tbutil-hotwarm-k8s-2.0o.zip </b>
-> Archive:  tbutil-hotwarm-k8s-2.0o.zip
+> [turbo@node1 ~]$ <b>unzip /tmp/tbutil-hotwarm-k8s-2.0p.zip </b>
+> Archive:  tbutil-hotwarm-k8s-2.0p.zip
 >   inflating: README.md               
->   inflating: tbutil-hotwarm-2.0o.tgz
+>   inflating: tbutil-hotwarm-2.0p.tgz
 >   inflating: yamlmaker  </pre>
 
 5. Push the container image into the local docker using the commands:
-    - `gunzip -v tbutil-{FLAVOUR}-2.0o.tgz`
-    - `sudo docker image load -i tbutil-{FLAVOUR}-2.0o.tar`
+    - `gunzip -v tbutil-{FLAVOUR}-2.0p.tgz`
+    - `sudo docker image load -i tbutil-{FLAVOUR}-2.0p.tar`
     - `sudo docker images | fgrep tbutil-{FLAVOUR}`
 
 > For example (loading and checking the 'hotwarm' image)..
 > <pre>
-> [turbo@node1 ~]$ <b>gunzip -v tbutil-hotwarm-2.0o.tgz </b>
-> tbutil-hotwarm-2.0o.tgz:  58.8% -- replaced with tbutil-hotwarm-2.0o.tar
+> [turbo@node1 ~]$ <b>gunzip -v tbutil-hotwarm-2.0p.tgz </b>
+> tbutil-hotwarm-2.0p.tgz:  58.8% -- replaced with tbutil-hotwarm-2.0p.tar
 > 
-> [turbo@node1 ~]$ <b>sudo docker image load -i tbutil-hotwarm-2.0o.tar </b>
-> Loaded image: tbutil-hotwarm:2.0o
+> [turbo@node1 ~]$ <b>sudo docker image load -i tbutil-hotwarm-2.0p.tar </b>
+> Loaded image: tbutil-hotwarm:2.0p
 > 
 > [turbo@node1 ~]$ <b>sudo docker images | fgrep tbutil-hotwarm </b>
-> tbutil-hotwarm    2.0o       6d127268e6dd        2 minutes ago        41.7MB  </pre>
+> tbutil-hotwarm    2.0p       6d127268e6dd        2 minutes ago        41.7MB  </pre>
 
 
 Now, jump to the steps listed in the section "Installing the K8S components", below. When running the "yamlmaker" tool you should select "no repository" in answer to the question "container image repository".
@@ -121,8 +121,8 @@ Now, jump to the steps listed in the section "Installing the K8S components", be
 On-line installation is the process of deploying the latest TBUtil container POD into a Kubernetes environment that has direct connection to the public docker hub via the internet, or access to a private repository into which the container image has been loaded.
 
 1. Download the `yamlmaker` tool into the `turbo` user's home directory on the OVA (or a location from which your local copy of the `kubectl` utility can be called to access your K8S cluster) using "`wget`", "`curl`" or equivalent. For example you could use one of..
-   - `wget https://github.com/turbonomic/tbutil/releases/download/v2.0o/yamlmaker`
-   - `curl -O -L https://github.com/turbonomic/tbutil/releases/download/v2.0o/yamlmaker`
+   - `wget https://github.com/turbonomic/tbutil/releases/download/v2.0p/yamlmaker`
+   - `curl -O -L https://github.com/turbonomic/tbutil/releases/download/v2.0p/yamlmaker`
 
 2. Verify that the file downloaded correctly using the command below. Check that the message "`yamlmaker: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped`" is displayed.
    - `file yamlmaker`
@@ -139,7 +139,7 @@ Now, continue with the steps listed in the section "Installing the K8S component
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install. |
-     | TBUtil Pod Version | enter "2.0o" or other TbUtil version if you wish. |
+     | TBUtil Pod Version | enter "2.0p" or other TbUtil version if you wish. |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Repository  | Press the space bar to select the repository to use. If you choose "other reachable repository", then you wil need to edit the generated yaml file to update it with the details. Choose "no repository" for an off-line installation. |
      | Timezone    | Enter a valid timezone. This must be have a value that is known to the [IANA Time zone database](https://www.iana.org/time-zones) as used in Alpine Linux. For example "Europe/London", or "GMT". |
@@ -175,10 +175,10 @@ Now, continue with the steps listed in the section "Installing the K8S component
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti $pod -- /bin/bash</b>
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
-> GIT Tag     : 2.0o
-> Commit Hash : a069c65b11f12451eff0891312004cdabe3644cc
-> Commit Time : 2022-02-22 14:28:45 +0000
-> Build Time  : : 2022-02-22 14:29:39 +0000
+> GIT Tag     : 2.0p
+> Commit Hash : 4298340e93c8fb1f179d5a3d2f791f55205ce275
+> Commit Time : 2022-02-25 14:07:13 +0000
+> Build Time  : : 2022-02-25 14:13:05 +0000
 > 
 > **********************************************
 > *                                            *
@@ -200,10 +200,10 @@ Now, continue with the steps listed in the section "Installing the K8S component
 > $ <b>tbutil -V</b>
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 > Issued To   : mickey.mouse@mail.example.com
-> GIT Tag     : 2.0o
-> Commit Hash : a069c65b11f12451eff0891312004cdabe3644cc
-> Commit Time : 2022-02-22 14:28:45 +0000}
-> Build Time  : : 2022-02-22 14:29:39 +0000
+> GIT Tag     : 2.0p
+> Commit Hash : 4298340e93c8fb1f179d5a3d2f791f55205ce275
+> Commit Time : 2022-02-25 14:07:13 +0000}
+> Build Time  : : 2022-02-25 14:13:05 +0000
 
 Now you are ready to run through the flavour-specific set up steps (click on the relevant link in the left-hand column of the "container flavours" table at the top of this page for more details).
 

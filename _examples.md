@@ -7,10 +7,10 @@ Just run "tbutil" with no arguments to get a high-level usage summary.
 ```text
 TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 Issued To   : Developer
-GIT Tag     : 2.0o
-Commit Hash : a069c65b11f12451eff0891312004cdabe3644cc
-Commit Time : 2022-02-22 14:28:45 +0000
-Build Time  : 2022-02-22 14:29:39 +0000
+GIT Tag     : 2.0p
+Commit Hash : 4298340e93c8fb1f179d5a3d2f791f55205ce275
+Commit Time : 2022-02-25 14:07:13 +0000
+Build Time  : 2022-02-25 14:13:05 +0000
 (use "tbutil -version" for more version info)
 
 [93m+------------------------------------------------+
