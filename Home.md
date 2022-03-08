@@ -1,6 +1,6 @@
 # **TbUtil 2.0p - Wiki Home Page**
 
-Date: Fri 25 Feb 15:03:14 GMT 2022
+Date: Tue  8 Mar 15:08:33 GMT 2022
 
 Welcome to the TbUtil documentation wiki!
 
@@ -35,7 +35,7 @@ TButil includes an embedded JavaScript engine that can be used to format the out
       * [Action Script foundation](K8S-ACTIONSCRIPTS).
       * [ChromeDP](K8S-CHROMEDP) - take UI screen shots from the command shell.
       * [Flexera Integration](K8S-FLEXERA).
-      * [Health-Check](K8S-HEALTHCHECK) - automated documentaion creator (for Turbonomic field staff use).
+      * [Health-Check](K8S-HEALTHCHECK) - automated documentation creator (for Turbonomic field staff use).
       * [Hot-Warm backup](K8S-HOTWARM).
       * Full Pod (all feature pods combined into one).
 * TbUtil scripting
