@@ -1,0 +1,84 @@
+# yamlmaker
+
+The "yamlmaker" tool creates the yaml files needed to deploy one of the TbUtil K8S pods, along with a shell script to apply them and make any other changes required.
+
+It works by inspecting the existing K8S configuration and combining this with the requirements of the different pod types.
+
+
+## Usage
+
+Usage is:
+
+```
+	yamlmaker [options]
+```
+
+Where:
+
+| Option | Description |
+| ------ | ----------- |
+| -a     | Ask all possible questions (even about things that are normally gleaned from the cluster automatically). |
+| -n     | Dont display the UI but use values gleaned by interrogating the Kubernetes cluster and optionally overridden using environment vars. |
+| -N     | Dont display the UI but use only the default answers to all questions (dont interrogate the Kubernetes cluster). Optionally override some values using environment vars. |
+| -k {prog} | The name (or path) of the program to use in place of kubectl (eg: 'oc'). The command must understand some base kubectl subcommands. If a login is needed to access your cluser, then you should do that BEFORE running yamlmaker. |
+| -e {n=v} | Set environment variable 'n' to value 'v' |
+| -p {name} | Specify the pod name to use in place of the auto-generated one. |
+
+(Note: -a, -n and -N cannot be used together)
+
+
+## Environment variables
+
+The parameters you enter via the tool's form can be supplied in environment variables. If you specify the "-n" or "-N" option when running the tool, the interactive screen will be skipped and the default/env-var values will be used.
+
+Note: environment variables are not used if you dont specify "-n" or "-N".
+
+
+### FLAVOUR
+
+| Value | Description |
+| ----- | ----------- |
+| actionscripts | Action Scripts |
+| base | Base (mimimal) |
+| chromedp | Chrome DP |
+| flexera | Flexera Integration |
+| full | Full (all features in one) |
+| healthcheck | Health Check |
+| hotwarm | Hot/Warm Backup |
+
+
+### NAMESPACE
+
+| Value | Description |
+| ----- | ----------- |
+| turbonomic | turbonomic - The Turbonomic application namespace |
+| tbutil | tbutil     - A namespace dedicated to TBUtil PODs |
+
+
+### SOURCE
+
+| Value | Description |
+| ----- | ----------- |
+| dockerHub | Public Docker Hub (internet access available) |
+| privateRepos | Private Repository (you will need to edit the yaml) |
+| offLine | No Reachable Repository (off-line deployment) |
+| labRepos | Turbonomic's in-house Lab Repository |
+
+
+### TIMEZONE
+
+Valid examples:
+
+- Etc/GMT
+- Etc/GMT+4
+- Etc/GMT-2
+- America/New_York
+- Europe/London
+- US/Central
+
+
+### VERSION
+
+The version of tbutil being deployed.
+
+If uses a combination of numbers and letters, like this: "2.0p".

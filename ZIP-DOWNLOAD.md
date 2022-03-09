@@ -1,4 +1,4 @@
-# TbUtil 2.0p Download
+# TbUtil 2.0q Download
 
 The ZIP files listed below allow installation in use-cases _other than_ the [pre-packaged Kubernetes PODs](K8S-INSTALL). For example: you can install on the OVA installation base VM or your Laptop. Please see [QUICK-INSTALL](QUICK-INSTALL) for instructions on installing and configuring TbUtil using these zip files.
 
@@ -7,7 +7,7 @@ You can download the file by clicking one of the links in the table below in you
 Note: If you use `curl` then you **must** use both the "-L" and "-O" options like this..
 
 ```bash
-curl -L -O https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-2_0p-linux.zip
+curl -L -O https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-2_0q-linux.zip
 ```
 
 Once downloaded, please confirm the checksum of the file before unzipping it by using the "md5sum" command and checking that the value printed matches the one shown in the `Md5Sum` column of the table below.
@@ -15,13 +15,13 @@ Once downloaded, please confirm the checksum of the file before unzipping it by 
 For example:
 
 ```bash
-md5sum tbutil-2_0p-linux.zip
+md5sum tbutil-2_0q-linux.zip
 ```
 
 | Platform | URL | Md5Sum |
 | -------- | --- | ------ |
-| 64-bit Linux | [tbutil-2_0p-linux.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-2_0p-linux.zip) | a8e4c3d525debfa1df19692887970d8b |
-| 64-bit Apple Mac | [tbutil-2_0p-mac.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-2_0p-mac.zip) | 74ca03d395595744be262d7f4b18fb4c |
-| 64-bit Windows | [tbutil-2_0p-windows.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0p/tbutil-2_0p-windows.zip) | 7731f9b27fdfefb569996aa20c088a22 |
+| 64-bit Linux | [tbutil-2_0q-linux.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-2_0q-linux.zip) | e06b8386fa18b0446ecdca284bf9ccb4 |
+| 64-bit Apple Mac | [tbutil-2_0q-mac.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-2_0q-mac.zip) | 3e9f05612e71883d377c9c63fdf4c801 |
+| 64-bit Windows | [tbutil-2_0q-windows.zip](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-2_0q-windows.zip) | b2f62ad12722b8324fdb560778d4498b |
 
 *Note: if you get a "file not found" error, it is probably because the specific version you are trying to download has been withrdrawn in favour of a more up to date one - so please *dont* book-mark the URLs of the zip files above, but bookmark this page instead.*
