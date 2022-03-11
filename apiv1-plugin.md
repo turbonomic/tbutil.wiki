@@ -1,10 +1,10 @@
 # API V1 plugin for TBUtil
 
-*Last updated: 5 Aug 2021*
+*Last updated: 11 Mar 2022*
 
 ---
 
-This plugin allows access to a limited subset of Turbonomic API v1 commands.
+This plugin allows access to a limited subset of Turbonomic API v1 commands. This API is only available in V5 and V6 instalations of Turbonomic, they have not available in V7 or V8.
 
 Note: The binary for this plugin does NOT form part of the downloadable release. Please either build from source or email me if you want a pre-compiled copy.
 
@@ -20,7 +20,7 @@ It exposes the following functions ...
 
 ## open(instance_credentials ...)
 
-The open() method establishes an APIv1 connection with the specified Turbonomic instance and returns a reference to ab object which can be used to access the getClasses, getInstances and get methods.
+The open() method establishes an APIv1 connection with the specified Turbonomic instance and returns a reference to an object which can be used to access the getClasses, getInstances and get methods.
 
 
 ```javascript

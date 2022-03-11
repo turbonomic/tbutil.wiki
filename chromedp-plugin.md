@@ -1,6 +1,6 @@
 # ChromeDP Plugin for TBUtil
 
-*Last updated: 23 Feb 2022*
+*Last updated: 11 Mar 2022*
 
 ---
 
@@ -21,11 +21,11 @@ The `plugin` function is used to load the plugin and return an object reference 
 
 The `open` method must be the first to be called after loading the plugin, and defines the dimensions of the virtual screen used by the headless chrome instance and (optionally) the credentials to be used. The `width` and `height` must be specified in pixels. If the `client` argument is used it can either be the client handle for an instance or a string starting with "@" (in which case the client described in the tbutil credential store with that key is used). This allows the `sendKeys` function to send the user name or password configured for the client.
 
-The `verbose` method is optional and set the level of verbosity. If the flag is set to `true` then all plugin methods, URLs visited and console output is printed to the standard error file handle.
+The `verbose` method is optional and sets the level of verbosity. If the flag is set to `true` then all plugin methods, URLs visited and console output is printed to the standard error file handle.
 
 ## Selectors
 
-Many of the remaining functions use a selector and an options list. The options are specified as an array of strings and indicate how the selector is to be interpreted. The table below lists the supported options, the equivalent GOLang option (which you should refer to for detailed documentation) and comments about plugin-specific nuances.
+Many of the methods use a selector and an options list. The options are specified as an array of strings and indicate how the selector is to be interpreted. The table below lists the supported options, the equivalent GOLang option (which you should refer to for detailed documentation) and comments about plugin-specific nuances.
 
 | Option Name | GOLang option | Comments |
 | ----------- | ------------- | -------- |
@@ -36,7 +36,7 @@ Many of the remaining functions use a selector and an options list. The options 
 | byJSPath    | [ByJSPath](https://pkg.go.dev/github.com/chromedp/chromedp#ByJSPath) | - |
 | byNodeID    | [ByNodeID](https://pkg.go.dev/github.com/chromedp/chromedp#ByNodeID) | The selector must be specified as a single integer number |
 
-Note: you should only specify ONE of the "by..."" options. "ByQueryAll" is the default (note: this is different from 
+Note: you should only specify ONE of the "by..."" options. "ByQueryAll" is the default (NB: this is different from 
 the GO library which uses "BySearch" as the default).
 
 ## Query options
@@ -53,7 +53,7 @@ In addition to the selector options described above, you can also specify option
 | nodeNotPresent | [NodeNotPresent](https://pkg.go.dev/github.com/chromedp/chromedp#NodeNotPresent) | - |
 | atLeast | [AtLeast](https://pkg.go.dev/github.com/chromedp/chromedp#AtLeast) | See the `atLeast(n)` method |
 | fromNode | [FromNode](https://pkg.go.dev/github.com/chromedp/chromedp#FromNode) | See the `fromNode(nodeId)` method |
-| cacheNodes | - | Make an in-plugin cache of the nodes returned for use by `fromNode()` - this only works with the `nodes()` function. |
+| cacheNodes | - | Make an in-plugin cache of the nodes returned for later use with the `fromNode()` option - this only works with the `nodes()` function. |
 
 Note: you should only specify ONE of the "node..." options. "NodeReady" is the default.
 
@@ -119,13 +119,13 @@ Example:
 p.navigate("https://10.11.12.13/");
 ```
 
-The following special `url` strings are handled..
+The following additional special `url` strings are handled..
 
 | URL | Description |
 | --- | ------------|
-| @back | equivalent to the "NavigateBack" function. |
-| @forward | equivalent to the "NavigateForward" function. |
-| @reload | equivalent to the "Reload" function. |
+| @back | equivalent to the "[NavigateBack](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateBack)" function. |
+| @forward | equivalent to the "[NavigateForward](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateForward)" function. |
+| @reload | equivalent to the "[Reload](https://pkg.go.dev/github.com/chromedp/chromedp#Reload)" function. |
 
 ### query(selector [, options])
 
@@ -236,12 +236,16 @@ The special case of numbers 1 or 2 will result in nothing being sent if the `cli
 
 ### javascriptAttribute(selector, attr [, options])
 
-Equivalent to the GOLang "[JavascriptAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#JavascriptAttribute) 
-function.
+An element query action that retrieves the Javascript attribute for the first element node matching the selector.
+
+Equivalent to the GOLang "[JavascriptAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#JavascriptAttribute) function.
 
 
 ### setJavascriptAttribute(selector, attr, value [, options])
 
+An element query action that sets the Javascript attribute for the first element node matching the selector.
+
+Equilvalent to the GOLang "[SetJavascriptAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#SetJavascriptAttribute)" function.
 
 
 ### nodes(selector [, options] )
@@ -313,7 +317,9 @@ If `name` is null, then a map of all attributes is returned, otherwise just the 
 
 ### setAttributeValue(selector, name, value [, options])
 
-If `value` is null then RemoveAttribute is called, otherwise `SetAttributeValue`.
+If `value` is null then [RemoveAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#RemoveAttribute) is called, otherwise [SetAttributeValue](https://pkg.go.dev/github.com/chromedp/chromedp#SetAttributeValue)
+
+An element query action that sets the element attribute with name to value (or removes the attribute) for the first element node matching the selector or 
 
 
 ### callFunction(selection, jsFunction [, jsArgs [, options]])
@@ -329,25 +335,65 @@ var rtn = p.callFunction("html", "function (mesg) { console.log(mesg); return tr
 
 ```
 
+This resolves to the GOLang [CallFunctionOn](https://pkg.go.dev/github.com/chromedp/cdproto/runtime#CallFunctionOn) function.
+
+
 ### focus(selection [, options])
+
+An element query action that focuses the first element node matching the selector.
+
+Equilvant to the GOLang [Focus](https://pkg.go.dev/github.com/chromedp/chromedp#Focus) function.
 
 
 ### blur(selection [, options])
 
+An element query action that unfocuses (blurs) the first element node matching the selector.
+
+Equilvant to the GOLang [Blur](https://pkg.go.dev/github.com/chromedp/chromedp#Blur) function.
+
 
 ### clear(selection [, options])
+
+An element query action that clears the values of any input/textarea element nodes matching the selector.
+
+Equilvant to the GOLang [Clear](https://pkg.go.dev/github.com/chromedp/chromedp#Clear) function.
 
 
 ### reset(selection [, options])
 
+An element query action that resets the parent form of the first element node matching the selector.
+
+Equilvant to the GOLang [Reset](https://pkg.go.dev/github.com/chromedp/chromedp#Reset) function.
+
 
 ### submit(selection [, options])
+
+An element query action that submits the parent form of the first element node matching the selector.
+
+Equilvant to the GOLang [Submit](https://pkg.go.dev/github.com/chromedp/chromedp#Submit) function.
 
 
 ### scrollIntoView(selection [, options])
 
+An element query action that scrolls the window to the first element node matching the selector.
+
+Equilvant to the GOLang [ScrollIntoView](https://pkg.go.dev/github.com/chromedp/chromedp#ScrollIntoView) function.
+
 
 ### setCookie(cookieObject)
+
+Sets a cookie with the given cookie data; may overwrite equivalent cookies if they exist.
+
+The cookieObject argument should contain the following fields:
+- name
+- value
+- domain
+- path
+- duration
+- httpOnly
+- secure
+
+Equilvant to the GOLang [SetCookie](https://pkg.go.dev/github.com/chromedp/cdproto/network#SetCookie) function.
 
 
 ### ignoreWarning( [pattern] )

@@ -2,9 +2,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 9 Mar 2022 |
+| Date | 11 Mar 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil Version | 2.0q |
+| TBUtil Version | 2.0r |
 
 TBUtil is a command-line utility for accessing various features of Turbonomic/CWOM. It also includes a customised JavaScript 5 programming environment to allow users to develop custom scripts and reports.
 
@@ -36,17 +36,17 @@ The following flavours are currently available:
 
 Off-line installation for an OVA deployment of Turbonomic is the process of deploying a TBUtil container POD into a Kubernetes environment that has no direct connection to the public (or private) docker hub.
 
-1. Download the `tbutil-{FLAVOUR}-k8s-2.0q.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
+1. Download the `tbutil-{FLAVOUR}-k8s-2.0r.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-base-k8s-2.0q.zip) | <span style="color: orange">bcac6f684869b69ca792dddbbe6dbf04</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-actionscripts-k8s-2.0q.zip) | <span style="color: orange">f358460677d6bbd4a178355e08914d7c</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-chromedp-k8s-2.0q.zip) | <span style="color: orange">16e15ee2b95498437490c32b0682213b</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-flexera-k8s-2.0q.zip) | <span style="color: orange">2e1df3e706200e2aa0282f0735502830</span> |
-   | healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-healthcheck-k8s-2.0q.zip) | <span style="color: orange">e0b636469bf851d721e5f0610ccc42d2</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-hotwarm-k8s-2.0q.zip) | <span style="color: orange">d0f989d182c5d069d50b061ae4a79e12</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0q/tbutil-full-k8s-2.0q.zip) | <span style="color: orange">068ab089198ba86eb794ce589dd642dd</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0r/tbutil-base-k8s-2.0r.zip) | <span style="color: orange">38d4541e3a80b5a94f92600162685460</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0r/tbutil-actionscripts-k8s-2.0r.zip) | <span style="color: orange">07eda7051e8197ab49936ad494bb57cb</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0r/tbutil-chromedp-k8s-2.0r.zip) | <span style="color: orange">d88f7a24c91007feed294a6b941466e3</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0r/tbutil-flexera-k8s-2.0r.zip) | <span style="color: orange">7fb58cfc98abcddb8de83821b99ef12d</span> |
+   | healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0r/tbutil-healthcheck-k8s-2.0r.zip) | <span style="color: orange">9c43633a4c0e3c12d0e78a479477b396</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0r/tbutil-hotwarm-k8s-2.0r.zip) | <span style="color: orange">879018ea4a070059f2c1d732f08bb5e1</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0r/tbutil-full-k8s-2.0r.zip) | <span style="color: orange">d7d9f169192c5074dd424495f2002743</span> |
 
 2. Copy the downloaded zip file from there into the `/tmp` directory on the Turbonomic OVA system using WinSCP (on Windows), scp or sftp (on Linux or MAC) or equivalent.
 
@@ -54,10 +54,10 @@ Off-line installation for an OVA deployment of Turbonomic is the process of depl
     - `cd`
 
 4. Check that the file has downloaded properly by comparing its check sum with the relvant value in the table above. You can get the checksum value for the file by running the md5sum linux command like this..
-    - `md5sum /tmp/tbutil-{FLAVOUR}-k8s-2.0q.zip`
+    - `md5sum /tmp/tbutil-{FLAVOUR}-k8s-2.0r.zip`
 
 5. Unzip the file using the `unzip` command. This will create some new files in the current directory. The command to use is..
-    - `unzip /tmp/tbutil-{FLAVOUR}-k8s-2.0q.zip`
+    - `unzip /tmp/tbutil-{FLAVOUR}-k8s-2.0r.zip`
 
 Now, jump to the steps listed in the section "Installing the K8S components", below. When running the "[yamlmaker](yamlmaker)" tool you should select "No Reachable Repository" in answer to the question "Container image repository".
 
@@ -69,25 +69,32 @@ On-line installation is the process of deploying the latest TBUtil container POD
 1. Log in to the Turbonomic system as user "turbo" using SSH (the popular free "putty" app is a good tool for this for windows users).
 
 2. Download the [yamlmaker](yamlmaker) tool into the `turbo` user's home directory on the OVA (or a location from which your local copy of the `kubectl` utility can be called to access your K8S cluster) using "`wget`", "`curl`" or equivalent. For example you could use one of..
-   - `wget https://github.com/turbonomic/tbutil/releases/download/v2.0q/yamlmaker`
-   - `curl -O -L https://github.com/turbonomic/tbutil/releases/download/v2.0q/yamlmaker`
+   - `wget https://github.com/turbonomic/tbutil/releases/download/v2.0r/yamlmaker`
+   - `curl -O -L https://github.com/turbonomic/tbutil/releases/download/v2.0r/yamlmaker`
 
 3. Verify that the file downloaded correctly using the command below. Check that the message "`yamlmaker: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped`" is displayed.
    - `file yamlmaker`
+
+4. Make the `yamlmaker` tool executable.
+   - `chmod +x yamlmaker`
 
 Now, continue with the steps listed in the section "Installing the K8S components", below.
 
 
 ## Installing the K8S components.
 
-1. Run the [yamlmaker](yamlmaker) tool (note: it will use your "kubectl" command to access the cluster).
-   - `chmod +x yamlmaker`
-   - `./yamlmaker`
+1. If you need to log in to your K8S cluster in order to access the "turbonomic" namespace, then do so now (you do NOT normally need to do this on Turbonomic/CWOM OVA deployments).
+
+2. Run the [yamlmaker](yamlmaker) tool.
+   - If you use a tool other than "kubectl" to access your cluster (such as OpenShift's "oc") then run `yamlmaker` with the -k option like this..
+      - `./yamlmaker -k KUBECTL-REPLACEMENT-TOOL-PATH-HERE`
+   - Otherwise (including in Turbonomic OVA deployments), run `yamlmaker` with no options like this..
+      - `./yamlmaker`
    - The following questions will be asked..
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install. |
-     | TBUtil Pod Version | enter "2.0q" or other TbUtil version if you wish. |
+     | TBUtil Pod Version | enter "2.0r" or other TbUtil version if you wish. |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Contaimer image repository  | Press the space bar to select the repository to use. If you choose "other reachable repository", then you wil need to edit the generated yaml file to update it with the details. Choose "no repository" for an off-line installation. |
      | Timezone    | Press the space bar to select the desired timezone. Note that GMT and UTC timezones are in the "Etc" category (eg: Etc/UTC). |
@@ -101,17 +108,17 @@ Now, continue with the steps listed in the section "Installing the K8S component
    - Select the "SAVE" when all questions have been answered.
    - This will create one or more yaml files, a shell script file and potentially display some warning messages (which you should read and take action on).
 
-2. Review the created yaml files and make any required edits (including those mentioned in the warnings displayed by the tool). The files that are created will be listed against the message "`**** Written: `" displayed when the tool finishes. There are two possible files to check, depending on your answers to the questions and the status of the K8S cluster..
+3. Review the created yaml files and make any required edits (including those mentioned in the warnings displayed by the tool). The files that are created will be listed against the message "`**** Written: `" displayed when the tool finishes. There are two possible files to check, depending on your answers to the questions and the status of the K8S cluster..
    - `deploy-tbutil-{FLAVOUR}.yaml`
    - `pv-tbutil-{FLAVOUR}.yaml`
 
-3. Run the created shell script file to apply the yaml files to the K8S cluster.
+4. Run the created shell script file to apply the yaml files to the K8S cluster.
    - `sh deploy-tbutil-{FLAVOUR}.sh -i`
 
-4. Check the status of the pod using the following command (where {NAMESPACE} should be replaced with "turbonomic" or "tbutil", depending on the answer you gave to the namespace question asked by [yamlmaker](yamlmaker)).
+5. Check the status of the pod using the following command (where {NAMESPACE} should be replaced with "turbonomic" or "tbutil", depending on the answer you gave to the namespace question asked by [yamlmaker](yamlmaker)).
    - `kubectl get pods -n {NAMESPACE}`
 
-5. Open the bash shell in the pod using the commands:
+6. Open the bash shell in the pod using the commands:
    - `kubectl -n {NAMESPACE} exec -ti deploy/tbutil-{FLAVOUR} -- /bin/bash`
    - If that reports that the `deploy/..` syntax is not supported in your kubectl version, then try..
       - `pod=$(kubectl -n {NAMESPACE} get pods | awk '/tbutil-{FLAVOUR}/ {print $1}')`
@@ -122,10 +129,10 @@ Now, continue with the steps listed in the section "Installing the K8S component
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti deploy/tbutil-hotwarm -- /bin/bash</b>
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
-> GIT Tag     : 2.0q
-> Commit Hash : 1aa6515f52196866da27d1b29df64b4118a9a46c
-> Commit Time : 2022-03-09 10:37:42 +0000
-> Build Time  : : 2022-03-09 10:40:17 +0000
+> GIT Tag     : 2.0r
+> Commit Hash : 54e73afb121e1396997c3f1b7b01b5694d42a547
+> Commit Time : 2022-03-11 17:54:37 +0000
+> Build Time  : : 2022-03-11 17:58:39 +0000
 > 
 > Unlock key not found
 > **********************************************

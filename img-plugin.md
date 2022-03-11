@@ -1,47 +1,60 @@
 # Image plugin for TbUtil
 
+*Last updated: 11 Mar 2022*
+
+---
+
 This is NOT a generic image handling plugin, but provides a number of specific features for use by the "healthcheck" tool.
 
 It ONLY handles PNG files.
 
+## Plugin initialisation and shutdown
 
-## load(filename)
+```
+var I = plugin("img-plugin");
+
+I.shutdown();
+```
+
+## Supported methods
+
+### load(filename)
 
 Load the specified PNG image file into memory.
 
 
-## save(filename)
+### save(filename)
 
 Save the current image to the specified file.
 
 Returns the image size as per `getSize()`.
 
 
-## getSize()
+### getSize()
 
 Gets the size of the current image.
 
 Returns an object containing fields `h` (for the height) and `w` (for the width).
 
 
-## autoCrop()
+### autoCrop()
 
 Removes white space from the edges of the image, shrinking it in the process.
 
 
-## deleteVerticalBars()
+### deleteVerticalBars()
 
 Tries to remove redundant vertical stripes of white space from inside the image to reduce it's width.
 
 
-## maxHeight(height)
+### maxHeight(height)
 
 Trims the image to be no more than the specfied height.
 
 Returns `true` if the image changed, otherwise `false`.
 
 
-## createStatusBar(info)
+### createStatusBar(info)
 
 Creates a new image that contains a horizontal bar equivalent of the Turbo supply chain rings. The info argument is an object that should contain the following fields..
 
