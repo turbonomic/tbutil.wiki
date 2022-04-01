@@ -17,9 +17,10 @@ If any of the allowed [[common formatting options|common-options]] are specified
 
 The supported formatting flags are `-j`, `-s` and `-y` (see [[common formatting options|common-options]])
 
-The `-src` option can be used to read policy data in from the specified json file (which has been created using the "[[list policies|list-policies]]" command with the `-j` option).
+The `-src` option can be used to read policy data in from the specified json file (which must have been created using the "[[list policies|list-policies]]" command using the `-j` option).
 
-The `-defaults` option causes the exported data to contain the default values for the policy rather than the actual ones.
+The `-defaults` option causes the exported data to contain the default values for the policy rather than the configured values.
+
 
 ## Plural Versions
 

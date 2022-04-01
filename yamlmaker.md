@@ -4,7 +4,6 @@ The "yamlmaker" tool creates the yaml files needed to deploy one of the TbUtil K
 
 It works by inspecting the existing K8S configuration and combining this with the requirements of the different pod types.
 
-
 ## Usage
 
 Usage is:

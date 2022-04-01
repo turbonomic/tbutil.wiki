@@ -253,6 +253,10 @@ The value is "$HOME/.tbutilkey" (Linux or Mac) or "%USERPROFILE%/.tbutilkey" (Wi
 
 The path name of the debugger history file. By default it is $HOME/.tbutildebughistory (Linux and Mac) or %USERPROFILE%/.tbutildebughistory (Windows). This is where the tbscript interactive debugger stores commands entered on stdin, allowing them to be replayed easily.
 
+### TURBO_ENFORCE_PAGINATION
+
+A debugging/testing aid. Set this to "woops" to cause any API call that supports pagination but is not called using it to stop the script with a "woops" message. Set it to any other value to cause the call to throw an error. If the variable is not set then the check is not performed.
+
 ### TURBO_FACT_LIFETIME
 
 How long Turbo REST API persistent facts are valid for, expressed as a golang time.Duration string. The
@@ -297,6 +301,10 @@ If this variable is set to "on", then the interactive debugger is enabled. It wi
 If it is blank, undefined or "off" then the debugger is disabled.
 
 No other values are valid.
+
+### TURBO_LOG
+
+Configures the default logger. See "new Logger()" function documentaiton for details of possible values. If no value is specified, this is equivalent to using "off".
 
 ### TURBO_MACHINE_ID_FILE
 

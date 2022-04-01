@@ -7,10 +7,10 @@ Just run "tbutil" with no arguments to get a high-level usage summary.
 ```text
 TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 Issued To   : chris.lowth@turbonomic.com
-GIT Tag     : 2.0r
-Commit Hash : 54e73afb121e1396997c3f1b7b01b5694d42a547
-Commit Time : 2022-03-11 17:54:37 +0000
-Build Time  : 2022-03-11 17:58:39 +0000
+GIT Tag     : 2.0s
+Commit Hash : 146ef52e2f9ab6d31d5933cf9e85e0dffc2857cf
+Commit Time : 2022-04-01 09:56:52 +0100
+Build Time  : 2022-04-01 10:00:49 +0100
 (use "tbutil -version" for more version info)
 
 Usage:
@@ -19,7 +19,7 @@ Usage:
   tbutil [{cred}] [32mdelete[0m|[32mpost[0m|[32mput[0m [[36m-j[0m|[36m-s ..[0m|[36m-y[0m] [[36m-jsfilter ..[0m] {path} < {json_body_file}
   tbutil [{cred}] [32mget swagger[0m
   tbutil [{cred}] [32mget[0m [[36manon[0m] [[36m-j[0m|[36m-s ..[0m|[36m-y[0m] [[36m-jsfilter ..[0m] {path}
-  tbutil [{cred}] [32mping[0m [[36m-sql[0m|[36m-ssh[0m|[36m-isXL[0m|[36m-isIWO[0m]
+  tbutil [{cred}] [32mping[0m [[36m-sql[0m|[36m-ssh[0m|[36m-isXL[0m|[36m-isIWO[0m|[36m-isCWOM[0m]
   tbutil [{cred}] [32mrediscover[0m|[32mvalidate[0m [32mtarget[0m [[36m-by-name[0m] {target_id_or_name} ...
   tbutil [{cred}] [32mshell[0m {arguments} ...
   tbutil [{cred}] [32msql[0m [[36m-help[0m|[36m-test[0m] [[36m-j[0m|[36m-s ..[0m|[36m-y[0m|[36m-x ..[0m] [[36m-columns ..[0m] [[36m-o {csv_file}[0m] {sql_file} [{arg} ...]
@@ -37,6 +37,7 @@ Options:
   -delete-key : delete the encryption key file
   -encode     : display the encoded version of the clear text
   -help       : display help about the sub command (only those with the option shown)
+  -isCWOM     : print 'true' if the instance is running CWOM
   -isIWO      : print 'true' if the instance is IWO, or 'false' otherwise
   -isXL       : print 'true' if the instance is running Turbonomic XL, or 'false' if classic
   -j          : output to stdout in JSON format (use capital -J to exclude indentation spaces)

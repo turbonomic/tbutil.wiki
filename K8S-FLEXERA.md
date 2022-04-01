@@ -2,9 +2,17 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 11 Mar 2022 |
+| Date           | 1 Apr 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.0r |
+| TBUtil version | 2.0s |
+
+## Introduction
+
+This TbUtil use case is all about extracting data from Turbononmic and importing into Flexera.
+
+Where as..
+
+The Turbonomic/Flexera integration announced on 15/March/2022 is focussed on leveraging license information held in Flexera to allow Turbonomic to take license-aware actions. As such, the data flow is from Flexera to Turbonomic.
 
 ## Installation
 

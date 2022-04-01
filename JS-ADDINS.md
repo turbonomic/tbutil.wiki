@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 2.0r JS formatters and TBScripts
+# Add-ins available to TBUtil 2.0s JS formatters and TBScripts
 
-*Last updated: 15 Feb 2022*
+*Last updated: 28 Mar 2022*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -146,6 +146,9 @@ Collects and returns the information for all instances of the specified types. T
 If the first argument is a function then pagination is used and the function is called for each object found. The return value in this case is the number of objects found.
 
 
+### {client}.getLicenses( )
+
+
 ### {client}.getSwagger( )
 
 Collects the SWAGGER definiiton of the API from the Turbonomic instance, and returns it as a JavaScript object.
@@ -156,14 +159,26 @@ Collects the SWAGGER definiiton of the API from the Turbonomic instance, and ret
 Returns the URL used to access the Turbonomic instance. This does NOT include the username or password.
 
 
+### {client}.hasArmEntities( )
+
+
+### {client}.hasCloudEntities( )
+
+
 ### {client}.hasDbCredentials( )
 
 Returns true if the client credentials include the details needed to allow access the instance's MySQL DB.
 
 
+### {client}.hasOnpremEntities( )
+
+
 ### {client}.hasSshCredentials( )
 
 Returns true if the client credentials include the details needed to access the instance using SSH.
+
+
+### {client}.hasValidLicense( )
 
 
 ### {client}.http.delete(path, options, body)
@@ -175,6 +190,8 @@ The "path" parameter omits the protocol, username, password, host, port, base pa
 The options argument is a JS object that contains the key:value pairs for any URL query options that need to be passed. You can use null if there are none.
 
 The body is a JS object that will be used as the method body. If none is needed, using the null value.
+
+The retun is the API response body (which must in JSON format), parsed into a JS object.
 
 For example - deleting a group who's UUID is known ...
 
@@ -191,11 +208,18 @@ The "path" parameter omits the protocol, username, password, host, port, base pa
 
 The options argument is a JS object that contains the key:value pairs for any URL query options that need to be passed. You can use null if there are none.
 
+The retun is the API response body (which must in JSON format), parsed into a JS object.
+
 Example - getting the details of a group ...
 
 ```javascript
 var group = client.http.get("/groups/"+uuid, { include_aspects: true });
 ```
+
+
+### {client}.http.get_raw(path, options)
+
+Like `{client}.http.get` but returns the unparsed response body as a string. You can use this (for example) to read endpoints that return non-JSON responses.
 
 
 ### {client}.http.get_anon(path, options)
@@ -206,11 +230,18 @@ The "path" parameter omits the protocol, username, password, host, port, base pa
 
 The options argument is a JS object that contains the key:value pairs for any URL query options that need to be passed. You can use null if there are none.
 
+The retun is the API response body (which must in JSON format), parsed into a JS object.
+
 Example - getting the details of a group ...
 
 ```javascript
 var version = client.http.get_anon("/admin/versions");
 ```
+
+
+### {client}.http.get_anon_raw(path, options)
+
+Like `{client}.http.get_anon` but returns the unparsed response body as a string. You can use this (for example) to read endpoints that return non-JSON responses.
 
 
 ### {client}.http.post(path, options, body)
@@ -222,6 +253,8 @@ The "path" parameter omits the protocol, username, password, host, port, base pa
 The options argument is a JS object that contains the key:value pairs for any URL query options that need to be passed. You can use null if there are none.
 
 The body is a JS object that will be used as the method body. If none is needed, using the null value.
+
+The retun is the API response body (which must in JSON format), parsed into a JS object.
 
 
 ### {client}.http.postXml(path, options, name, fileName, body)
@@ -236,6 +269,13 @@ The "path" parameter omits the protocol, username, password, host, port, base pa
 The options argument is a JS object that contains the key:value pairs for any URL query options that need to be passed. You can use null if there are none.
 
 The body is a JS object that will be used as the method body. If none is needed, using the null value.
+
+
+### {client}.isCWOM( )
+
+Returns `true` if the client connection refers to a CWOM instace. Otherwise it returns `false`.
+
+NB: this only works on XL instances. It fails with "Not found" on V6.
 
 
 ### {client}.isIWO( )
@@ -1240,23 +1280,16 @@ Objects of the `Logger` class can be used to write log messages in a controlled 
 
 Logger objects can be created as follows..
 
-| Syntax | Result |
-| ------ | ------ |
-| new Logger() | Log messages are written to the standard error device handle. |
-| new Logger("on") | Log messages are written to the standard error device. |
+| Syntax               | Result |
+| -------------------- | ------ |
+| new Logger()         | Log messages are written to the standard error device handle. |
+| new Logger("on")     | Log messages are written to the standard error device handle. |
 | new Logger(fileName) | Log messages are written to the specified file. |
-| new Logger(null) | Log messages are not written. |
-| new Logger("off") | Log messaages are not written. |
+| new Logger(null)     | Log messages are not written. |
+| new Logger("off")    | Log messaages are not written. |
 | new Logger(object_or_plugin_ref) | Log messages are written using the `log(progName, message)` method of the object or plugin. |
 | new Logger(function) | Log messages are written using the function which must take 2 arguments: progName and message. |
-
-On Linux or Mac (not Windows) you can write to the local syslog server using the syntax..
-
-```javascript
-var s = plugin("sys-plugin");
-var logger = new Logger(s);
-logger.print("This is a message to be written to the syslog");
-```
+| new Logger("syslog") | Write to the system logger (Not on Windows). |
 
 The methods provided by the created object take the following action if logging is active but do nothing if logging is turned off.
 
@@ -1264,7 +1297,20 @@ The methods provided by the created object take the following action if logging 
 | ------ | ------ |
 | print(message, ...) | the messages are written. |
 | fatal(message, ...) | the messages are written and the script exits with code 1. |
-| panic(message, ...) | the messages are written and the interpreter aborts with a 'panic'. |
+| throw(message, ...) | the messages are written and an error is thrown. |
+
+The global variable "logger" is defined using the value of the TURBO_LOG environment variable. If the env var is not specified, the "off" is the default setting.
+
+When "syslog" is used, the following additional methods are supported. See the golang log/syslog module for more information.
+
+- alert
+- crit
+- debug
+- emerg
+- err
+- info
+- notice
+- warning
 
 
 ## mkdir(dirname [, allFlag])
@@ -2080,6 +2126,8 @@ The file is created (if it doesn't exist), appended or overwritten entirely depe
 
 The "options" argument is a string containing any combination of:
 * "a": the output is appended to the exsting content of the file (if any)
+* "b": the string is encoded in base64. The decoded version will be written.
+* "h": the string is encoded in hex. The decoded version will be written.
 * all other characters are silently ignored.
 
 The default value of `options` is an empty string (so: the output replaces the file contents entirely).

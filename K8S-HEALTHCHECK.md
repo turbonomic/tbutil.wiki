@@ -1,6 +1,6 @@
 # TbUtil HealthCheck POD
 
-- Version: 2.0r / Fri 11 Mar 18:20:12 GMT 2022
+- Version: 2.0s / Fri  1 Apr 10:20:21 BST 2022
 - By: Chris Lowth
 - Status: Available for Testing (for use by Turbonomic field staff only).
 
@@ -14,12 +14,17 @@ Before running the tool, confirm that you have..
 - A TbUtil unlock key string.
 - The tool's PIN code for the day you are going to run it (email chris.lowth@turbonomic.com in advance with brief details about the customer).
 
-The links for downloading the zip file or yamlmaker tool and for getting an unlock key are included in [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL).
+The links for downloading the zip file or yamlmaker tool and for getting an unlock key are included in [these instructions](K8S-INSTALL).
 
 
 ## Installing the tool POD.
 
-Follow [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL) using the text "`healthcheck`" as the flavour name.
+Follow [these instructions](K8S-INSTALL) using the text "`healthcheck`" as the flavour name.
+
+
+## A note about the namespace used.
+
+In the following instructions, "NAMESPACE" should be replaced with "turbonomic" or "tbutil", depending on the answer you gave when you ran the `yamlmaker` tool during the installation.
 
 
 ## Using a customer logo image.
@@ -29,20 +34,24 @@ If you provide a suitable image file containing the customer's logo, this can be
 - Copy the image into the tool's directory structure - in which case it can be embedded automatically.
 - Apply the image to the created MS Word document by hand after it has been created.
 
-You should follow the steps below before running the tool for the first of these two options (I'll assume you know enough about using "Word" for the second option).
+You should follow the steps below before running the tool for the first of these two options (I'll assume you know enough about using "Word" to use the second option without needing additional instructions).
 
 If you do not have a logo image available, or you choose to follow the second option (copying it into the doc by hand) then leave the "logo image file" field of the form blank when you run the tool.
 
-1. Locate a suitable image (ideally with a white background). It..
-    - SHOULD not be a particularly large file (1Mb is about right).
-    - MUST be one of the following formats .png, .jpg, jpeg or .gif.
-    - MUST be named "logo.png", "logo.jpg", "logo.jpeg" or "logo.gif".
+To use the first option ...
+
+1. Locate a suitable image.
+    - It SHOULD not be a particularly large file (1Mb is about right).
+    - It MUST be one of the following formats .png, .jpg, jpeg or .gif.
+    - It MUST be named "logo.png", "logo.jpg", "logo.jpeg" or "logo.gif".
     - The extension MUST be one of the four above and MUST be right for the file format.
+    - It will be resized to 502px wide and 300px high - so aim to use am image with similar dimensions.
+    - It will be mounted on a pure white background, so an image which also has a pure white background will look best.
 2. If you will be running the tool on an OVA Turbonomic/CWOM installation then copy the file to the /tmp directory of the OVA.
 3. If you are NOT going to run on an OVA installation, then copy the file to the /tmp directory of pod using `kubectl cp` like this..
-    - `kubectl get pods` (note the full pod name)
-    - `kubectl cp LOGO-FILE-NAMEHERE FULL-POD-NAME-HERE:/tmp/LOGO-FILE-NAME-HERE`
-    - For example: `kubectl cp logo.png tbutil-healthcheck-64ff4895d9-jzj89:/tmp/logo.png`
+    - `kubectl -n NAMESPACE get pods` (note the full pod name)
+    - `kubectl -n NAMESPACE cp LOGO-FILE-NAMEHERE FULL-POD-NAME-HERE:/tmp/LOGO-FILE-NAME-HERE`
+    - For example: `kubectl -n tbutil cp logo.png tbutil-healthcheck-64ff4895d9-jzj89:/tmp/logo.png`
 4. When you run the tool, it should find the logo file and fill it's path name in the form for you. But if not - type it in yourself. For example
     - `/local-tmp/logo.png` (on an OVA installation)
     - `/tmp/logo.png` (on a non-OVA installation)
@@ -53,7 +62,7 @@ If you do not have a logo image available, or you choose to follow the second op
 Once installed...
 
 1. If you're not already running a shell in the tbutil-healthcheck pod then start one..
-    - `kubectl exec -ti deploy/tbutil-healthcheck -- /bin/bash`
+    - `kubectl -n NAMESPACE exec -ti deploy/tbutil-healthcheck -- /bin/bash`
 2. Set up the tbutil credentials (answer the questions the command asks)
     - `tbutil save local credentials`
 3. Move to the "xl-healthcheck" folder by running the command.
@@ -90,7 +99,7 @@ On the whole, I would recommend using the non-experimental version unless you ha
 
 ## Uninstalling and Deleting
 
-Refer to the sub-section "Deleting the K8S resources" of [these instructions](https://github.com/turbonomic/tbutil/wiki/K8S-INSTALL).
+Refer to the sub-section "Deleting the K8S resources" of [these instructions](K8S-INSTALL).
 
 But note:
 

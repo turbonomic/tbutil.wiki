@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 11 Mar 2022 |
+| Date           | 1 Apr 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.0r |
+| TBUtil version | 2.0s |
 
 
 ## Important notes
@@ -271,7 +271,7 @@ We call this "single-shot" mode because the intention, in this use case, is not 
 
 1. Install the new target instance, supply it with a license and administrator password but DO NOT configure any targets. The version of the new instance should be the same (or later) than the version of the original instance (you cannot "downgrade" using this tool).
 2. Bring the older of the two instances into line with the newer in terms of version by applying the required update and allow it to come all the way back up. Then verify that the update has "taken" correctly and resolve any issues before proceeding.
-3. Install the HOT-WARM tool as described in this document, defining the new (currently empty) instance as the "warm" and the original (populated and now updated) version as the "hot".
+3. Install the HOT-WARM tool as described in this document, defining the new (currently empty) instance as the "warm" and the original (fully populated) version as the "hot".
 4. Configure the tool as described in this document but when the "hot-warm-setup" script asks about the time for scheduled execution answer "N" for "never".
 5. Run the following command in the warm (new) instance's pod (replacing the text HOT_IP with the hot (source) instance's IP address)..
    - `/bin/sh /usr/local/scripts/hot-warm-cronjob.sh HOT_IP`
