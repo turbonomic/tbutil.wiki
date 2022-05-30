@@ -1,6 +1,6 @@
 # TbUtil HealthCheck POD
 
-- Version: 2.0t / Mon 30 May 11:39:29 BST 2022
+- Version: 2.0t / Mon 30 May 14:19:27 BST 2022
 - By: Chris Lowth
 - Status: Available for Testing (for use by Turbonomic field staff only).
 
@@ -12,7 +12,6 @@ Before running the tool, confirm that you have..
 - Either the pod image zip file (for off-line installations) or a recent copy of the `yamlmaker` tool (for on-line installations).
     - This is quite large, so it could be worth asking the customer to do the download in advance.
 - A TbUtil unlock key string.
-- The tool's PIN code for the day you are going to run it (email chris.lowth@turbonomic.com in advance with brief details about the customer).
 
 The links for downloading the zip file or yamlmaker tool and for getting an unlock key are included in [these instructions](K8S-INSTALL).
 

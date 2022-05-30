@@ -3,7 +3,6 @@
 # Installing TbUtil PODs (on on-line OVA)
 
 - **On single-node OVA deployments**
-- **Using the Linux shell**
 - **Using the public docker hub**
 
 
@@ -62,7 +61,6 @@ In order to run the software in the pod, once installed, you will need:
    - Turbonomic employees can obtain this [by browsing here](https://tbutil.s3.eu-west-2.amazonaws.com/issue.html) while connected to the company VPN.
    - Customers and partners: please reach out to your Turbonomic technical account manager.
 - Knowledge of the administrator credentials for the Turbonomic instance.
-- Some TbUtil pods also require a PIN code. The details of how to obtain this are given in the pod's wiki page (click on the relevant link in the table above).
 
 ## Download the software
 
@@ -152,9 +150,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 > GIT Tag     : 2.0t
-> Commit Hash : 248b1a3044ce6ed664cda87b74c215864ec75d16
-> Commit Time : 2022-05-30 11:15:00 +0100
-> Build Time  : : 2022-05-30 11:20:30 +0100
+> Commit Hash : 0ed35c47513d5c30f01114b7c14f0425238a36ea
+> Commit Time : 2022-05-30 13:55:52 +0100
+> Build Time  : : 2022-05-30 13:59:44 +0100
 > 
 > Unlock key not found
 > **********************************************

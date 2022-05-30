@@ -3,7 +3,6 @@
 # Installing TbUtil PODs (on off-line OVA)
 
 - **On single-node OVA deployments**
-- **Using the Linux shell**
 - **Without using a container repository**
 
 
@@ -62,7 +61,6 @@ In order to run the software in the pod, once installed, you will need:
    - Turbonomic employees can obtain this [by browsing here](https://tbutil.s3.eu-west-2.amazonaws.com/issue.html) while connected to the company VPN.
    - Customers and partners: please reach out to your Turbonomic technical account manager.
 - Knowledge of the administrator credentials for the Turbonomic instance.
-- Some TbUtil pods also require a PIN code. The details of how to obtain this are given in the pod's wiki page (click on the relevant link in the table above).
 
 ## Download the software
 
@@ -75,13 +73,13 @@ In order to run the software in the pod, once installed, you will need:
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-base-k8s-2.0t.zip) | <span style="color: orange">030d02f7b5753e0798e66d4427bd5560</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-actionscripts-k8s-2.0t.zip) | <span style="color: orange">2f9da63e8079ec5f179c4d646f7b7f6f</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-chromedp-k8s-2.0t.zip) | <span style="color: orange">f4fbe48a61cc36f7f2c13971a73ebefc</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-flexera-k8s-2.0t.zip) | <span style="color: orange">e224fd1cbecaa0ba0c22e5ea1abd13e8</span> |
-   | healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-healthcheck-k8s-2.0t.zip) | <span style="color: orange">5ee6a49941ae4db27fd72615e06e15e4</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-hotwarm-k8s-2.0t.zip) | <span style="color: orange">331c2a818fa0ad9c62ad0da95d16be8d</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-full-k8s-2.0t.zip) | <span style="color: orange">41b7aa012608ed363e21694d7744249b</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-base-k8s-2.0t.zip) | <span style="color: orange">a72e3197644c90326c4d9ff5722e8db4</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-actionscripts-k8s-2.0t.zip) | <span style="color: orange">20ab5fd3a4dd2e7a94c8542141434d69</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-chromedp-k8s-2.0t.zip) | <span style="color: orange">62094298467d640dab569cc84b8ba0d3</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-flexera-k8s-2.0t.zip) | <span style="color: orange">7b3b11ee12c4a728908660a35024163b</span> |
+   | healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-healthcheck-k8s-2.0t.zip) | <span style="color: orange">95c33796f6bcec6844d47c708b387ee7</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-hotwarm-k8s-2.0t.zip) | <span style="color: orange">3172fbf9eb440ba3fcc6dd8e1e7e6582</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-full-k8s-2.0t.zip) | <span style="color: orange">6119c8ab86c7f84f5961f74f58dc3ce2</span> |
 
 
 2. Copy the downloaded zip file from there into the `/tmp` directory on the Turbonomic OVA system using WinSCP (on Windows), scp or sftp (on Linux or MAC) or your preferred equivalent.
@@ -166,9 +164,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 > GIT Tag     : 2.0t
-> Commit Hash : 248b1a3044ce6ed664cda87b74c215864ec75d16
-> Commit Time : 2022-05-30 11:15:00 +0100
-> Build Time  : : 2022-05-30 11:20:30 +0100
+> Commit Hash : 0ed35c47513d5c30f01114b7c14f0425238a36ea
+> Commit Time : 2022-05-30 13:55:52 +0100
+> Build Time  : : 2022-05-30 13:59:44 +0100
 > 
 > Unlock key not found
 > **********************************************
