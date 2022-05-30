@@ -1,6 +1,6 @@
-# **TbUtil 2.0s - Wiki Home Page**
+# **TbUtil 2.0t - Wiki Home Page**
 
-Date: Fri  1 Apr 10:47:25 BST 2022
+Date: Mon 30 May 13:43:25 BST 2022
 
 Welcome to the TbUtil documentation wiki!
 
@@ -10,7 +10,7 @@ Welcome to the TbUtil documentation wiki!
 
 The tool is written in the Golang and JavaScript languages and makes extensive use of the Turbnomic GoLang API client library (turbo-api-client-lib).
 
-TButil includes an embedded JavaScript engine that can be used to format the output of queries or drive the API directly. A slightly extended instance of the pure-go "[OTTO](Otto)" JavaScript engine is used for this purpose. Note: "[OTTO](Otto)" is *not* "NODEJS", and attention has been paid to keeping scripts as simple as possible (there is no need to wrestle with the complexities asynchronous I/O or promises).
+TButil includes an embedded JavaScript engine that can be used to format the output of queries or drive the API directly. A slightly extended instance of the pure-go "[OTTO](Otto)" JavaScript engine is used for this purpose. Note: "[OTTO](Otto)" is *not* "NODEJS", and attention has been paid to keeping scripts as simple as possible (there is no need to wrestle with the complexities of asynchronous I/O or promises).
 
 
 ## Documentation

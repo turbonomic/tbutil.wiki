@@ -38,6 +38,6 @@ Note that placing the options immediately after the sub command words is importa
 
 ```bash
 $ tbutil list actions Market -x actions.xlsx
-$ tbutil -x actions.xlsx last actions Market
+$ tbutil -x actions.xlsx list actions Market
 .. etc ..
 ```

@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 2.0s JS formatters and TBScripts
+# Add-ins available to TBUtil 2.0t JS formatters and TBScripts
 
-*Last updated: 28 Mar 2022*
+*Last updated: 26 May 2022*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -105,7 +105,11 @@ Note: this function should not be used with an XL Turbonomic instance.
 Searches for instances with the specified type and/or display name. Returns the instance list - which may be empty. This call leverages the "search" endpoint with the "types" and "q" fields set.
 
 
-### {client}.findMultiple(type, names)
+### {client}.findMultiple(type, names_list)
+
+Finds entities of the given type with any of the specified names. The result is an array of entity records which may be of any length.
+
+The search is performed in a case-sensitive manner.
 
 
 ### {client}.getCookie(name)
@@ -148,6 +152,8 @@ If the first argument is a function then pagination is used and the function is 
 
 ### {client}.getLicenses( )
 
+Returns the list of available license records, excluding Reporting licenses.
+
 
 ### {client}.getSwagger( )
 
@@ -161,8 +167,12 @@ Returns the URL used to access the Turbonomic instance. This does NOT include th
 
 ### {client}.hasArmEntities( )
 
+Returns true if the Turbonomic instance manages any service, business application or business transaction entities.
+
 
 ### {client}.hasCloudEntities( )
+
+Returns true if the Turbonomic instance manages any cloud region entities.
 
 
 ### {client}.hasDbCredentials( )
@@ -172,6 +182,8 @@ Returns true if the client credentials include the details needed to allow acces
 
 ### {client}.hasOnpremEntities( )
 
+Returns true if the Turbonomic instance manages on-prem host entities.
+
 
 ### {client}.hasSshCredentials( )
 
@@ -179,6 +191,8 @@ Returns true if the client credentials include the details needed to access the 
 
 
 ### {client}.hasValidLicense( )
+
+Returns true if the Turbonomic instance has a valid license (valid means: not expired or exhausted).
 
 
 ### {client}.http.delete(path, options, body)
@@ -258,6 +272,8 @@ The retun is the API response body (which must in JSON format), parsed into a JS
 
 
 ### {client}.http.postXml(path, options, name, fileName, body)
+
+Allows access to Turbonomic API "POST" calls that require an XML formatted body.
 
 
 ### {client}.http.put(path, options, body)
@@ -752,17 +768,50 @@ The `filepath` object gives acess to a subset of the GOLang filepath features, a
 
 ## functions module -- {F}
 
+The "functions" module provides a number of extended functions. The module is loaded using..
+
+```
+var F = rquire("@/functions");
+```
+
+And the methods it exposes should be called using the handle returned by the require function.
+
 
 ### {F}.argOption(option)
 
+Searches the list of arguments supplied to the script for the specified option string and returns `true` if found or `false` if not.
+
+If the option exists, it is removed from the arguments array - so a second call will return false.
+
+Example:
+
+```
+var opt_v = F.argOption("-v");
+```
 
 ### {F}.argValue(option)
+
+Searches the list of arguments supplied to the script for the specified option and returns the value that follows it.
+
+If the option does not exist the call returns `undefined`.
+
+If the option is the last argument then `null` is returned and the option is removed from the list.
+
+Otherwise the value is returned and option and value are both removed from the list.
 
 
 ### {F}.checkForExpectedPaths(tree, expected)
 
 
 ### {F}.compareStrings(a, b)
+
+Compares the two strings and returns an integer values suitable for use by the JavaScript `sort` function. The returns are..
+
+| Comparison | Returned Value |
+| ---------- | -------------- |
+| a == b     | 0              |
+| a > b      | 1              |
+| a < b      | -1             |
 
 
 ### {F}.extendedOptions
@@ -771,10 +820,25 @@ The `filepath` object gives acess to a subset of the GOLang filepath features, a
 ### {F}.findStat
 
 
-### {F}.getFilterFunc
+### {F}.getFilterFunc(args)
+
+When passed an args structure (as returned by F.extendedOptions), this function looks for the "-jsfilter" option and returns the executable code for the specified filter (if any). If the option was not specified, then it returns `null`. The returned function can be called with the DTO of an object and returns `true` or `false` to indicated whether the specified object should be included.
+
+For example:
+
+```
+var a = F.extendedOptions("", "jsfilter");
+var filterFunc = F.getFilterFunc(args);
+var groups = client.getGroups();
+if (filterFunc) {
+	groups = groups.filter(filterFunc);
+}
+```
 
 
-### {F}.getTargetName
+### {F}.getTargetName(target_object)
+
+The call inspects the target_object structure and returns the target name used by the Turbonomic UI.
 
 
 ### {F}.getUniquePaths(tree)
@@ -843,6 +907,7 @@ Some special env_var_name strings are handled...
 | @UID | The user ID (-1 on Windows). |
 | @TWIDTH | The width of the terminal (or null) |
 | @THEIGHT | The height of the terminal (or null) |
+| @USECASE | The use case embedded in the active unlock key. |
 | @USERHOMEDIR | The current user's home directory. On Unix, including macOS, it returns the $HOME environment variable. On Windows, it returns %USERPROFILE%. |
 | @USERCACHEDIR | The default root directory to use for user-specific cached data. Users should create their own application-specific subdirectory within this one and use that. On Unix systems, it returns $XDG_CACHE_HOME if non-empty, else $HOME/.cache. On Darwin, it returns $HOME/Library/Caches. On Windows, it returns %LocalAppData%. |
 | @USERCONFIGDIR | The default root directory to use for user-specific configuration data. Users should create their own application-specific subdirectory within this one and use that. On Unix systems, it returns $XDG_CONFIG_HOME if non-empty, else $HOME/.config. On Darwin, it returns $HOME/Library/Application Support. On Windows, it returns %AppData%. |
@@ -1053,15 +1118,17 @@ prints the text "${A.TOUPPERCASE()} TWO"
 
 ## listenAndServe(addr)
 
-The `listenAndServe` and `handleFunc` functions combine to expose the GO language web server mechanism to tbscript. This allows you to use tbscipt to write a simple web service. The approach used here is described in the GO documentation for the "http" module.
+The `listenAndServe` (or `listenAndServeTLS`) and `handleFunc` functions combine to expose the GO language web server mechanism to tbscript. This allows you to use tbscipt to write a simple web service. The approach used here is described in the GO documentation for the "http" module.
 
 `listenAndServe` listens on the TCP network address addr and handles requests on incoming connections. Accepted connections are configured to enable TCP keep-alives.
 
-`listenAndServe` always blocks or throws an error.
+`listenAndServeTLS` can be used to server web pages via HTTPS (see below).
+
+Both functions always block or throw an error.
 
 `handleFunc` registers the handler function for the given pattern. The notes below explain how patterns are matched...
 
-*The following is a paraphrase of the relevant GO documentation ....*
+*The following is a paraphrase of the relevant GO documentation for `listenAndServe`....*
 
 > The HTTP request multiplexer matches the URL of each incoming request against a list of registered patterns and calls the handler for the pattern that most closely matches the URL.
 >
@@ -1122,6 +1189,12 @@ function helloWorld(w, r) {
 handleFunc("/hello", helloWorld);
 listenAndServe("0.0.0.0:8111");
 ```
+
+
+## listenAndServeTLS(addr, certFile, keyFile)
+
+`listenAndServeTLS` acts identically to `listenAndServe`, except that it expects HTTPS connections. Additionally, files containing a certificate and matching private key for the server must be provided.
+
 
 ## loadCredentials(cred_key)
 
@@ -1405,6 +1478,8 @@ Returns a new, random UUID string.
 ## osexec(prog, args...)
 
 Execute the specified OS command in the foreground and return the command's exit status number (usually 0, 1 or 2).
+
+Stdout, stderr and stdin are not redirected or caught.
 
 
 ## parseCIDR(cidr_string)
@@ -1857,6 +1932,11 @@ Returns the `length` left-most characters of the string. If `length` is greater 
 If the string is longer than max_length, it is trimmed to be max_length-4 characters long and then has " ..." appended to it. This is indended to facilitate the process of formatting tables where potentially long strings need truncating to fit, and is typically used when adding values to table rows that are printed by "printTable" or "writeTable".
 
 
+## {string}.lowerFirst()
+
+Returns the string with the first character converted to lower case.
+
+
 ## {string}.md5sum()
 
 Returns the MD5 sum of the string as a string of 32 hexadecimal digits.
@@ -1889,6 +1969,16 @@ Returns the `length` right-most characters of the string. If `length` is greater
 This is equivalent to using the `template()` function, but using the specified string as the source rather than the contents of a named file.
 
 
+## {string}.trimLeft(cutset)
+
+Returns the string with all leading characters contained in cutset removed.
+
+
+## {string}.trimRight(cutset)
+
+Returns the string with all trailing characters contained in cutset removed.
+
+
 ## {string}.trimSuffix(sub_string)
 
 If the strings ends with the sub_string then the return is the result of removing it. Otherwise, the original string is returned.
@@ -1897,6 +1987,11 @@ If the strings ends with the sub_string then the return is the result of removin
 ## {string}.trimPrefix(sub_string)
 
 If the strings starts with the sub_string then the return is the result of removing it. Otherwise, the original string is returned.
+
+
+## {string}.upperFirst()
+
+Returns the string with the first character converted to upper case.
 
 
 ## {string}.wordWrap(len)

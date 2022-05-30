@@ -1,22 +1,24 @@
-# TBUtil 2.0s Quick Install Guide.
+# TBUtil 2.0t Quick Install Guide.
 
-*Last updated: 12 Sep 2021*
+*Last updated: 19 Apr 2022*
 
 ## Installing from downloaded zip file.
 
+**(For case where you are not using a pre-packaged Kubenetes POD)**
+
 [Click here to download the correct zip file for your platform](ZIP-DOWNLOAD).
 
-Once downloaded, un-zip the file into a directory of your choice. For example (for version 2.0s, Linux)...
+Once downloaded, un-zip the file into a directory of your choice. For example (for version 2.0t, Linux)...
 
 ```
 $ cd $HOME
-$ unzip $HOME/Downloads/tbutil-2_0s-linux.zip    (or the location you have copied the zip file to)
+$ unzip $HOME/Downloads/tbutil-2_0t-linux.zip    (or the location you have copied the zip file to)
 ```
 
 Now "cd" into the directory that you unzipped into and run the "install.sh" or "install.bat" script from there. For example (on Linux) ...
 
 ```
-$ cd tbutil-2_0s
+$ cd tbutil-2_0t
 $ sh install.sh
 ```
 
@@ -53,35 +55,19 @@ If you need to install using a script rather than by answering questions interac
 
 It is normally enough just to set the `TARGET_DIRECTORY_PATH` - this setting drives defaults for the other three variables.
 
-## Read-only MySQL account
-
-If you are going to use tbutil to access the on-instance MySQL databases, you will need a read-only MySQL account which is granted access to "SELECT" and "EXECUTE" actions only.
-
-In Turbonomic V6, a suitable user account called "vmtreader" is defined by default, but in Turbonomic V7 (aka "XL"), you may need to create it using the MySQL command prompt. The following commands can be used to create the user with default password. Note that the "drop user" commands will report a benign error if the user doesn't already exist.
-
-```
-drop user vmtreader@localhost;
-drop user vmtreader;
-drop user vmtreader@`%`;
-
-grant select, execute on *.* to vmtreader identified by password '*0583FB97F4D9E44686C40B98BE674DE8FDDF2602';
-grant select, execute on *.* to vmtreader@localhost identified by password '*0583FB97F4D9E44686C40B98BE674DE8FDDF2602';
-```
-
-if you want to be able to access the DB remotely via a direct connection to the MariaDB port, then also enter..
-
-```
-grant select, execute on *.* to vmtreader@`%` identified by password '*0583FB97F4D9E44686C40B98BE674DE8FDDF2602';
-```
-
-You can replace the \`%\` with the name or IP of a specific host if you want to limit access to come only from there.
 
 
-## Obtain the unlock key.
+
+## Obtain and apply the unlock key.
 
 The `tbutil` binaries installed in the container require an "unlock key" file to be applied before they can be used. This is **not** a license (it confers no specific rights).
 
-In order to complete the installation, you will need to obtain a key. Please reach out to your Turbonomic field representative or support. They will supply you with a single line text file that includes your name or email address and the key string. Write this string to the file `.tbutilissue` in your home directory.
+In order to complete the installation, you will need to obtain a key. Please reach out to your Turbonomic field representative or support. They will supply you with a single line text file that includes your name or email address and the key string. To apply the key, run the following command and enter the key when you are prompted for it..
+
+```
+tbutil unlock
+```
+
 
 **Note for Turbonomic employees**: You can obtain the required key when connected to the company VPN by browsing to https://tbutil.s3.eu-west-2.amazonaws.com/issue.html (this redirects to a private IP address so the redirect will fail work without a VPN connection).
 

@@ -294,6 +294,10 @@ A duration string is a possibly signed sequence of decimal numbers, each with op
 
 The name of a JS file that should be loaded and executed before the requested subcommand's code. This only works for JS-coded subcommands and is provided primarily to allow setting up mocking for test purposes.
 
+### TURBO_ISSUE_FILE
+
+### TURBO_ISSUE_KEY
+
 ### TURBO_JS_DEBUG
 
 If this variable is set to "on", then the interactive debugger is enabled. It will be started when the keyword "debugger" is encountered in the JS source code.

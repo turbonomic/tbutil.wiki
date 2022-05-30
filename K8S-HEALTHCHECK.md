@@ -1,6 +1,6 @@
 # TbUtil HealthCheck POD
 
-- Version: 2.0s / Fri  1 Apr 10:20:21 BST 2022
+- Version: 2.0t / Mon 30 May 11:39:29 BST 2022
 - By: Chris Lowth
 - Status: Available for Testing (for use by Turbonomic field staff only).
 
@@ -42,15 +42,14 @@ To use the first option ...
 
 1. Locate a suitable image.
     - It SHOULD not be a particularly large file (1Mb is about right).
-    - It MUST be one of the following formats .png, .jpg, jpeg or .gif.
     - It MUST be named "logo.png", "logo.jpg", "logo.jpeg" or "logo.gif".
-    - The extension MUST be one of the four above and MUST be right for the file format.
+    - The extension used MUST be consistent with the format.
     - It will be resized to 502px wide and 300px high - so aim to use am image with similar dimensions.
     - It will be mounted on a pure white background, so an image which also has a pure white background will look best.
 2. If you will be running the tool on an OVA Turbonomic/CWOM installation then copy the file to the /tmp directory of the OVA.
 3. If you are NOT going to run on an OVA installation, then copy the file to the /tmp directory of pod using `kubectl cp` like this..
     - `kubectl -n NAMESPACE get pods` (note the full pod name)
-    - `kubectl -n NAMESPACE cp LOGO-FILE-NAMEHERE FULL-POD-NAME-HERE:/tmp/LOGO-FILE-NAME-HERE`
+    - `kubectl -n NAMESPACE cp LOGO-FILE-NAME POD-NAME:/tmp/LOGO-FILE-NAME`
     - For example: `kubectl -n tbutil cp logo.png tbutil-healthcheck-64ff4895d9-jzj89:/tmp/logo.png`
 4. When you run the tool, it should find the logo file and fill it's path name in the form for you. But if not - type it in yourself. For example
     - `/local-tmp/logo.png` (on an OVA installation)
@@ -72,27 +71,46 @@ Once installed...
 
 The script can take quite a long time to run, so wait until the message appears to say that it is finished.
 
-If all went well, a minimal web server will start in the POD that allows you to browse an HTML version of the document or download the Word version using your browser. See the information displayed on the screen when the tool finishes for details of the URL to use. Note that this web server is not secured (no password or encryption) so you should probably shut it down when you have finished downloading the report.
+## Downloading the report
 
-The tool will wait for you to type the word "finished". When you do, it will shut the web server down. At this point you can exit the POD and delete it (see below).
+If all went well, a minimal web server will start in the POD. This allows you to view an HTML version of the document or download the Word version using your browser (provided the network configuration allow you to access port 31313 on the Turbonomic instance). The URL to browse to will be shown in the message at the end of the tool's execution.
 
-If (and only if) you are using a "Turbonomic OVA" deployment, then the report document will also have been copied to the /tmp folder of the OVA itself, so exit from the POD and check that it's arrived using these commands:
+You will be asked to re-enter the password you used for the Turbonomic administrator user when you configured the credentials at the start.
 
-- `exit`  (to escape from the pod).
-- `ls -l /tmp`   (to see the contents of the directory).
+Note: the web server will stop when you type "finished" at the prompt.
 
-You should also see the files `healthcheck-report.docx` there with a current time stamp.
+If downloading that way doesnt work (usually for firewall reasons), type "finished" and then "exit" to leave the POD's shell. After that you have a couple of options..
 
-Download the one you want from "/tmp" onto your laptop using your favourite SCP tool (as normal) and view using "MS Word".
+**OVA Installations**
+
+The report document will have been copied to the /tmp folder of the OVA itself and can be downloaded from there using WinSCP or your favourite equivalent. The name of the file is `healthcheck-report.docx`.
 
 There should also be a file called `healthcheck-diags.tgz` there. This is the file to send to me if you feel that something has gone wrong.
+
+**Other Installation Types**
+
+If Turbonomic is not installed as an OVA, then you can copy the file from the POD directly using the `kubectl` command.
+
+First: get the POD's full name using the following command (change "NAMESPACE" to the right value)..
+
+```
+kubectl -n NAMESPACE get pods -l app=tbutil-healthcheck
+```
+
+Then: copy the report file from the POD to your local file system using the following command (change "NAMESPACE" and "POD-NAME" to the right values)..
+
+```
+kubectl -n NAMESPACE cp POD-NAME:xl-healthcheck/report.docx report.docx
+```
+
+You can then copy the file from there to a running Microsoft Word to view and edit it.
 
 
 ## Editting section headers and summary widgets
 
 The created document uses embedded PNG images for the section titles and the widgets on the summary page. These cannot easily be modified without exporting them and editting using an external image editor.
 
-Howerver, the tool also creates an experimental version of the document that has these elements converted to equivalent editable "Shape" elements. This version of the document is called `report_e.docx` and you can download it using the mini web page created at the end of the process, or from the file `healthchech-report_e.docx` in the /tmp directory of the OVA if you are running on an OVA instance.
+Howerver, the tool also creates an experimental version of the document that has these elements converted to equivalent editable "Shape" elements. This version of the document is called `report_e.docx` and you can download it by adding the "\_e" suffix to the instructions above.
 
 On the whole, I would recommend using the non-experimental version unless you have a specific need to edit the relevant document elements.
 
