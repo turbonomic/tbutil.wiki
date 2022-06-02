@@ -1,13 +1,10 @@
 # API V1 plugin for TBUtil
 
-*Last updated: 11 Mar 2022*
+*Last updated: 2 Jun 2022*
 
 ---
 
-This plugin allows access to a limited subset of Turbonomic API v1 commands. This API is only available in V5 and V6 instalations of Turbonomic, they have not available in V7 or V8.
-
-Note: The binary for this plugin does NOT form part of the downloadable release. Please either build from source or email me if you want a pre-compiled copy.
-
+This plugin allows access to a limited subset of Turbonomic API v1 commands. This API is only available in V5 and V6 instalations of Turbonomic, they are not available in V7 or V8.
 
 It exposes the following functions ...
 

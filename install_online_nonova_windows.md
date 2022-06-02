@@ -11,9 +11,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 30 May 2022 |
+| Date | 2 Jun 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil Version | 2.0t |
+| TBUtil Version | 2.0u |
 
 ***Note: In the following instructions, the string "{FLAVOUR}" should be replaced by the relevant flavour name (from the "Name" column of the "Container Flavours" table below).***
 
@@ -25,7 +25,7 @@ This document describes how to install the pre-defined container pods into multi
  and the public docker hub
 .
 
-For information on installing TbUtil into other styles of Turbonomic Kubernetes deployments, refer to [this page](install_menu).
+For information on installing TbUtil into other styles of Turbonomic Kubernetes deployments, refer to [this page](K8S-INSTALL).
 
 If you want to install directly into the OVA or onto your laptop or desktop, then refer to [this page](QUICK-INSTALL) instead.
 
@@ -53,7 +53,7 @@ The following flavours are currently available:
 In order to install a TbUtil pod you will need:
 
 
-- the current version of the [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v2.0t/yamlmaker.exe) tool.
+- the current version of the [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v2.0u/yamlmaker.exe) tool.
 
 
 In order to run the software in the pod, once installed, you will need:
@@ -88,7 +88,7 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v2.0t/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
+1. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v2.0u/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
 
 
 
@@ -107,7 +107,7 @@ In order to run the software in the pod, once installed, you will need:
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install (if not the one already selected). |
-     | TBUtil Pod Version | enter "2.0t" or other TbUtil version if needed (you normally dont need to change this). |
+     | TBUtil Pod Version | enter "2.0u" or other TbUtil version if needed (you normally dont need to change this). |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Contaimer image repository  | Press the space bar to select the repository to use.<br>Select **"Public Docker Hub"**. |
      | Timezone    | Press the space bar to select the desired timezone. Note that GMT and UTC timezones are in the "Etc" category (eg: Etc/UTC). |
@@ -146,10 +146,10 @@ In order to run the software in the pod, once installed, you will need:
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti deploy/tbutil-hotwarm -- /bin/bash</b>
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
-> GIT Tag     : 2.0t
-> Commit Hash : 0ed35c47513d5c30f01114b7c14f0425238a36ea
-> Commit Time : 2022-05-30 13:55:52 +0100
-> Build Time  : : 2022-05-30 13:59:44 +0100
+> GIT Tag     : 2.0u
+> Commit Hash : 023151d10208a8c07a27f73354332487e5c5e065
+> Commit Time : 2022-06-02 21:40:23 +0100
+> Build Time  : : 2022-06-02 21:43:53 +0100
 > 
 > Unlock key not found
 > **********************************************

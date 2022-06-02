@@ -11,9 +11,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 30 May 2022 |
+| Date | 2 Jun 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil Version | 2.0t |
+| TBUtil Version | 2.0u |
 
 ***Note: In the following instructions, the string "{FLAVOUR}" should be replaced by the relevant flavour name (from the "Name" column of the "Container Flavours" table below).***
 
@@ -25,7 +25,7 @@ This document describes how to install the pre-defined container pods into multi
  and a private container repository
 .
 
-For information on installing TbUtil into other styles of Turbonomic Kubernetes deployments, refer to [this page](install_menu).
+For information on installing TbUtil into other styles of Turbonomic Kubernetes deployments, refer to [this page](K8S-INSTALL).
 
 If you want to install directly into the OVA or onto your laptop or desktop, then refer to [this page](QUICK-INSTALL) instead.
 
@@ -79,23 +79,23 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download the `tbutil-{FLAVOUR}-k8s-2.0t.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
+1. Download the `tbutil-{FLAVOUR}-k8s-2.0u.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
 
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-base-k8s-2.0t.zip) | <span style="color: orange">a72e3197644c90326c4d9ff5722e8db4</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-actionscripts-k8s-2.0t.zip) | <span style="color: orange">20ab5fd3a4dd2e7a94c8542141434d69</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-chromedp-k8s-2.0t.zip) | <span style="color: orange">62094298467d640dab569cc84b8ba0d3</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-flexera-k8s-2.0t.zip) | <span style="color: orange">7b3b11ee12c4a728908660a35024163b</span> |
-   | healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-healthcheck-k8s-2.0t.zip) | <span style="color: orange">95c33796f6bcec6844d47c708b387ee7</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-hotwarm-k8s-2.0t.zip) | <span style="color: orange">3172fbf9eb440ba3fcc6dd8e1e7e6582</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0t/tbutil-full-k8s-2.0t.zip) | <span style="color: orange">6119c8ab86c7f84f5961f74f58dc3ce2</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0u/tbutil-base-k8s-2.0u.zip) | <span style="color: orange">61cfa48b2b2e34db4755223811216778</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0u/tbutil-actionscripts-k8s-2.0u.zip) | <span style="color: orange">8e7c7b76094390c04179c2c1b85fc60c</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0u/tbutil-chromedp-k8s-2.0u.zip) | <span style="color: orange">ddb1d5477571c034dbd53a4dc516356a</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0u/tbutil-flexera-k8s-2.0u.zip) | <span style="color: orange">39610a7d74bcbbe3b0ca38c233c7ee13</span> |
+   | healthcheck | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0u/tbutil-healthcheck-k8s-2.0u.zip) | <span style="color: orange">73757bf296f5c1e986d053da00e1dded</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0u/tbutil-hotwarm-k8s-2.0u.zip) | <span style="color: orange">90f4395d5a400b6b4836316a544ea8bf</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.0u/tbutil-full-k8s-2.0u.zip) | <span style="color: orange">e30903f3acecb93ef9e9019890d72433</span> |
 
 
 2. Unzip the downloaded file. This will create a container image file, a README and the linux version of the yamlmaker binary in the current directory.
 
-3. Load the container image `tbutil-{FLAVOUR}-2.0t.tgz` (unzipped from the zip file) into your private container repository.
+3. Load the container image `tbutil-{FLAVOUR}-2.0u.tgz` (unzipped from the zip file) into your private container repository.
 
 
 4. Copy the `yamlmaker` file extracted from the zip to the Linux system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
@@ -129,7 +129,7 @@ In order to run the software in the pod, once installed, you will need:
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install (if not the one already selected). |
-     | TBUtil Pod Version | enter "2.0t" or other TbUtil version if needed (you normally dont need to change this). |
+     | TBUtil Pod Version | enter "2.0u" or other TbUtil version if needed (you normally dont need to change this). |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Contaimer image repository  | Press the space bar to select the repository to use.<br>Select **"Private Repository"**. |
      | Timezone    | Press the space bar to select the desired timezone. Note that GMT and UTC timezones are in the "Etc" category (eg: Etc/UTC). |
@@ -165,10 +165,10 @@ In order to run the software in the pod, once installed, you will need:
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti deploy/tbutil-hotwarm -- /bin/bash</b>
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
-> GIT Tag     : 2.0t
-> Commit Hash : 0ed35c47513d5c30f01114b7c14f0425238a36ea
-> Commit Time : 2022-05-30 13:55:52 +0100
-> Build Time  : : 2022-05-30 13:59:44 +0100
+> GIT Tag     : 2.0u
+> Commit Hash : 023151d10208a8c07a27f73354332487e5c5e065
+> Commit Time : 2022-06-02 21:40:23 +0100
+> Build Time  : : 2022-06-02 21:43:53 +0100
 > 
 > Unlock key not found
 > **********************************************

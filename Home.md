@@ -1,6 +1,6 @@
-# **TbUtil 2.0t - Wiki Home Page**
+# **TbUtil 2.0u - Wiki Home Page**
 
-Date: Mon 30 May 14:36:31 BST 2022
+Date: Thu  2 Jun 22:16:21 BST 2022
 
 Welcome to the TbUtil documentation wiki!
 
@@ -55,6 +55,7 @@ TButil includes an embedded JavaScript engine that can be used to format the out
       * [EXCEL plugin](excel-plugin)
       * [Image plugin for TbUtil](img-plugin)
       * [Kafka plugin](kafka-plugin)
+      * [MongoDB plugin for TbUtil](mongodb-plugin)
       * [MySQL Plugin](mysql-plugin)
       * [PDF Plugin](pdf-plugin)
       * [SMTP Plugin](smtp-plugin)

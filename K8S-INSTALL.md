@@ -20,7 +20,7 @@ Select the entry from the tables below that matches the Turbonomic deployment st
 | [click here](install_private_nonova_linux)   | Private Repository          | Linux           |
 | [click here](install_private_nonova_windows) | Private Repository          | Windows         |
 
-The "Command line OS" refers to the system from which you will run the "kubectl" or equivalent commands. This is always linux for OVA deployments but may optionally be Windows when configuring Multi-Node clusters. Installation using Mac ("Darwin") OS is not currently supported by the "yamlmaker" tool.
+The "Command line OS" refers to the system from which you will run the "kubectl" or equivalent commands to access the Kubernetes control plane. Installation using Mac ("Darwin") OS is not currently supported by the "yamlmaker" tool.
 
 
 ## Other installation types
