@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 2.0u JS formatters and TBScripts
+# Add-ins available to TBUtil 2.0v JS formatters and TBScripts
 
-*Last updated: 26 May 2022*
+*Last updated: 14 Jun 2022*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -641,7 +641,7 @@ print(files);
 This variable contains the credentials string specified on the command line when tbscript was started.
 
 
-## {date}.format(format_string)
+## {date}.format(format_string [, utc])
 
 Returns the date/time object formatted using the GOLang time formatting logic. See https://golang.org/pkg/time/#Time.Format
 
@@ -651,6 +651,8 @@ Example: This prints the current date in the format YYYY-MM-DD ..
 var now = new Date();
 println(now.format("2006-01-02"));
 ```
+
+If the `utc` flag is present and set to true, then the date is formatted as for the UTC (aka GMT) time zone, regardless of the locale setting.
 
 Note: the reference date used by this function is `Mon Jan 2 15:04:05 MST 2006`
 

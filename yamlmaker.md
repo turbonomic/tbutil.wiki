@@ -38,11 +38,11 @@ Note: environment variables are not used if you dont specify "-n" or "-N".
 | Value | Description |
 | ----- | ----------- |
 | actionscripts | Action Scripts |
+| adoption | Adoption Review |
 | base | Base (mimimal) |
 | chromedp | Chrome DP |
 | flexera | Flexera Integration |
 | full | Full (all features in one) |
-| healthcheck | Health Check |
 | hotwarm | Hot/Warm Backup |
 
 
