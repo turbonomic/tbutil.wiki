@@ -1,10 +1,6 @@
-# APPOLOGIES: Version 2.0v of the "adoption" pod has been temporarily removed from circulation. It will be back soon.
+# Turbonomic Adoption Review POD
 
----
-
-## Turbonomic Adoption Review POD
-
-- Version: 2.0v / Thu  7 Jul 15:17:02 BST 2022
+- Version: 2.0w / Tue 12 Jul 09:20:15 BST 2022
 - By: Chris Lowth
 - Status: For use by IBM Turbonomic field staff only.
 

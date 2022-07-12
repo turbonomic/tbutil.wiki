@@ -1,4 +1,4 @@
-# TBUtil 2.0v Quick Install Guide.
+# TBUtil 2.0w Quick Install Guide.
 
 *Last updated: 19 Apr 2022*
 
@@ -8,17 +8,17 @@
 
 [Click here to download the correct zip file for your platform](ZIP-DOWNLOAD).
 
-Once downloaded, un-zip the file into a directory of your choice. For example (for version 2.0v, Linux)...
+Once downloaded, un-zip the file into a directory of your choice. For example (for version 2.0w, Linux)...
 
 ```
 $ cd $HOME
-$ unzip $HOME/Downloads/tbutil-2_0v-linux.zip    (or the location you have copied the zip file to)
+$ unzip $HOME/Downloads/tbutil-2_0w-linux.zip    (or the location you have copied the zip file to)
 ```
 
 Now "cd" into the directory that you unzipped into and run the "install.sh" or "install.bat" script from there. For example (on Linux) ...
 
 ```
-$ cd tbutil-2_0v
+$ cd tbutil-2_0w
 $ sh install.sh
 ```
 

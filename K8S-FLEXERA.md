@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 7 Jul 2022 |
+| Date           | 12 Jul 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.0v |
+| TBUtil version | 2.0w |
 
 ## Introduction
 
