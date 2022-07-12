@@ -1,4 +1,4 @@
-# APPOLOGIES: Version 2.0v of the "adoption" pod has been removed from circulation. Please wait for 2.0w to be released.
+# APPOLOGIES: Version 2.0v of the "adoption" pod has been temporarily removed from circulation. It will be back soon.
 
 ---
 
