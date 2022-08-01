@@ -41,7 +41,6 @@ Note: environment variables are not used if you dont specify "-n" or "-N".
 | adoption | Adoption Review |
 | base | Base (mimimal) |
 | chromedp | Chrome DP |
-| flexera | Flexera Integration |
 | full | Full (all features in one) |
 | hotwarm | Hot/Warm Backup |
 

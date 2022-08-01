@@ -1,6 +1,6 @@
 # ChromeDP Plugin for TBUtil
 
-*Last updated: 11 Mar 2022*
+*Last updated: 30 Jul 2022*
 
 ---
 
@@ -54,6 +54,7 @@ In addition to the selector options described above, you can also specify option
 | atLeast | [AtLeast](https://pkg.go.dev/github.com/chromedp/chromedp#AtLeast) | See the `atLeast(n)` method |
 | fromNode | [FromNode](https://pkg.go.dev/github.com/chromedp/chromedp#FromNode) | See the `fromNode(nodeId)` method |
 | cacheNodes | - | Make an in-plugin cache of the nodes returned for later use with the `fromNode()` option - this only works with the `nodes()` function. |
+| quiet | - | Dont print the name name of the step being executed, even if verbose mode is turned on. |
 
 Note: you should only specify ONE of the "node..." options. "NodeReady" is the default.
 
@@ -98,67 +99,44 @@ p.methodName(arguments);
 where `p` is the reference returned by the `plugin` function - as above.
 
 
-### setDownloadPath(directoryName)
+### attributeValue(selector, name [, options])
 
-This is eqivalent to the GOLang code...
-
-```go
-browser.SetDownloadBehavior(browser.SetDownloadBehaviorBehaviorAllowAndName).
-	WithDownloadPath(directoryName).
-	WithEventsEnabled(false)
-```
+If `name` is null, then a map of all attributes is returned, otherwise just the named attribute.
 
 
-### navigate(url)
+### blur(selection [, options])
 
-Eqivalent to the GOLang method "[Navigate](https://pkg.go.dev/github.com/chromedp/chromedp#Navigate)"
+An element query action that unfocuses (blurs) the first element node matching the selector.
 
-Example:
+Equilvant to the GOLang [Blur](https://pkg.go.dev/github.com/chromedp/chromedp#Blur) function.
 
-```javascript
-p.navigate("https://10.11.12.13/");
-```
 
-The following additional special `url` strings are handled..
+### callFunction(selection, jsFunction [, jsArgs [, options]])
 
-| URL | Description |
-| --- | ------------|
-| @back | equivalent to the "[NavigateBack](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateBack)" function. |
-| @forward | equivalent to the "[NavigateForward](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateForward)" function. |
-| @reload | equivalent to the "[Reload](https://pkg.go.dev/github.com/chromedp/chromedp#Reload)" function. |
+Executes the jsFunction (must be a JS function), passing the jsArgs to it. The `selection` and `options` identify a DOM object that will be the "this" for the function call.
 
-### query(selector [, options])
-
-Eqivalent to the GOLang method "[Query](https://pkg.go.dev/github.com/chromedp/chromedp#Query)"
+The function must include a return value (which cannot be `null` or `undefined`).
 
 Example:
 
-```javascript
-p.query(129, [ "byNodeID", "nodeVisible" ]);
+```javaScript
+var rtn = p.callFunction("html", "function (mesg) { console.log(mesg); return true; }", [ "hello world"]);
 
 ```
 
+This resolves to the GOLang [CallFunctionOn](https://pkg.go.dev/github.com/chromedp/cdproto/runtime#CallFunctionOn) function.
 
-### wait...(selector [, options])
-
-The following GOLang `Wait...` methods are implemented..
-
-| Method Name | GOLang method |
-| ----------- | ------------- |
-| waitReady | [WaitReady](https://pkg.go.dev/github.com/chromedp/chromedp#WaitReady) |
-| waitVisible | [WaitVisible](https://pkg.go.dev/github.com/chromedp/chromedp#WaitVisible) |
-| waitNotVisible | [WaitNotVisible](https://pkg.go.dev/github.com/chromedp/chromedp#WaitNotVisible) |
-| waitEnabled | [WaitEnabled](https://pkg.go.dev/github.com/chromedp/chromedp#WaitEnabled) |
-| waitSelected | [WaitSelected](https://pkg.go.dev/github.com/chromedp/chromedp#WaitSelected) |
-| waitNotPresent | [WaitNotPresent](https://pkg.go.dev/github.com/chromedp/chromedp#WaitNotPresent) |
-
-Examples:
-
-```javascript
-p.waitVisible("#username");
-p.waitEnabled(129, [ "byNodeID" ]);
+If the function has a name, then that name will be included in the verbose output message (if verbose mode is enabled). For example:
 
 ```
+function waiting() { .... }
+```
+
+### clear(selection [, options])
+
+An element query action that clears the values of any input/textarea element nodes matching the selector.
+
+Equilvant to the GOLang [Clear](https://pkg.go.dev/github.com/chromedp/chromedp#Clear) function.
 
 
 ### click(selector [, options [, doubleClick]])
@@ -176,16 +154,11 @@ p.click("button", [], false);
 ```
 
 
-### sleep(num_seconds)
+### focus(selection [, options])
 
-Equivalent to the GOLang [Sleep](https://pkg.go.dev/github.com/chromedp/chromedp#Sleep) function.
+An element query action that focuses the first element node matching the selector.
 
-Example:
-
-```javascript
-p.sleep(30);
-
-```
+Equilvant to the GOLang [Focus](https://pkg.go.dev/github.com/chromedp/chromedp#Focus) function.
 
 
 ### get(selector, what [, options])
@@ -211,6 +184,148 @@ var pageTitle = p.get("head title", "innerHtml");
 ```
 
 
+### ignoreWarning( [pattern] )
+
+This is not a standard chromedp method.
+
+Configures the plugin to ignore any warning or error messages written to the chrome console that match the regex 
+pattern specified. Each call to this function appends to the list of ignored messages unless the pattern argument is 
+omitted (or contains an empty string) in which case the list is wiped.
+
+
+### javascriptAttribute(selector, attr [, options])
+
+An element query action that retrieves the Javascript attribute for the first element node matching the selector.
+
+Equivalent to the GOLang "[JavascriptAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#JavascriptAttribute) function.
+
+
+### navigate(url)
+
+Eqivalent to the GOLang method "[Navigate](https://pkg.go.dev/github.com/chromedp/chromedp#Navigate)"
+
+Example:
+
+```javascript
+p.navigate("https://10.11.12.13/");
+```
+
+The following additional special `url` strings are handled..
+
+| URL | Description |
+| --- | ------------|
+| @back | equivalent to the "[NavigateBack](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateBack)" function. |
+| @forward | equivalent to the "[NavigateForward](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateForward)" function. |
+| @reload | equivalent to the "[Reload](https://pkg.go.dev/github.com/chromedp/chromedp#Reload)" function. |
+
+
+### nodeIDs(selector [, options])
+
+Equivalent to the GOLang "[NodeIDs](https://pkg.go.dev/github.com/chromedp/chromedp#NodeIDs)" function.
+
+Returns a list of integer numbers.
+
+Example:
+
+```javascript
+var nodeIDList = p.nodeIDs("button");
+
+```
+
+### nodes(selector [, options] )
+
+Equivalent to the GOLang "[Nodes](https://pkg.go.dev/github.com/chromedp/chromedp#Nodes)" function.
+
+Returns a list of cdp.Node objects, converted to a JavaScript object. This does not include any class functions 
+or hidden fields.
+
+Example:
+
+```javascript
+var nodeList = p.nodes("input");
+
+```
+
+If the `cacheNodes` option is used, the returned nodes are cached by their nodeIDs in a lookup-table in the plugin for
+later use in the `fromNode` option. In this case, the existing cache is augmented with the newly identified nodes.
+If "`cacheNodes`" is not specified, then the cache is cleared.  
+
+Note: while the `nodes` function understands the `cacheNodes` option, other functions do not.
+
+
+### printToPdf(filename, config)
+
+Prints the current screen to the specified PDF file using the browsers print-to-pdf feature. The config argument is a JS object with the following option fields..
+
+| Field name              | Type   | Description |
+| ----------------------- | ------ | ----------- |
+| landscape               | bool   | Paper orientation. Defaults to false. |
+| displayHeaderFooter     | bool   | Display header and footer. Defaults to false. |
+| printBackground         | bool   | Print background graphics. Defaults to false. |
+| scale                   | float  | Scale of the webpage rendering. Defaults to 1. |
+| paperWidth              | float  | Paper width in inches. Defaults to 8.5 inches. |
+| paperHeight             | float  | Paper height in inches. Defaults to 11 inches. |
+| marginTop               | float  | Top margin in inches. Defaults to 1cm (~0.4 inches). |
+| marginBottom            | float  | Bottom margin in inches. Defaults to 1cm (~0.4 inches). |
+| marginLeft              | float  | Left margin in inches. Defaults to 1cm (~0.4 inches). |
+| marginRight             | float  | Right margin in inches. Defaults to 1cm (~0.4 inches). |
+| pageRanges              | string | Paper ranges to print, e.g., '1-5, 8, 11-13'. Defaults to the empty string, which means print all pages. |
+| ignoreInvalidPageRanges | string | Whether to silently ignore invalid but successfully parsed page ranges, such as '3-2'. Defaults to false. |
+| headerTemplate          | string | HTML template for the print header. Should be valid HTML markup with following classes used to inject printing values into them: - date: formatted print date - title: document title - url: document location - pageNumber: current page number - totalPages: total pages in the document  For example, <span class=title></span> would generate span containing the title. |
+| footerTemplate          | string | HTML template for the print footer. Should use the same format as the headerTemplate. |
+| preferCSSPageSize       | string | Whether or not to prefer page size as defined by css. Defaults to false, in which case the content will be scaled to fit the paper size. |
+| transferMode            | string | return as stream |
+
+Example:
+
+```javascript
+p.printToPdf("page.pdf", { landscape: true, scale: 0.8 });
+```
+
+### query(selector [, options])
+
+Eqivalent to the GOLang method "[Query](https://pkg.go.dev/github.com/chromedp/chromedp#Query)"
+
+Example:
+
+```javascript
+p.query(129, [ "byNodeID", "nodeVisible" ]);
+
+```
+
+
+### reset(selection [, options])
+
+An element query action that resets the parent form of the first element node matching the selector.
+
+Equilvant to the GOLang [Reset](https://pkg.go.dev/github.com/chromedp/chromedp#Reset) function.
+
+
+### screenShot(fileName [, selector [, options]] )
+
+Takes a screen-shot of part (or all) of the screen.
+
+If a selector (and, optionally, a list of options) is specified then this function writes a screen-shot of the first of 
+the selected elements to the specified file.
+
+If no selector or options are specified then a screen-shot of the visible screen is written to the file.
+
+The `fileName` **must** have an extension of ".png".
+
+Example:
+
+```javascript
+p.screenShot("widget.png", widget.nodeId, [ "byNodeID" ]);
+```
+
+
+### scrollIntoView(selection [, options])
+
+An element query action that scrolls the window to the first element node matching the selector.
+
+Equilvant to the GOLang [ScrollIntoView](https://pkg.go.dev/github.com/chromedp/chromedp#ScrollIntoView) function.
+
+
 ### sendKeys(selector, keys [, options])
 
 Equivalent to the GOLang "[SendKeys](https://pkg.go.dev/github.com/chromedp/chromedp#SendKeys)" function.
@@ -234,150 +349,11 @@ p.sendKeys("#username", 1);
 The special case of numbers 1 or 2 will result in nothing being sent if the `client` argument was not specified in the `open` function.
 
 
-### javascriptAttribute(selector, attr [, options])
-
-An element query action that retrieves the Javascript attribute for the first element node matching the selector.
-
-Equivalent to the GOLang "[JavascriptAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#JavascriptAttribute) function.
-
-
-### setJavascriptAttribute(selector, attr, value [, options])
-
-An element query action that sets the Javascript attribute for the first element node matching the selector.
-
-Equilvalent to the GOLang "[SetJavascriptAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#SetJavascriptAttribute)" function.
-
-
-### nodes(selector [, options] )
-
-Equivalent to the GOLang "[Nodes](https://pkg.go.dev/github.com/chromedp/chromedp#Nodes)" function.
-
-Returns a list of cdp.Node objects, converted to a JavaScript object. This does not include any class functions 
-or hidden fields.
-
-Example:
-
-```javascript
-var nodeList = p.nodes("input");
-
-```
-
-If the `cacheNodes` option is used, the returned nodes are cached by their nodeIDs in a lookup-table in the plugin for
-later use in the `fromNode` option. In this case, the existing cache is augmented with the newly identified nodes.
-If "`cacheNodes`" is not specified, then the cache is cleared.  
-
-Note: while the `nodes` function understands the `cacheNodes` option, other functions do not.
-
-
-### nodeIDs(selector [, options])
-
-Equivalent to the GOLang "[NodeIDs](https://pkg.go.dev/github.com/chromedp/chromedp#NodeIDs)" function.
-
-Returns a list of integer numbers.
-
-Example:
-
-```javascript
-var nodeIDList = p.nodeIDs("button");
-
-```
-
-### screenShot(fileName [, selector [, options]] )
-
-Takes a screen-shot of part (or all) of the screen.
-
-If a selector (and, optionally, a list of options) is specified then this function writes a screen-shot of the first of 
-the selected elements to the specified file.
-
-If no selector or options are specified then a screen-shot of the visible screen is written to the file.
-
-The `fileName` **must** have an extension of ".png".
-
-Example:
-
-```javascript
-p.screenShot("widget.png", widget.nodeId, [ "byNodeID" ]);
-```
-
-
-### waitQuiet(num_seconds)
-
-This is not a standard chromedp method.
-
-This waits for all the requests to URLs on the navigated-to host to complete (for a maximum of `num_seconds` seconds).
-
-The function returns true if a quiet state was arrived at within the specified number of seconds. Otherwise it 
-returns false.
-
-
-### attributeValue(selector, name [, options])
-
-If `name` is null, then a map of all attributes is returned, otherwise just the named attribute.
-
-
 ### setAttributeValue(selector, name, value [, options])
 
 If `value` is null then [RemoveAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#RemoveAttribute) is called, otherwise [SetAttributeValue](https://pkg.go.dev/github.com/chromedp/chromedp#SetAttributeValue)
 
 An element query action that sets the element attribute with name to value (or removes the attribute) for the first element node matching the selector or 
-
-
-### callFunction(selection, jsFunction [, jsArgs [, options]])
-
-Executes the jsFunction (must be a JS function), passing the jsArgs to it. The `selection` and `options` identify a DOM object that will be the "this" for the function call.
-
-The function must include a return value (which cannot be `null` or `undefined`).
-
-Example:
-
-```javaScript
-var rtn = p.callFunction("html", "function (mesg) { console.log(mesg); return true; }", [ "hello world"]);
-
-```
-
-This resolves to the GOLang [CallFunctionOn](https://pkg.go.dev/github.com/chromedp/cdproto/runtime#CallFunctionOn) function.
-
-
-### focus(selection [, options])
-
-An element query action that focuses the first element node matching the selector.
-
-Equilvant to the GOLang [Focus](https://pkg.go.dev/github.com/chromedp/chromedp#Focus) function.
-
-
-### blur(selection [, options])
-
-An element query action that unfocuses (blurs) the first element node matching the selector.
-
-Equilvant to the GOLang [Blur](https://pkg.go.dev/github.com/chromedp/chromedp#Blur) function.
-
-
-### clear(selection [, options])
-
-An element query action that clears the values of any input/textarea element nodes matching the selector.
-
-Equilvant to the GOLang [Clear](https://pkg.go.dev/github.com/chromedp/chromedp#Clear) function.
-
-
-### reset(selection [, options])
-
-An element query action that resets the parent form of the first element node matching the selector.
-
-Equilvant to the GOLang [Reset](https://pkg.go.dev/github.com/chromedp/chromedp#Reset) function.
-
-
-### submit(selection [, options])
-
-An element query action that submits the parent form of the first element node matching the selector.
-
-Equilvant to the GOLang [Submit](https://pkg.go.dev/github.com/chromedp/chromedp#Submit) function.
-
-
-### scrollIntoView(selection [, options])
-
-An element query action that scrolls the window to the first element node matching the selector.
-
-Equilvant to the GOLang [ScrollIntoView](https://pkg.go.dev/github.com/chromedp/chromedp#ScrollIntoView) function.
 
 
 ### setCookie(cookieObject)
@@ -396,10 +372,72 @@ The cookieObject argument should contain the following fields:
 Equilvant to the GOLang [SetCookie](https://pkg.go.dev/github.com/chromedp/cdproto/network#SetCookie) function.
 
 
-### ignoreWarning( [pattern] )
+### setDownloadPath(directoryName)
+
+This is eqivalent to the GOLang code...
+
+```go
+browser.SetDownloadBehavior(browser.SetDownloadBehaviorBehaviorAllowAndName).
+	WithDownloadPath(directoryName).
+	WithEventsEnabled(false)
+```
+
+
+### setJavascriptAttribute(selector, attr, value [, options])
+
+An element query action that sets the Javascript attribute for the first element node matching the selector.
+
+Equilvalent to the GOLang "[SetJavascriptAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#SetJavascriptAttribute)" function.
+
+
+### sleep(num_seconds)
+
+Equivalent to the GOLang [Sleep](https://pkg.go.dev/github.com/chromedp/chromedp#Sleep) function.
+
+Example:
+
+```javascript
+p.sleep(30);
+
+```
+
+
+### submit(selection [, options])
+
+An element query action that submits the parent form of the first element node matching the selector.
+
+Equilvant to the GOLang [Submit](https://pkg.go.dev/github.com/chromedp/chromedp#Submit) function.
+
+
+### wait...(selector [, options])
+
+The following GOLang `Wait...` methods are implemented..
+
+| Method Name | GOLang method |
+| ----------- | ------------- |
+| waitReady | [WaitReady](https://pkg.go.dev/github.com/chromedp/chromedp#WaitReady) |
+| waitVisible | [WaitVisible](https://pkg.go.dev/github.com/chromedp/chromedp#WaitVisible) |
+| waitNotVisible | [WaitNotVisible](https://pkg.go.dev/github.com/chromedp/chromedp#WaitNotVisible) |
+| waitEnabled | [WaitEnabled](https://pkg.go.dev/github.com/chromedp/chromedp#WaitEnabled) |
+| waitSelected | [WaitSelected](https://pkg.go.dev/github.com/chromedp/chromedp#WaitSelected) |
+| waitNotPresent | [WaitNotPresent](https://pkg.go.dev/github.com/chromedp/chromedp#WaitNotPresent) |
+
+Examples:
+
+```javascript
+p.waitVisible("#username");
+p.waitEnabled(129, [ "byNodeID" ]);
+
+```
+
+
+### waitQuiet(num_seconds)
 
 This is not a standard chromedp method.
 
-Configures the plugin to ignore any warning or error messages written to the chrome console that match the regex 
-pattern specified. Each call to this function appends to the list of ignored messages unless the pattern argument is 
-omitted (or contains an empty string) in which case the list is wiped.
+This waits for all the requests to URLs on the navigated-to host to complete (for a maximum of `num_seconds` seconds).
+
+The function returns true if a quiet state was arrived at within the specified number of seconds. Otherwise it 
+returns false.
+
+

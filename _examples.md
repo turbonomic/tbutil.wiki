@@ -7,10 +7,10 @@ Just run "tbutil" with no arguments to get a high-level usage summary.
 ```text
 TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 Issued To   : chris.lowth@turbonomic.com
-GIT Tag     : 2.0w
-Commit Hash : 249eb028d0d401c564bf9dfac321dadee2b14ebf
-Commit Time : 2022-07-12 08:54:20 +0100
-Build Time  : 2022-07-12 09:00:10 +0100
+GIT Tag     : 2.1a
+Commit Hash : 1e5ac4ead703236235e32ee85f38578366e14867
+Commit Time : 2022-08-01 13:59:06 +0100
+Build Time  : 2022-08-01 14:01:55 +0100
 (use "tbutil -version" for more version info)
 
 Usage:
@@ -19,7 +19,7 @@ Usage:
   tbutil [{cred}] delete|post|put [-j|-s ..|-y] [-jsfilter ..] {path} < {json_body_file}
   tbutil [{cred}] get swagger
   tbutil [{cred}] get [anon] [-j|-s ..|-y] [-jsfilter ..] {path}
-  tbutil [{cred}] ping [-sql|-ssh|-isXL|-isIWO|-isCWOM]
+  tbutil [{cred}] ping [-sql|-ssh|-isXL|-isIWO|-isCWOM|-user]
   tbutil [{cred}] rediscover|validate target [-by-name] {target_id_or_name} ...
   tbutil [{cred}] shell {arguments} ...
   tbutil [{cred}] sql [-help|-test] [-j|-s ..|-y|-x ..] [-columns ..] [-o {csv_file}] {sql_file} [{arg} ...]

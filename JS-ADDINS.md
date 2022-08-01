@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 2.0w JS formatters and TBScripts
+# Add-ins available to TBUtil 2.1a JS formatters and TBScripts
 
-*Last updated: 14 Jun 2022*
+*Last updated: 25 Jul 2022*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -1477,6 +1477,25 @@ Executes the specified code (which is passed as a string) in the JSVM. The value
 Returns a new, random UUID string.
 
 
+## openTextFile(fileName)
+
+Open a text file for line-by-line reading.
+
+The returned value is an object from which the following calls can be made..
+
+### {f}.readLine()
+
+Reads a line of text. Returns the text as a string or null of the end of file is hit (or an error is detected).
+
+### {f}.close()
+
+Closes the file
+
+### {f}.err()
+
+Return the description of any error associated with reading the file. Null indicates no error.
+
+
 ## osexec(prog, args...)
 
 Execute the specified OS command in the foreground and return the command's exit status number (usually 0, 1 or 2).
@@ -2115,7 +2134,7 @@ Additional template functions provided (beyond those documented for the standard
 | readFile {filename} | Returns the content as the specified file as a string. |
 | replace {str} {a} {b} | Equivalent to `str.replace(a, b)` in JavaScript. |
 | replaceAll {str} {re} {with} | Replaces all matches of the regexp `re` in `str` with `with`. |
-| shell {command} | Runs the specified shell command and returns the displayed standard input text. |
+| shell {command} | Runs the specified shell command and returns the displayed standard output text. |
 | split {str} {delim} | Eqivalent to `str.split(delim)` in TBScript. |
 | sprintf {format} {args..} | Equivalent to `sprintf(format, args...)` in TBSript. |
 | strcat {str}.. | Concatinate all the supplied arguments into a single string. |

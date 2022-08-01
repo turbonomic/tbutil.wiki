@@ -1,6 +1,6 @@
 # Turbonomic Adoption Review POD
 
-- Version: 2.0w / Tue 12 Jul 09:20:15 BST 2022
+- Version: 2.1a / Mon  1 Aug 14:25:52 BST 2022
 - By: Chris Lowth
 - Status: For use by IBM Turbonomic field staff only.
 
@@ -104,7 +104,7 @@ kubectl -n NAMESPACE get pods
 Then: copy the report file from the POD to your local file system using the following command (change "NAMESPACE" and "POD-NAME" to the right values)..
 
 ```
-kubectl -n NAMESPACE cp POD-NAME:xl-adoption/report.docx report.docx
+kubectl -n NAMESPACE cp POD-NAME:/home/tbutil/xl-adoption/report.docx report.docx
 ```
 
 You can then copy the file from there to a running Microsoft Word to view and edit it.
