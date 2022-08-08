@@ -2,77 +2,178 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 1 Aug 2022 |
+| Date           | 8 Aug 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.1a |
-
+| TBUtil version | 2.1b |
 
 This page describes how to install and configure the TBUtil ReportMailer Pod
 
+## Tested versions
 
-## On Single-node OVA deployments
+The following table lists the Turbonomic versions that have been released in the last couple of years along with the included Grafana version. It indicates which combinations the tool is __expected__ to work against. Note that it __cannot be used__ with Turbonomic versions before 8.2.6 (or Grafana 8.0.6).
 
-1. Configure the email server using the Turbo UI.
+| Turbonomic Version Range | Grafana Version | Expected to work? |
+| ------------------------ | --------------- | ----------------- |
+| 8.0.0 .. 8.1.0           | 7.1.1           | N                 |
+| 8.1.1 .. 8.1.2           | 7.3.4           | N                 |
+| 8.1.3 .. 8.2.5           | 7.3.8           | N                 |
+| 8.2.6 .. 8.4.2           | 8.0.6           | Y                 |
+| 8.4.3 .. 8.5.6           | 8.3.2           | Y                 |
+| 8.5.7 .. 8.6.2           | 8.3.9           | Y                 |
 
-2. Download the ZIP file from the link below to the /tmp directory of the Turbonomic instance.
-```
-   https://github.com/turbonomic/tbutil/releases/download/v2.1a/tbutil-reportmailer-k8s-2.1a.zip
-```
+The tool has been tested against the following version combinations in our lab:
 
-   NB: If you use "curl" to download the file, you **must** use both the "-L" and "-O" options, like this..
-```
-   curl -L -O {URL-GOES-HERE}
-```
+| Turbonomic Version | Grafana Version |
+| ------------------ | --------------- |
+| 8.3.0              | 8.0.6           |
+| 8.4.3              | 8.3.2           |
+| 8.5.4              | 8.3.2           |
+| 8.5.7              | 8.3.9           |
+| 8.6.0              | 8.3.9           |
+| 8.6.1              | 8.3.9           |
+| 8.6.2              | 8.3.9           |
 
-3. SSH into the instance as user "turbo". Use PUTTY or your preferred equivalent. Size the window occupy the full screen.
+## Installing on Single-node OVA deployments
 
-4. Unzip the downloaded file on the Turnonomic instance by running these commands..
-```
-    cd
-    unzip /tmp/tbutil-reportmailer-k8s-2.1a.zip
-```
+### 1. Configure the email server details
 
-5. Create the "tbutil" Kubernetes namespace by running the command:
-```
-   kubectl create namespace tbutil
-```
+Use the Turbo UI (if not already done).
 
-   You can ignore the following error message (if you see it):
-```
-   Error from server (AlreadyExists): namespaces "tbutil" already exists
-```
+- Open the "Settings" view
+- Click on the "Email Settings" icon.
 
-6. Create the required YAML files and installation script by running the command:
-```
-   ./yamlmaker -P
-```
 
-   Answer the questions as follows:
-      - **Flavour**: Grafana Report Emailer
-      - **Version**: 2.1a
-      - **Namespace**: tbutil
-      - **Repository**: No reachable repository
-      - **Timezone**: Etc/GMT (or chose your local one)
+### 2. Download the ZIP file
 
-7. Deploy the POD and supporting elements by running the command:
+Use the link below and copy the file to the /tmp directory of the Turbonomic instance.
+
 ```
-   sh deploy-reportmailer.sh -i
+https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-reportmailer-k8s-2.1b.zip
 ```
 
-   The command may ask you for some information.:
-   - Unlock key (but only if one hasnt already been installed).
-      - Follow the instructions the tool displays about creating and entering this key.
-   - Turbonomic administrator UI credentials.
-      - **User name**: administrator (or your equivalent)
-      - **Password**: the user's password
-   - The interactive `configure` tool will then be launched to allow you to define the reports and data you wish to extract and send. Follow the instructions displayed in the "Help" window.
+NB: If you use "curl" to download the file, you **must** use both the "-L" and "-O" options, like this..
 
-8. Keep the files.
+```
+curl -L -O {URL-GOES-HERE}
+```
 
-   I strongly recommend that you keep the yaml and script files that `yamlmaker` created for you - you will need them if you want to delete the pod later (for example: to update it).
+Place the downloaded file in the /tmp directory of your Turbonomic instance.
+
+**Do NOT jump ahead to unzipping the file yet**, particularly if you are updating an older version.
 
 
-## On other deployment types.
+### 3. SSH into the instance.
+
+- Use PUTTY or your preferred equivalent.
+- Connect to the Turbonomic instance.
+- Size the window to occupy the full screen.
+- Log in as user "turbo".
+
+
+### 4. Delete previous version
+
+If you are updating an earlier version of the pod, you need to delete the original BEFORE unzipping or deploying the new one. Your configuration should NOT be lost in the process.
+
+(This assumes that you kept the files used when you deployed the previous version).
+
+Execute the following commands..
+
+```
+cd
+sh deploy-tbutil-reportmailer.sh -u
+```
+
+If you want to delete the configuration of reports, credentials etc, then replace the lower case "-u" with an uppercase "-U" in the second of those commands (this would be the case when you wish perform a clean installation).
+
+You can skip this "delete" step if the POD is not already installed.
+
+
+### 5. Unzip the downloaded file on the Turnonomic instance.
+
+Run the following commands:
+
+```
+ cd
+ unzip /tmp/tbutil-reportmailer-k8s-2.1b.zip
+```
+
+### 6. Create the "tbutil" Kubernetes namespace.
+
+Run the command:
+
+```
+kubectl create namespace tbutil
+```
+
+If the namespace already exists, you'll see the following error message - You can ignore it.
+
+```
+Error from server (AlreadyExists): namespaces "tbutil" already exists
+```
+
+### 7. Create the required YAML files and installation script.
+
+Run the commands:
+
+```
+chmod +x yamlmaker
+./yamlmaker -P
+```
+
+Answer the questions as follows:
+   - **Flavour**: Grafana Report Emailer
+   - **Version**: 2.1b
+   - **Namespace**: tbutil
+   - **Repository**: No reachable repository
+   - **Timezone**: Etc/GMT (or chose your local one)
+
+### 8. Deploy the POD and supporting elements.
+
+Run the command:
+
+```
+sh deploy-reportmailer.sh -i
+```
+
+The command may ask you for some information.:
+- Unlock key (but only if one hasnt already been installed).
+   - Follow the instructions the tool displays about creating and entering this key.
+- Turbonomic administrator UI credentials.
+   - **User name**: administrator (or your equivalent)
+   - **Password**: the user's password
+
+The interactive `configure` tool will then be launched to allow you to define the initial set of reports and CSV data you wish to extract and send.
+
+Hints for using the configuration editor tool..
+
+- use the information in the lower help window to guide you.
+- you can use the "Contol-X" key on any of the fields in the individual report configuration form to view detailed information about it.
+- when creating or editting a report configuration, consider using the "URL Wizzard" (press Control-U) to help populate some of the fields from the URL which you cut-and-paste from the report viewed in Grafana itself.
+- leaving the time range (or user variables) blank for reports that support them will cause the report's defaults to be used.
+- the configuration is saved to file only when you exit the tool (not when you select "save" on an individual report configuration).
+
+If you need to re-run the configurator tool, start a "bash" session in the pod and run the comand "configure". See the "Shell commands you might find useful" section below for more details.
+
+### 9. Keep the files.
+
+Do not delete the yaml and script files that `yamlmaker` created for you - you will need them if you want to delete the pod later (for example: to update it or delete it when the new reporting features are added to the core product).
+
+
+## Deleting the POD.
+
+If you want to delete the POD but keep the configuration, then run the following commands..
+
+```
+cd
+sh deploy-tbutil-reportmailer.sh -u
+```
+
+If you want to delete the configuration as well, then use a capital "-U" instead of the lower case shown above. This option would be used when removing the entirely when it is no longer required or when a clean install is required.
+
+Note that this approach assumes that you have kept the files created in the installation phase.
+
+
+## Installing on other deployment types.
 
 Refer to the Generic TBUtil pod installation instuctions at [K8S-INSTALL](K8S-INSTALL) but note:
 
@@ -113,8 +214,8 @@ Once you're "inside" the POD, then you can use it's shell commands. Here are som
    - `tbutil save local credentials`
 - Check the credentials and connection with the Turbonomic instance.
    - `tbutil ping -user`
-- Test the email configuration by sending a small sample email to a specified address.
-   - `email-test {address}`
+- Test the email configuration by sending a small sample email to a specified email address.
+   - `email-test {email-address}`
 - Review and change the configuration of reports to extract and send (including recipient emails and timings).
    - `configure`
 - List the defined configuration block names.
@@ -125,10 +226,8 @@ Once you're "inside" the POD, then you can use it's shell commands. Here are som
    - `crontab -l`
 - Manually edit the cron scheduling configuration (note: any edits you make will be undone next time you run `configure`). I dont recommend this unless you are both a "vi" and a "cron" expert
    - `crontab -e`
-- Extract and send all confgured reports immediately.
-   - `send-reports`
-- Extract and send a selected report immediately (using the configuration block name you defined using `configure`).
-   - `send-reports {configuration_block_name}`
+- Extract and send a report immediately (using the configuration block name you defined using `configure`).
+   - `send-reports {report_name}`
 
 ## Internals
 
@@ -141,9 +240,9 @@ Scheduling is provided by the POD's "cron" daemon.
 
 ## Known limitations and issues.
 
-- Chrome's "print to PDF" does not prevent panels spanning page breaks.
 - If a report panel takes more than 10 minutes to fill, then it will be included in the report PDF with no data.
 - If a report is too wide to fit the configured PDF page, it will be truncated (the detail off the right hand edge of the page will be discarded).
-- Panels in the report will "flow" in a PDF in exactly the same way as they do in the UI. Ie: Grafana makes no attempt to move panels onto other rows if they eoverflow the page size.
-- Each PDF and CSV file is sent in a separate email - even if multiple extracts are scheduled to run at the same time and be sent to the same recipients.
+- Panels in most reports will "flow" in a PDF in the same way as they do in the UI. Ie: Grafana does not move panels onto other rows if they overflow the page size.
+- PDF documents are creating using Chrome's "print to pdf" feature which sometimes adds redundant blank pages at the end.
+- Each PDF and CSV file will be sent in a separate email - even if multiple extracts are scheduled to run at the same time and be sent to the same recipients.
 - Use of a small PUTTY (or other ssh) window can cause the interactive tools, yamlmaker and configure, to misbehave. If possible: run PUTTY or equivalent in a full-screen window.

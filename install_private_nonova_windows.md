@@ -11,9 +11,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 1 Aug 2022 |
+| Date | 8 Aug 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil Version | 2.1a |
+| TBUtil Version | 2.1b |
 
 ***Note: In the following instructions, the string "{FLAVOUR}" should be replaced by the relevant flavour name (from the "Name" column of the "Container Flavours" table below).***
 
@@ -79,26 +79,26 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download the `tbutil-{FLAVOUR}-k8s-2.1a.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
+1. Download the `tbutil-{FLAVOUR}-k8s-2.1b.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
 
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1a/tbutil-base-k8s-2.1a.zip) | <span style="color: orange">35e404dd802bf9c40a2f39bb17179826</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1a/tbutil-actionscripts-k8s-2.1a.zip) | <span style="color: orange">c9d6e1784cb50efcac3723f9285b490b</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1a/tbutil-chromedp-k8s-2.1a.zip) | <span style="color: orange">b51c42b8990f99e41cb381e130815662</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1a/tbutil-flexera-k8s-2.1a.zip) | <span style="color: orange">de57b37290e437115feb335a951ad375</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1a/tbutil-adoption-k8s-2.1a.zip) | <span style="color: orange">bbdcacef63f3f6ba3f6c0efa6e0afdde</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1a/tbutil-hotwarm-k8s-2.1a.zip) | <span style="color: orange">390248a769e5488d3bfb63baf929dd0c</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1a/tbutil-full-k8s-2.1a.zip) | <span style="color: orange">d1136bf4594d1db04e9ea4f50b69dcd4</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-base-k8s-2.1b.zip) | <span style="color: orange">87cfd8a77af482f7aa24a2300fb61afe</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-actionscripts-k8s-2.1b.zip) | <span style="color: orange">75a6f5fb5df53097c71f198f4e4fbbe6</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-chromedp-k8s-2.1b.zip) | <span style="color: orange">0cfe1523347be24d6973af6b18379523</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-flexera-k8s-2.1b.zip) | <span style="color: orange">1f74185363762133daa5e654c2ec172f</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-adoption-k8s-2.1b.zip) | <span style="color: orange">ef7af92c448426ae7c09f57dfeb9c269</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-hotwarm-k8s-2.1b.zip) | <span style="color: orange">78c6630d589a9d06a4b4b6b7e1f75e7c</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-full-k8s-2.1b.zip) | <span style="color: orange">5d976c61e2ed489670f70d24e26f26c8</span> |
 
 
 2. Unzip the downloaded file. This will create a container image file, a README and the linux version of the yamlmaker binary in the current directory. (ignore the yamlmaker file - you'll download the windows equivalent shortly)
 
-3. Load the container image `tbutil-{FLAVOUR}-2.1a.tgz` (unzipped from the zip file) into your private container repository.
+3. Load the container image `tbutil-{FLAVOUR}-2.1b.tgz` (unzipped from the zip file) into your private container repository.
 
 
-4. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v2.1a/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
+4. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v2.1b/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
 
 
 
@@ -129,7 +129,7 @@ In order to run the software in the pod, once installed, you will need:
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install (if not the one already selected). |
-     | TBUtil Pod Version | enter "2.1a" or other TbUtil version if needed (you normally dont need to change this). |
+     | TBUtil Pod Version | enter "2.1b" or other TbUtil version if needed (you normally dont need to change this). |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Contaimer image repository  | Press the space bar to select the repository to use.<br>Select **"Private Repository"**. |
      | Timezone    | Press the space bar to select the desired timezone. Note that GMT and UTC timezones are in the "Etc" category (eg: Etc/UTC). |
@@ -168,10 +168,10 @@ In order to run the software in the pod, once installed, you will need:
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti deploy/tbutil-hotwarm -- /bin/bash</b>
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
-> GIT Tag     : 2.1a
-> Commit Hash : 1e5ac4ead703236235e32ee85f38578366e14867
-> Commit Time : 2022-08-01 13:59:06 +0100
-> Build Time  : : 2022-08-01 14:01:55 +0100
+> GIT Tag     : 2.1b
+> Commit Hash : a627eeb1a7332649bf355bba1f92e0e747ecf8f3
+> Commit Time : 2022-08-08 11:12:19 +0100
+> Build Time  : : 2022-08-08 11:15:25 +0100
 > 
 > Unlock key not found
 > **********************************************

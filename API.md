@@ -140,3 +140,5 @@
 * [8.5.4](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.5.4.html)
 * [8.5.5](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.5.5.html)
 * [8.5.6](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.5.6.html)
+* [8.5.7](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.5.7.html)
+* [8.6.0](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/8.6.0.html)

@@ -1,6 +1,6 @@
 # ChromeDP Plugin for TBUtil
 
-*Last updated: 30 Jul 2022*
+*Last updated: 8 Aug 2022*
 
 ---
 
