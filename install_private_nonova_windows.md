@@ -84,13 +84,13 @@ In order to run the software in the pod, once installed, you will need:
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-base-k8s-2.1b.zip) | <span style="color: orange">87cfd8a77af482f7aa24a2300fb61afe</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-actionscripts-k8s-2.1b.zip) | <span style="color: orange">75a6f5fb5df53097c71f198f4e4fbbe6</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-chromedp-k8s-2.1b.zip) | <span style="color: orange">0cfe1523347be24d6973af6b18379523</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-flexera-k8s-2.1b.zip) | <span style="color: orange">1f74185363762133daa5e654c2ec172f</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-adoption-k8s-2.1b.zip) | <span style="color: orange">ef7af92c448426ae7c09f57dfeb9c269</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-hotwarm-k8s-2.1b.zip) | <span style="color: orange">78c6630d589a9d06a4b4b6b7e1f75e7c</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-full-k8s-2.1b.zip) | <span style="color: orange">5d976c61e2ed489670f70d24e26f26c8</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-base-k8s-2.1b.zip) | <span style="color: orange">62cd060904a5c2d20f5a8e13bb149086</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-actionscripts-k8s-2.1b.zip) | <span style="color: orange">4e2512b1f96839e10f75571e819f92d0</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-chromedp-k8s-2.1b.zip) | <span style="color: orange">b5edd65370edc5be81bd315cf7155a67</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-flexera-k8s-2.1b.zip) | <span style="color: orange">d67dd2ad1eef69aeb92ca41af84cb181</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-adoption-k8s-2.1b.zip) | <span style="color: orange">8635ddbe32bdc28f5aa9ed407eee9e44</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-hotwarm-k8s-2.1b.zip) | <span style="color: orange">24179213a6c56a28cd5be4d61193f662</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-full-k8s-2.1b.zip) | <span style="color: orange">b24535ee25c9e0e22f660e6dbd3b81c7</span> |
 
 
 2. Unzip the downloaded file. This will create a container image file, a README and the linux version of the yamlmaker binary in the current directory. (ignore the yamlmaker file - you'll download the windows equivalent shortly)
@@ -169,9 +169,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic 2018,2019,2020,2021,2022
 > GIT Tag     : 2.1b
-> Commit Hash : a627eeb1a7332649bf355bba1f92e0e747ecf8f3
-> Commit Time : 2022-08-08 11:12:19 +0100
-> Build Time  : : 2022-08-08 11:15:25 +0100
+> Commit Hash : 3f075975880395e002d7f27bbcdc838f4ead840e
+> Commit Time : 2022-08-08 15:49:05 +0100
+> Build Time  : : 2022-08-08 15:51:44 +0100
 > 
 > Unlock key not found
 > **********************************************
