@@ -11,7 +11,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 8 Aug 2022 |
+| Date | 9 Aug 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil Version | 2.1b |
 
@@ -40,9 +40,10 @@ The following flavours are currently available:
 | ------- | ----------- |
 | base | A basic TBUtil installation with no plugins or other extended features. This forms the basis of all other flavours. |
 | [actionscripts](K8S-ACTIONSCRIPTS) | This adds some skeleton action scripts (and an openssh server) to the base flavour. You can use this as the starting point for building your own real actions script integrations. |
+| [adoption](K8S-ADOPTION) | A TBUtil container with the features needed to generate an Adoption Review document, and others (for use by the Turbonomic field team). |
 | [chromedp](K8S-CHROMEDP) | An experimental TBUtil container with features that allow a headless Chrome browser to be controlled. This can be used to extract PNG images of Turbo UI widgets - etc. This is quite a big pod because it includes the "chromium" browser package. |
 | [flexera](K8S-FLEXERA) | A TButil container with features for extracting VM, Host and Cluster details into CSV files that can be imported into Flexera. |
-| [adoption](K8S-ADOPTION) | A TBUtil container with the features needed to generate an Adoption Review document, and others (for use by the Turbonomic field team). |
+| [reportmailer](K8S-REPORTMAILER)| A TbUtil container with features to extract and mail PDFs of Grafana reports or CSVs extracted from report tables. |
 | [hotwarm](K8S-HOTWARM) | A TBUtil container with features for hot/warm standby backup of the Turbonomic system. |
 | full | All the above the features (except "adoption"), merged into a single container. Note: if you want to use the "chromedp" plugin, then you will need to add the "chromium" package to the pod. It is omitted from the standard pod in order to reduce its size. |
 
@@ -86,10 +87,11 @@ In order to run the software in the pod, once installed, you will need:
    | ------- | -------- | --------- |
    | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-base-k8s-2.1b.zip) | <span style="color: orange">62cd060904a5c2d20f5a8e13bb149086</span> |
    | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-actionscripts-k8s-2.1b.zip) | <span style="color: orange">4e2512b1f96839e10f75571e819f92d0</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-adoption-k8s-2.1b.zip) | <span style="color: orange">8635ddbe32bdc28f5aa9ed407eee9e44</span> |
    | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-chromedp-k8s-2.1b.zip) | <span style="color: orange">b5edd65370edc5be81bd315cf7155a67</span> |
    | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-flexera-k8s-2.1b.zip) | <span style="color: orange">d67dd2ad1eef69aeb92ca41af84cb181</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-adoption-k8s-2.1b.zip) | <span style="color: orange">8635ddbe32bdc28f5aa9ed407eee9e44</span> |
    | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-hotwarm-k8s-2.1b.zip) | <span style="color: orange">24179213a6c56a28cd5be4d61193f662</span> |
+   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-reportmailer-k8s-2.1b.zip) | <span style="color: orange">0535f4100a1ee23a559926507a45d626</span> |
    | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-full-k8s-2.1b.zip) | <span style="color: orange">b24535ee25c9e0e22f660e6dbd3b81c7</span> |
 
 

@@ -1,6 +1,6 @@
 # **TbUtil 2.1b - Wiki Home Page**
 
-Date: Mon  8 Aug 16:33:35 BST 2022
+Date: Wed 10 Aug 09:39:56 BST 2022
 
 Welcome to the TbUtil documentation wiki!
 
@@ -34,11 +34,12 @@ TButil includes an embedded JavaScript engine that can be used to format the out
    * Pod Flavours
       * Base Pod (TbUtil with no additional features or plugins).
       * [Action Script foundation](K8S-ACTIONSCRIPTS).
+      * [Adoption Review](K8S-ADOPTION) - aka "Health Check" - automated documentation creator (for Turbonomic field staff use).
       * [ChromeDP](K8S-CHROMEDP) - take UI screen shots from the command shell.
       * [Flexera Integration](K8S-FLEXERA).
-      * [Adoption Review](K8S-ADOPTION) - aka "Health Check" - automated documentation creator (for Turbonomic field staff use).
       * [Hot-Warm backup](K8S-HOTWARM).
-      * Full Pod (all feature pods combined into one).
+      * [Report Mailer](K8S-REPORTMAILER) - extract PDFs and CSVs from Grafana reports, and mail at configured times.
+      * Full Pod (many feature pods combined into one).
 * TbUtil scripting
    * [A brief introduction](_tbscript-intro)
    * [TbScript's Otto JavaScript interpreter](Otto)

@@ -2,7 +2,7 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 8 Aug 2022 |
+| Date           | 9 Aug 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil version | 2.1b |
 
@@ -224,6 +224,8 @@ Once you're "inside" the POD, then you can use it's shell commands. Here are som
    - `vi $HOME/config.json`
 - Review the scheduling configuration (get a cron listing).
    - `crontab -l`
+- Check the date, time and timezone configured for the POD.
+   - `date`
 - Manually edit the cron scheduling configuration (note: any edits you make will be undone next time you run `configure`). I dont recommend this unless you are both a "vi" and a "cron" expert
    - `crontab -e`
 - Extract and send a report immediately (using the configuration block name you defined using `configure`).
