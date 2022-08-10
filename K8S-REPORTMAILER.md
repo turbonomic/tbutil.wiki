@@ -2,7 +2,7 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 9 Aug 2022 |
+| Date           | 10 Aug 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil version | 2.1b |
 
@@ -138,8 +138,8 @@ sh deploy-reportmailer.sh -i
 The command may ask you for some information.:
 - Unlock key (but only if one hasnt already been installed).
    - Follow the instructions the tool displays about creating and entering this key.
-- Turbonomic administrator UI credentials.
-   - **User name**: administrator (or your equivalent)
+- Turbonomic user credentials (used to access the UI and reports).
+   - **User name**: administrator (or other user with administrator or advisor rights)
    - **Password**: the user's password
 
 The interactive `configure` tool will then be launched to allow you to define the initial set of reports and CSV data you wish to extract and send.

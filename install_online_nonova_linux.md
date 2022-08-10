@@ -11,7 +11,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 9 Aug 2022 |
+| Date | 10 Aug 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil Version | 2.1b |
 
@@ -153,7 +153,7 @@ In order to run the software in the pod, once installed, you will need:
 > GIT Tag     : 2.1b
 > Commit Hash : 3f075975880395e002d7f27bbcdc838f4ead840e
 > Commit Time : 2022-08-08 15:49:05 +0100
-> Build Time  : : 2022-08-08 15:51:44 +0100
+> Build Time  : : 2022-08-09 19:23:23 +0100
 > 
 > Unlock key not found
 > **********************************************
