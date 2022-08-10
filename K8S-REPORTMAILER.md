@@ -132,7 +132,7 @@ Answer the questions as follows:
 Run the command:
 
 ```
-sh deploy-reportmailer.sh -i
+sh deploy-tbutil-reportmailer.sh -i
 ```
 
 The command may ask you for some information.:
@@ -179,7 +179,7 @@ Refer to the Generic TBUtil pod installation instuctions at [K8S-INSTALL](K8S-IN
 
 - Use the flavour name "reportmailer".
 - You **must** use the option "-P" when running `yamlmaker`.
-- The steps for installing the unlock key and defining credentials are started for you automatically when you run the "deploy-reportmailer.sh" script, and they dont need to be re-run.
+- The steps for installing the unlock key and defining credentials are started for you automatically when you run the "deploy-tbutil-reportmailer.sh" script, and they dont need to be re-run.
 
 
 ## Shell commands you might find useful.
@@ -226,6 +226,8 @@ Once you're "inside" the POD, then you can use it's shell commands. Here are som
    - `crontab -l`
 - Check the date, time and timezone configured for the POD.
    - `date`
+- View the time zone in the format you entered it when using `yamlmaker`.
+   - `echo $TZ`
 - Manually edit the cron scheduling configuration (note: any edits you make will be undone next time you run `configure`). I dont recommend this unless you are both a "vi" and a "cron" expert
    - `crontab -e`
 - Extract and send a report immediately (using the configuration block name you defined using `configure`).
