@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 10 Aug 2022 |
+| Date           | 11 Aug 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.1b |
+| TBUtil version | 2.1c |
 
 This page describes how to install and configure the TBUtil ReportMailer Pod
 
@@ -48,12 +48,13 @@ Use the Turbo UI (if not already done).
 Use the link below and copy the file to the /tmp directory of the Turbonomic instance.
 
 ```
-https://github.com/turbonomic/tbutil/releases/download/v2.1b/tbutil-reportmailer-k8s-2.1b.zip
+https://github.com/turbonomic/tbutil/releases/download/v2.1c/tbutil-reportmailer-k8s-2.1c.zip
 ```
 
-NB: If you use "curl" to download the file, you **must** use both the "-L" and "-O" options, like this..
+NB: If you use "curl" to download the file then you should first "cd" to "/tmp". Then you **must** use both the "-L" and "-O" options, like this..
 
 ```
+cd /tmp
 curl -L -O {URL-GOES-HERE}
 ```
 
@@ -94,7 +95,7 @@ Run the following commands:
 
 ```
  cd
- unzip /tmp/tbutil-reportmailer-k8s-2.1b.zip
+ unzip /tmp/tbutil-reportmailer-k8s-2.1c.zip
 ```
 
 ### 6. Create the "tbutil" Kubernetes namespace.
@@ -122,7 +123,7 @@ chmod +x yamlmaker
 
 Answer the questions as follows:
    - **Flavour**: Grafana Report Emailer
-   - **Version**: 2.1b
+   - **Version**: 2.1c
    - **Namespace**: tbutil
    - **Repository**: No reachable repository
    - **Timezone**: Etc/GMT (or chose your local one)

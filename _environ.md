@@ -49,6 +49,14 @@ setenv("TURBO_JS_DEBUG", "on");
 
 The name of the tbutil or tbscript binary being executed.
 
+### CONSUL_SERVICE_HOST
+
+The host name or IP address at which the consul service can be accessed (no default value).
+
+### CONSUL_SERVICE_PORT
+
+The port number at which the consul service can be accessed (no default value).
+
 ### DEBUG
 
 Set this env var to any non-blank value to turn REST API tracing on.
@@ -138,6 +146,10 @@ The length of time for which cached transactions are valid (specified in the gol
 A duration string is a possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". 
 
 ### TURBO_COLOR_xxxx
+
+### TURBO_CONSUL_KV_ROOT
+
+Thr consul URL root at which the tbutil records are located.
 
 ### TURBO_COMMIT (read-only)
 
