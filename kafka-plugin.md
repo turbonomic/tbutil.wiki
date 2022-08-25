@@ -1,6 +1,6 @@
 # Kafka plugin for TBUtil
 
-*Last updated: 16 Feb 2022*
+*Last updated: 22 Aug 2022*
 
 ---
 

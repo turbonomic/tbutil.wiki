@@ -1,6 +1,6 @@
 # SMTP Plugin for TBUtil
 
-*Last updated: 15 Nov 2021*
+*Last updated: 22 Aug 2022*
 
 ---
 

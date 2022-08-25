@@ -1,6 +1,6 @@
 # PDF Plugin for TBUtil
 
-*Last updated: 16 Sep 2021*
+*Last updated: 22 Aug 2022*
 
 ---
 

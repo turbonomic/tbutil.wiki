@@ -1,6 +1,6 @@
 # MySQL Plugin for TBUtil
 
-*Last updated: 3 Aug 2021*
+*Last updated: 22 Aug 2022*
 
 ---
 
@@ -247,5 +247,3 @@ When an SSH certificate is used to authenticate remote access, the following req
 * the private key MUST exist in the file named in the credential store (default=$HOME/.ssh/id_rsa) on the system on which the script is being run.
 * the corresponding public key must be installed on the target instance system. This is usally done with the "ssh-copy-id" utility, locally.
 * The flag "AllowTcpForwarding" must be set to "true" in the sshd_config file on the target instance.
-
-

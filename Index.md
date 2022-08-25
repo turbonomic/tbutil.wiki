@@ -8,7 +8,7 @@
 | credentials | "[[save credentials`|save-credentials]], [[`downgrade credentials`|downgrade-credentials]], [[`upgrade credentials|upgrade-credentials]]" |
 | dashboards | "[[delete dashboard`|delete-dashboard]], [[`export dashboard`|export-dashboard]], [[`import dashboard`|import-dashboard]], [[`list dashboards|list-dashboards]]" |
 | groups | "[[create static group`|create-static-group]], [[`delete group`|delete-group]], [[`export group`|export-group]], [[`import group`|import-group]], [[`list groups`|list-groups]], [[`list group members`|list-group-members]], [[`list related groups|list-related-groups]]" |
-| help | "[[help`|help]], [[`get swagger`|get-swagger]], [[`opensource licenses`|opensource-licenses]], [[`what|what]]" |
+| help | "[[help`|help]], [[`get swagger`|get-swagger]], [[`what|what]]" |
 | markets | "[[delete market`|delete-market]], [[`list markets`|list-markets]], [[`print market|print-market]]" |
 | license | "[[delete license`|delete-license]], [[`import license`|import-license]], [[`list licenses`|list-licenses]], [[`print license|print-license]]" |
 | notifications | "[[list notifications|list-notifications]]" |

@@ -1,4 +1,4 @@
-## TbUtil 2.1c Sub-Commands
+## TbUtil 3.0a Sub-Commands
 
 # General Info
 
@@ -10,7 +10,9 @@
 # Built-in Sub-Commands
 
 * [[accept action, reject action|accept-action]]
+* [[ArangoDB plugin for TBUtil|arangodb-plugin]]
 * [[TbUtil GIT Log (source code change history)|changelog]]
+* [[ChromeDP Plugin for TBUtil|chromedp-plugin]]
 * [[cluster headroom|cluster-headroom]]
 * [[create local user|create-local-user]]
 * [[create static group|create-static-group]]
@@ -28,6 +30,7 @@
 * [[delete user|delete-user]]
 * [[delete|delete]]
 * [[downgrade credentials|downgrade-credentials]]
+* [[EXCEL plugin for TBUtil|excel-plugin]]
 * [[export ad config|export-ad-config]]
 * [[export ad group, export ad groups|export-ad-group]]
 * [[export dashboard, export dashboards|export-dashboard]]
@@ -45,6 +48,7 @@
 * [[get swagger|get-swagger]]
 * [[get|get]]
 * [[help|help]]
+* [[Image plugin for TbUtil|img-plugin]]
 * [[import ad group, import ad groups|import-ad-group]]
 * [[import dashboard, import dashboards|import-dashboard]]
 * [[import group, import groups|import-group]]
@@ -58,6 +62,8 @@
 * [[import target, import targets|import-target]]
 * [[import template, import templates|import-template]]
 * [[import user, import users|import-user]]
+* [[Kubernetes Plugin for TBUtil|k8s-plugin]]
+* [[Kafka plugin for TBUtil|kafka-plugin]]
 * [[lint|lint]]
 * [[list accepted actions|list-accepted-actions]]
 * [[list actions|list-actions]]
@@ -89,8 +95,10 @@
 * [[list users|list-users]]
 * [[list vms|list-vms]]
 * [[list wasted storage|list-wasted-storage]]
-* [[opensource licenses|opensource-licenses]]
+* [[MongoDB plugin for TbUtil|mongodb-plugin]]
+* [[MySQL Plugin for TBUtil|mysql-plugin]]
 * [[parse template|parse-template]]
+* [[PDF Plugin for TBUtil|pdf-plugin]]
 * [[ping|ping]]
 * [[post|post]]
 * [[print action|print-action]]
@@ -111,10 +119,16 @@
 * [[set default policy value|set-default-policy-value]]
 * [[set logging level|set-logging-level]]
 * [[shell|shell]]
+* [[SMTP Plugin for TBUtil|smtp-plugin]]
 * [[sql|sql]]
+* [[SqLite3 Plugin for TBUtil|sqlite3-plugin]]
 * [[stats|stats]]
+* [[SYS Plugin for TBUtil|sys-plugin]]
 * [[upgrade credentials|upgrade-credentials]]
 * [[rediscover target, validate target|validate-target]]
+* [[vCenter plugin for TBUtil|vcenter-plugin]]
 * [[version|version]]
 * [[wasted storage|wasted-storage]]
 * [[what|what]]
+* [[XML Plugin for TBUtil|xml-plugin]]
+* [[TBUtil {{ gitTag }} - yamlmaker|yamlmaker]]

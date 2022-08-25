@@ -1,6 +1,6 @@
-# **TbUtil 2.1c - Wiki Home Page**
+# **TbUtil 3.0a - Wiki Home Page**
 
-Date: Thu 11 Aug 11:54:43 BST 2022
+Date: Thu 25 Aug 15:53:48 BST 2022
 
 Welcome to the TbUtil documentation wiki!
 
@@ -50,20 +50,6 @@ TButil includes an embedded JavaScript engine that can be used to format the out
    * [REST API error handling](_api-error-handling)
    * Plug-Ins that provide access to third party APIs or file types for TbUtil scripts.
       * [Introduction to creating new TbUtil Plugins](PLUGINS)
-      * [API V1 plugin](apiv1-plugin)
-      * [ArangoDB plugin](arangodb-plugin)
-      * [ChromeDP Plugin](chromedp-plugin)
-      * [EXCEL plugin](excel-plugin)
-      * [Image plugin for TbUtil](img-plugin)
-      * [Kafka plugin](kafka-plugin)
-      * [MongoDB plugin for TbUtil](mongodb-plugin)
-      * [MySQL Plugin](mysql-plugin)
-      * [PDF Plugin](pdf-plugin)
-      * [SMTP Plugin](smtp-plugin)
-      * [SqLite3 Plugin](sqlite3-plugin)
-      * [SYS Plugin](sys-plugin)
-      * [vCenter plugin](vcenter-plugin)
-      * [XML Plugin](xml-plugin)
 * Tutorials
   * [Configuration export and import](_export-import)
 

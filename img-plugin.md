@@ -1,10 +1,10 @@
 # Image plugin for TbUtil
 
-*Last updated: 7 Jul 2022*
+*Last updated: 22 Aug 2022*
 
 ---
 
-This is NOT a generic image handling plugin, but provides a number of specific features for use by the "adoption review" tool.
+This is NOT a generic image handling plugin, but provides a number of specific features for use by the "healthcheck" tool.
 
 It ONLY handles PNG files.
 

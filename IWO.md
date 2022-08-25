@@ -1,6 +1,6 @@
-# TBUtil 2.1c IWO Instance Credentials
+# TBUtil 3.0a IWO Instance Credentials
 
-*Last updated: 12 Sep 2021*
+*Last updated: 22 Aug 2022*
 
 Refer to section 1 of [QUICK-INSTALL](QUICK-INSTALL) for information on installing `tbutil`. Once complete, you can then configure the credentials for your IWO instance following the notes below.
 

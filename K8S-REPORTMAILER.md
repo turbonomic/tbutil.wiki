@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 11 Aug 2022 |
+| Date           | 25 Aug 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 2.1c |
+| TBUtil version | 3.0a |
 
 This page describes how to install and configure the TBUtil ReportMailer Pod
 
@@ -48,7 +48,7 @@ Use the Turbo UI (if not already done).
 Use the link below and copy the file to the /tmp directory of the Turbonomic instance.
 
 ```
-https://github.com/turbonomic/tbutil/releases/download/v2.1c/tbutil-reportmailer-k8s-2.1c.zip
+https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-reportmailer-k8s-3.0a.zip
 ```
 
 NB: If you use "curl" to download the file then you should first "cd" to "/tmp". Then you **must** use both the "-L" and "-O" options, like this..
@@ -63,12 +63,18 @@ Place the downloaded file in the /tmp directory of your Turbonomic instance.
 **Do NOT jump ahead to unzipping the file yet**, particularly if you are updating an older version.
 
 
-### 3. SSH into the instance.
+### 3. SSH-Login to the instance as user "turbo".
 
 - Use PUTTY or your preferred equivalent.
 - Connect to the Turbonomic instance.
 - Size the window to occupy the full screen.
-- Log in as user "turbo".
+- Log in to the Turbonomic system as user "turbo".
+- Note: If your system does not permit logging in as "turbo" directly, then log in using a permitted account and then switch to "turbo" using the command..
+    - `sudo su -l turbo`
+
+1. Ensure that your working directory is set to the user's home.
+    - `cd`
+
 
 
 ### 4. Delete previous version
@@ -95,7 +101,7 @@ Run the following commands:
 
 ```
  cd
- unzip /tmp/tbutil-reportmailer-k8s-2.1c.zip
+ unzip /tmp/tbutil-reportmailer-k8s-3.0a.zip
 ```
 
 ### 6. Create the "tbutil" Kubernetes namespace.
@@ -118,12 +124,12 @@ Run the commands:
 
 ```
 chmod +x yamlmaker
-./yamlmaker -P
+./yamlmaker
 ```
 
 Answer the questions as follows:
    - **Flavour**: Grafana Report Emailer
-   - **Version**: 2.1c
+   - **Version**: 3.0a
    - **Namespace**: tbutil
    - **Repository**: No reachable repository
    - **Timezone**: Etc/GMT (or chose your local one)
@@ -179,7 +185,6 @@ Note that this approach assumes that you have kept the files created in the inst
 Refer to the Generic TBUtil pod installation instuctions at [K8S-INSTALL](K8S-INSTALL) but note:
 
 - Use the flavour name "reportmailer".
-- You **must** use the option "-P" when running `yamlmaker`.
 - The steps for installing the unlock key and defining credentials are started for you automatically when you run the "deploy-tbutil-reportmailer.sh" script, and they dont need to be re-run.
 
 
