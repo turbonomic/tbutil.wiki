@@ -74,14 +74,14 @@ In order to run the software in the pod, once installed, you will need:
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-base-k8s-3.0a.zip) | <span style="color: orange">??????????</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-actionscripts-k8s-3.0a.zip) | <span style="color: orange">??????????</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-adoption-k8s-3.0a.zip) | <span style="color: orange">??????????</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-chromedp-k8s-3.0a.zip) | <span style="color: orange">??????????</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-flexera-k8s-3.0a.zip) | <span style="color: orange">??????????</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-hotwarm-k8s-3.0a.zip) | <span style="color: orange">??????????</span> |
-   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-reportmailer-k8s-3.0a.zip) | <span style="color: orange">??????????</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-full-k8s-3.0a.zip) | <span style="color: orange">??????????</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-base-k8s-3.0a.zip) | <span style="color: orange">807b2fde8334448664ebb7157b3561f6</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-actionscripts-k8s-3.0a.zip) | <span style="color: orange">5433ab8d6dca9e260c7abed6d775e200</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-adoption-k8s-3.0a.zip) | <span style="color: orange">121616101ff63a698c9b5e7f103c97bb</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-chromedp-k8s-3.0a.zip) | <span style="color: orange">27d249b38eda2a3a51659d13f28442ea</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-flexera-k8s-3.0a.zip) | <span style="color: orange">da5033369d9fde318777fdac030dc455</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-hotwarm-k8s-3.0a.zip) | <span style="color: orange">8b27a520e9dd153a40cf328347d1ef0c</span> |
+   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-reportmailer-k8s-3.0a.zip) | <span style="color: orange">3a258164b1d0acdb445b9e383357f037</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-full-k8s-3.0a.zip) | <span style="color: orange">071e609ec3efaab7dced0168dbf72648</span> |
 
 
 2. Copy the downloaded zip file from there into the `/tmp` directory on the Turbonomic OVA system using WinSCP (on Windows), scp or sftp (on Linux or MAC) or your preferred equivalent.

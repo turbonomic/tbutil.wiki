@@ -2,12 +2,15 @@
 
 In the following notes, the string "{FLAVOUR}" should be replaced by the flavour name of the TBUtil pod being considered. Valid names currently include:
 
+- actionscripts
+- adoption
+- arango
 - base
 - chromedp
-- hotwarm
-- actionscripts
 - flexera
 - full
+- hotwarm
+- reportmailer
 
 
 ## Unlocking TBUtil
@@ -51,13 +54,16 @@ The container uses a K8S PVC (persistent volume claim) to ensure that the files 
 
 The following ports are exposed as K8S "node ports"..
 
-| Internal Port | POD Flavour | Exposed Port |
-| ------------- | ----------- | ------------ |
-| 22            | flexera     | 31122        |
-| 22            | full        | 31222        |
-| 80            | full        | 31280        |
+| POD Flavour   | Service  | Port | Exposed port |
+| ------------- | -------- | ---- | -------------|
+| adoption      | http     | 8002 | 31313        |
+| arango        | arangodb | 8529 | 32528        |
+| flexera       | ssh      | 22   | 31122        |
+| full          | http     | 80   | 31280        |
+| full          | ssh      | 22   | 31222        |
+| hotwarm       | ssh      | 22   | 31322        |
 
-Port 22 is exposed on different ports for different flavours so that the two flavours can co-exist in the same K8S cluster.
+POD port 22 is exposed on different ports for different flavours so that the two flavours can co-exist in the same K8S cluster.
 
 
 ## K8S API Access

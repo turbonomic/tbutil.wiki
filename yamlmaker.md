@@ -1,6 +1,6 @@
 # TBUtil 3.0a - yamlmaker
 
-*Last updated: 22 Aug 2022*
+*Last updated: 25 Aug 2022*
 
 The "yamlmaker" tool creates the yaml files needed to deploy one of the TbUtil K8S pods, along with a shell script to apply them and make any other changes required.
 
@@ -21,12 +21,12 @@ Where:
 | -a     | Ask all possible questions (even about things that are normally gleaned from the cluster automatically). |
 | -n     | Dont display the UI but use values gleaned by interrogating the Kubernetes cluster and optionally overridden using environment vars. |
 | -N     | Dont display the UI but use only the default answers to all questions (dont interrogate the Kubernetes cluster). Optionally override some values using environment vars. |
+| -P     | Allow the user to sepect pre-release / developer use cases (see "FLAVOUR" section, below). |
 | -k {prog} | The name (or path) of the program to use in place of kubectl (eg: 'oc'). The command must understand some base kubectl subcommands. If a login is needed to access your cluser, then you should do that BEFORE running yamlmaker. |
 | -e {n=v} | Set environment variable 'n' to value 'v' |
 | -p {name} | Specify the pod name to use in place of the auto-generated one. |
 
 (Note: -a, -n and -N cannot be used together)
-
 
 ## Environment variables
 
@@ -37,14 +37,19 @@ Note: environment variables are not used if you dont specify "-n" or "-N".
 
 ### FLAVOUR
 
-| Value | Description |
-| ----- | ----------- |
-| actionscripts | Action Scripts |
-| adoption | Adoption Review |
-| base | Base (mimimal) |
-| chromedp | Chrome DP |
-| full | Full (all features in one) |
-| hotwarm | Hot/Warm Backup |
+| Value | Description | Dev Pod? |
+| ----- | ----------- | -------- |
+| actionscripts | Action Scripts | Y |
+| arango | Experimental ArangoDB export | Y |
+| adoption | Adoption Review | - |
+| base | Base (mimimal) | Y |
+| chromedp | Chrome DP | Y |
+| flexera | Flexera integration (deprecated) | Y |
+| full | Full (all features in one) | Y |
+| hotwarm | Hot/Warm Backup | - |
+| reportmailer | Extract and mail PDF reports and CSV tables from Turbo's embedded reporting system. | - |
+
+The flavours marked as "Dev Pod" are normally hidden from the yamlmaker user interface. You need to specified the option "-P" to allow them to be selected.
 
 
 ### NAMESPACE

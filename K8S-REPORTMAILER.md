@@ -72,9 +72,8 @@ Place the downloaded file in the /tmp directory of your Turbonomic instance.
 - Note: If your system does not permit logging in as "turbo" directly, then log in using a permitted account and then switch to "turbo" using the command..
     - `sudo su -l turbo`
 
-1. Ensure that your working directory is set to the user's home.
+- Ensure that your working directory is set to the user's home.
     - `cd`
-
 
 
 ### 4. Delete previous version
@@ -104,6 +103,7 @@ Run the following commands:
  unzip /tmp/tbutil-reportmailer-k8s-3.0a.zip
 ```
 
+
 ### 6. Create the "tbutil" Kubernetes namespace.
 
 Run the command:
@@ -117,6 +117,7 @@ If the namespace already exists, you'll see the following error message - You ca
 ```
 Error from server (AlreadyExists): namespaces "tbutil" already exists
 ```
+
 
 ### 7. Create the required YAML files and installation script.
 
@@ -133,6 +134,7 @@ Answer the questions as follows:
    - **Namespace**: tbutil
    - **Repository**: No reachable repository
    - **Timezone**: Etc/GMT (or chose your local one)
+
 
 ### 8. Deploy the POD and supporting elements.
 
@@ -160,6 +162,7 @@ Hints for using the configuration editor tool..
 - the configuration is saved to file only when you exit the tool (not when you select "save" on an individual report configuration).
 
 If you need to re-run the configurator tool, start a "bash" session in the pod and run the comand "configure". See the "Shell commands you might find useful" section below for more details.
+
 
 ### 9. Keep the files.
 
