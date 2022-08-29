@@ -1,6 +1,6 @@
-# TBUtil 3.0a - yamlmaker
+# TBUtil 3.0b - yamlmaker
 
-*Last updated: 25 Aug 2022*
+*Last updated: 26 Aug 2022*
 
 The "yamlmaker" tool creates the yaml files needed to deploy one of the TbUtil K8S pods, along with a shell script to apply them and make any other changes required.
 
@@ -21,7 +21,7 @@ Where:
 | -a     | Ask all possible questions (even about things that are normally gleaned from the cluster automatically). |
 | -n     | Dont display the UI but use values gleaned by interrogating the Kubernetes cluster and optionally overridden using environment vars. |
 | -N     | Dont display the UI but use only the default answers to all questions (dont interrogate the Kubernetes cluster). Optionally override some values using environment vars. |
-| -P     | Allow the user to sepect pre-release / developer use cases (see "FLAVOUR" section, below). |
+| -P     | Allow the user to select pre-release / developer use cases (see the "FLAVOUR" section, below). |
 | -k {prog} | The name (or path) of the program to use in place of kubectl (eg: 'oc'). The command must understand some base kubectl subcommands. If a login is needed to access your cluser, then you should do that BEFORE running yamlmaker. |
 | -e {n=v} | Set environment variable 'n' to value 'v' |
 | -p {name} | Specify the pod name to use in place of the auto-generated one. |
@@ -37,8 +37,8 @@ Note: environment variables are not used if you dont specify "-n" or "-N".
 
 ### FLAVOUR
 
-| Value | Description | Dev Pod? |
-| ----- | ----------- | -------- |
+| Value | Description | Developer Pod? |
+| ----- | ----------- | -------------- |
 | actionscripts | Action Scripts | Y |
 | arango | Experimental ArangoDB export | Y |
 | adoption | Adoption Review | - |
@@ -86,4 +86,4 @@ Valid examples:
 
 The version of tbutil being deployed.
 
-If uses a combination of numbers and letters, like this: "3.0a".
+If uses a combination of numbers and letters, like this: "3.0b".

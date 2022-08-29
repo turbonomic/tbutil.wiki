@@ -2,7 +2,7 @@
 
 # Installing TbUtil PODs
 
-- **On multi-node Kubernetese cluster deployments**
+- **On multi-node Kubernetes cluster deployments**
 - **Using the Windows command line**
 - **Using the public docker hub**
 
@@ -11,7 +11,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 25 Aug 2022 |
+| Date | 29 Aug 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil Version | <no value> |
 
@@ -21,7 +21,7 @@ TBUtil is a command-line utility for accessing various features of Turbonomic/CW
 
 TBUtil is available as a download for installation into Linux, Windows or MAC (Darwin) 64 bit platforms or as a set of pre-defined docker containers for installation into the "turbonomic" Kubernetes namespace.
 
-This document describes how to install the pre-defined container pods into multi-node Kubernetese cluster deployments of Turbonomic using the Windows command line
+This document describes how to install the pre-defined container pods into multi-node Kubernetes cluster deployments of Turbonomic using the Windows command line
  and the public docker hub
 .
 
@@ -54,7 +54,7 @@ The following flavours are currently available:
 In order to install a TbUtil pod you will need:
 
 
-- the current version of the [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0a/yamlmaker.exe) tool.
+- the current version of the [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0b/yamlmaker.exe) tool.
 
 
 In order to run the software in the pod, once installed, you will need:
@@ -89,7 +89,7 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0a/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
+1. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0b/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
 
 
 
@@ -148,9 +148,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic {2018..2022}
 > GIT Tag     : <no value>
-> Commit Hash : 7d20c9b1c5881945a8f29c318c87f0455d6b9a55
-> Commit Time : 2022-08-25 11:37:26 +0100
-> Build Time  : : 2022-08-25 14:25:40 +0100
+> Commit Hash : 9719d9b76074be32bd38764911fd98b84bddd40d
+> Commit Time : 2022-08-29 11:46:14 +0100
+> Build Time  : : 2022-08-29 11:47:19 +0100
 > 
 > Unlock key not found
 > **********************************************

@@ -2,7 +2,7 @@
 
 # Installing TbUtil PODs
 
-- **On multi-node Kubernetese cluster deployments**
+- **On multi-node Kubernetes cluster deployments**
 - **Using the Windows command line**
 - **Using a private container repository**
 
@@ -11,7 +11,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 25 Aug 2022 |
+| Date | 29 Aug 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil Version | <no value> |
 
@@ -21,7 +21,7 @@ TBUtil is a command-line utility for accessing various features of Turbonomic/CW
 
 TBUtil is available as a download for installation into Linux, Windows or MAC (Darwin) 64 bit platforms or as a set of pre-defined docker containers for installation into the "turbonomic" Kubernetes namespace.
 
-This document describes how to install the pre-defined container pods into multi-node Kubernetese cluster deployments of Turbonomic using the Windows command line
+This document describes how to install the pre-defined container pods into multi-node Kubernetes cluster deployments of Turbonomic using the Windows command line
  and a private container repository
 .
 
@@ -85,14 +85,14 @@ In order to run the software in the pod, once installed, you will need:
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-base-k8s-3.0a.zip) | <span style="color: orange">807b2fde8334448664ebb7157b3561f6</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-actionscripts-k8s-3.0a.zip) | <span style="color: orange">5433ab8d6dca9e260c7abed6d775e200</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-adoption-k8s-3.0a.zip) | <span style="color: orange">121616101ff63a698c9b5e7f103c97bb</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-chromedp-k8s-3.0a.zip) | <span style="color: orange">27d249b38eda2a3a51659d13f28442ea</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-flexera-k8s-3.0a.zip) | <span style="color: orange">da5033369d9fde318777fdac030dc455</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-hotwarm-k8s-3.0a.zip) | <span style="color: orange">8b27a520e9dd153a40cf328347d1ef0c</span> |
-   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-reportmailer-k8s-3.0a.zip) | <span style="color: orange">3a258164b1d0acdb445b9e383357f037</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0a/tbutil-full-k8s-3.0a.zip) | <span style="color: orange">071e609ec3efaab7dced0168dbf72648</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-base-k8s-3.0b.zip) | <span style="color: orange">c69657bc7b8fe3c0be88912eb34ac341</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-actionscripts-k8s-3.0b.zip) | <span style="color: orange">c7f5c899624df49793da324323a1b402</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-adoption-k8s-3.0b.zip) | <span style="color: orange">26ddfbaa90defb8bd5501526b90bd024</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-chromedp-k8s-3.0b.zip) | <span style="color: orange">eba40868b4dc0b7c3e2b63283a6822e9</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-flexera-k8s-3.0b.zip) | <span style="color: orange">a5f7f2a89ff9074d92a8d7d7ab342aff</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-hotwarm-k8s-3.0b.zip) | <span style="color: orange">687ee46c5551aac53043ef09ce958798</span> |
+   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-reportmailer-k8s-3.0b.zip) | <span style="color: orange">9672e028a66e3f7542be60466a8b2ffe</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-full-k8s-3.0b.zip) | <span style="color: orange">d2f81ef5bc2bcf97857c809f2c785b17</span> |
 
 
 2. Unzip the downloaded file. This will create a container image file, a README and the linux version of the yamlmaker binary in the current directory. (ignore the yamlmaker file - you'll download the windows equivalent shortly)
@@ -100,7 +100,7 @@ In order to run the software in the pod, once installed, you will need:
 3. Load the container image `tbutil-{FLAVOUR}-<no value>.tgz` (unzipped from the zip file) into your private container repository.
 
 
-4. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0a/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
+4. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0b/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
 
 
 
@@ -171,9 +171,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic {2018..2022}
 > GIT Tag     : <no value>
-> Commit Hash : 7d20c9b1c5881945a8f29c318c87f0455d6b9a55
-> Commit Time : 2022-08-25 11:37:26 +0100
-> Build Time  : : 2022-08-25 14:25:40 +0100
+> Commit Hash : 9719d9b76074be32bd38764911fd98b84bddd40d
+> Commit Time : 2022-08-29 11:46:14 +0100
+> Build Time  : : 2022-08-29 11:47:19 +0100
 > 
 > Unlock key not found
 > **********************************************
