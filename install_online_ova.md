@@ -10,7 +10,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 29 Aug 2022 |
+| Date | 31 Aug 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil Version | <no value> |
 
@@ -53,7 +53,7 @@ The following flavours are currently available:
 In order to install a TbUtil pod you will need:
 
 
-- the current version of the [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.0b/yamlmaker) tool.
+- the current version of the [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.0c/yamlmaker) tool.
 
 
 In order to run the software in the pod, once installed, you will need:
@@ -74,7 +74,7 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download the [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.0b/yamlmaker) file into the `/opt/turbonomic` directory of the Turbonomic OVA system.
+1. Download the [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.0c/yamlmaker) file into the `/opt/turbonomic` directory of the Turbonomic OVA system.
 
 2. Log in to the Turbonomic system as user "turbo" using SSH (the popular free "putty" app is a good tool for this for windows users). If your system does not permit logging in as "turbo" directly, then log in using the permitted account and the switch to "turbo" using the command..
     - `sudo su -l turbo`
@@ -154,9 +154,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic {2018..2022}
 > GIT Tag     : <no value>
-> Commit Hash : 9719d9b76074be32bd38764911fd98b84bddd40d
-> Commit Time : 2022-08-29 11:46:14 +0100
-> Build Time  : : 2022-08-29 11:47:19 +0100
+> Commit Hash : 96a946955c1d057205f303680af524bb8b3b7abd
+> Commit Time : 2022-08-31 13:06:26 +0100
+> Build Time  : : 2022-08-31 13:09:00 +0100
 > 
 > Unlock key not found
 > **********************************************

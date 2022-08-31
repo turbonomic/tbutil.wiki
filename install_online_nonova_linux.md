@@ -11,7 +11,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 29 Aug 2022 |
+| Date | 31 Aug 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil Version | <no value> |
 
@@ -54,7 +54,7 @@ The following flavours are currently available:
 In order to install a TbUtil pod you will need:
 
 
-- the current version of the [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.0b/yamlmaker) tool.
+- the current version of the [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.0c/yamlmaker) tool.
 
 
 In order to run the software in the pod, once installed, you will need:
@@ -84,7 +84,7 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.0b/yamlmaker) to the Linux system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
+1. Download [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.0c/yamlmaker) to the Linux system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
 
 2. Verify that the file downloaded correctly using the command below. Check that the message "`yamlmaker: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped`" is displayed.
    - `file yamlmaker`
@@ -151,9 +151,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic {2018..2022}
 > GIT Tag     : <no value>
-> Commit Hash : 9719d9b76074be32bd38764911fd98b84bddd40d
-> Commit Time : 2022-08-29 11:46:14 +0100
-> Build Time  : : 2022-08-29 11:47:19 +0100
+> Commit Hash : 96a946955c1d057205f303680af524bb8b3b7abd
+> Commit Time : 2022-08-31 13:06:26 +0100
+> Build Time  : : 2022-08-31 13:09:00 +0100
 > 
 > Unlock key not found
 > **********************************************

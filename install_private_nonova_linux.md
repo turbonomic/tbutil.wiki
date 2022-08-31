@@ -11,7 +11,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 29 Aug 2022 |
+| Date | 31 Aug 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
 | TBUtil Version | <no value> |
 
@@ -85,14 +85,14 @@ In order to run the software in the pod, once installed, you will need:
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-base-k8s-3.0b.zip) | <span style="color: orange">c69657bc7b8fe3c0be88912eb34ac341</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-actionscripts-k8s-3.0b.zip) | <span style="color: orange">c7f5c899624df49793da324323a1b402</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-adoption-k8s-3.0b.zip) | <span style="color: orange">26ddfbaa90defb8bd5501526b90bd024</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-chromedp-k8s-3.0b.zip) | <span style="color: orange">eba40868b4dc0b7c3e2b63283a6822e9</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-flexera-k8s-3.0b.zip) | <span style="color: orange">a5f7f2a89ff9074d92a8d7d7ab342aff</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-hotwarm-k8s-3.0b.zip) | <span style="color: orange">687ee46c5551aac53043ef09ce958798</span> |
-   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-reportmailer-k8s-3.0b.zip) | <span style="color: orange">9672e028a66e3f7542be60466a8b2ffe</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0b/tbutil-full-k8s-3.0b.zip) | <span style="color: orange">d2f81ef5bc2bcf97857c809f2c785b17</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0c/tbutil-base-k8s-3.0c.zip) | <span style="color: orange">9d9de25e48bbbab371b93913a83e8096</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0c/tbutil-actionscripts-k8s-3.0c.zip) | <span style="color: orange">043fdc69ed0d92d7cd7ff8412a65c126</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0c/tbutil-adoption-k8s-3.0c.zip) | <span style="color: orange">a230f8bded96ca25a45c6580247e6831</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0c/tbutil-chromedp-k8s-3.0c.zip) | <span style="color: orange">898541a1431b2944398a2120c65b1e56</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0c/tbutil-flexera-k8s-3.0c.zip) | <span style="color: orange">1a9e923b88ef06620417749e10941ada</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0c/tbutil-hotwarm-k8s-3.0c.zip) | <span style="color: orange">d8c6ea99f9d30c29bb4e0888ab6ba412</span> |
+   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0c/tbutil-reportmailer-k8s-3.0c.zip) | <span style="color: orange">f9a4efa3634a07d4d7ba3c6bf521c46b</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0c/tbutil-full-k8s-3.0c.zip) | <span style="color: orange">614d8558b369a6d3410b86eb85afc5e2</span> |
 
 
 2. Unzip the downloaded file. This will create a container image file, a README and the linux version of the yamlmaker binary in the current directory.
@@ -168,9 +168,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic {2018..2022}
 > GIT Tag     : <no value>
-> Commit Hash : 9719d9b76074be32bd38764911fd98b84bddd40d
-> Commit Time : 2022-08-29 11:46:14 +0100
-> Build Time  : : 2022-08-29 11:47:19 +0100
+> Commit Hash : 96a946955c1d057205f303680af524bb8b3b7abd
+> Commit Time : 2022-08-31 13:06:26 +0100
+> Build Time  : : 2022-08-31 13:09:00 +0100
 > 
 > Unlock key not found
 > **********************************************

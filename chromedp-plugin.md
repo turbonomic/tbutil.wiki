@@ -1,11 +1,13 @@
 # ChromeDP Plugin for TBUtil
 
-*Last updated: 22 Aug 2022*
+*Last updated: 31 Aug 2022*
 
 ---
 
 TbUtil plugin for driving a headless Chrome instance. It exposes a subset of the functions available in the GOLang 
 module "[chromedp](https://github.com/chromedp/chromedp)".
+
+The plugin is designed to support features for driving the Turbonomic UI and extract information from it, but it can be used to control other web applications with care.
 
 This document does not attempt to describe the underlying module itself but details the exposed features and nuances introduced by the plugin. The main differences lie in the fact that the plugin is used in JavaScript scripts whereas the module is written for GOLang.
 
@@ -22,6 +24,9 @@ The `plugin` function is used to load the plugin and return an object reference 
 The `open` method must be the first to be called after loading the plugin, and defines the dimensions of the virtual screen used by the headless chrome instance and (optionally) the credentials to be used. The `width` and `height` must be specified in pixels. If the `client` argument is used it can either be the client handle for an instance or a string starting with "@" (in which case the client described in the tbutil credential store with that key is used). This allows the `sendKeys` function to send the user name or password configured for the client.
 
 The `verbose` method is optional and sets the level of verbosity. If the flag is set to `true` then all plugin methods, URLs visited and console output is printed to the standard error file handle.
+
+If the env variable `CHROMEDP_SHOW_TIMES` is set to true (and `verbose` is true), then action timing information will be output to stderr.
+
 
 ## Selectors
 
@@ -188,7 +193,7 @@ var pageTitle = p.get("head title", "innerHtml");
 
 This is not a standard chromedp method.
 
-Configures the plugin to ignore any warning or error messages written to the chrome console that match the regex 
+This function configures the plugin to ignore any warning or error messages written to the chrome console that match the regex 
 pattern specified. Each call to this function appends to the list of ignored messages unless the pattern argument is 
 omitted (or contains an empty string) in which case the list is wiped.
 
@@ -200,7 +205,7 @@ An element query action that retrieves the Javascript attribute for the first el
 Equivalent to the GOLang "[JavascriptAttribute](https://pkg.go.dev/github.com/chromedp/chromedp#JavascriptAttribute) function.
 
 
-### navigate(url)
+### navigate(url[, logPatternSpec])
 
 Eqivalent to the GOLang method "[Navigate](https://pkg.go.dev/github.com/chromedp/chromedp#Navigate)"
 
@@ -217,6 +222,17 @@ The following additional special `url` strings are handled..
 | @back | equivalent to the "[NavigateBack](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateBack)" function. |
 | @forward | equivalent to the "[NavigateForward](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateForward)" function. |
 | @reload | equivalent to the "[Reload](https://pkg.go.dev/github.com/chromedp/chromedp#Reload)" function. |
+
+If `logPatternSpec` is specified, it provides a set of rules used to inspect the log strings printed by the page to help determine whether the page has finished loading. Each rule consists of a pattern and a flag which are used by the `waitQuiet` method to set it's internal `logCompleted` flag. The following example works for many Turbonomic UI pages..
+
+```javascript
+p.navigate(url, [
+   { pattern: "^INFO: => Event took [0-9.]+ sec for [1-9][0-9]* API requests to complete", flag: true },
+   { pattern: "^REQUEST\\(\\d+\\): [A-Z]+ https://[^/]+/api/v\\d+/", flag: false }
+]);
+```
+
+See `waitComplete` for more details of how the logPatternSpec is used.
 
 
 ### nodeIDs(selector [, options])
@@ -440,4 +456,19 @@ This waits for all the requests to URLs on the navigated-to host to complete (fo
 The function returns true if a quiet state was arrived at within the specified number of seconds. Otherwise it 
 returns false.
 
+It works by:
+- counting the number of http requests made and responses recieved since `navigate` was called.
+- matching log messages against the `logPatternSpec` specified to the `navigate` function (if any) and noting the flag associated with the most recent matched message.
+- monitoring the CPU usage (clock ticks) of the headless chrome browser (linux only) every second.
 
+The page is deemed to be "quiet" when all the follow conditions remain true for 4 seconds.
+- the number of responses received matches the number of requests made.
+- the most recently matched log message has an associated flag of `true`.
+- the number of CPU clock ticks consumed by the chrome browser process in the last second is zero (linux only).
+
+The behaviour can be modified using environment variables:
+
+| Variable name | Description |
+| ------------- | ----------- |
+| CHROMEDP_IGNORE_CLOCK_TICKS | If `true` then the logic does not check the brower's CPU usage. |
+| CHROMEDP_IDLE_COUNT | The number of seconds for which all the above conditions must match (default is 4). |
