@@ -25,9 +25,7 @@ In the above example, the loaded plugin object (`X`) is used to request the plug
 
 ## Tutorial - Hello-World: Writing a simple plugin.
 
-NB #1: The completed "hello" plugin is included in the plugins folder of the turbo-util git repository.
-
-NB #2: These notes have been tested on a linux build environment (if you dont have one, see the notes in the Dockerfile to create a suitable docker build environment).
+NB: The completed "hello" plugin is included in the plugins folder of the turbo-util git repository.
 
 For the purposes of explaining how to develop plugins, we'll start by looking at a very simple "hello world" example. Our intended usage from Tbscript is..
 
@@ -44,10 +42,12 @@ We want the "hello()" function to return the string "Hello " followed by the val
 
 To begin with, you should create the file "hello-plugin.go". The easiest place to create this would be in "plugins" folder of the "tbutil" source directory. The source should have the following components..
 
-* A package name of "main" (but no "main()" function)
-* A definition of the type "Plugin" which must be a struct (it can be empty).
-* A global string constant called "initScript". To begin with, this can be empty
-* A function called "initPlugin" which returns a pointer to type Plugin.
+* A package name of "main".
+* An import statement to bring in the plugins/common module.
+* A definition of the type "Plugin" which must be a struct which extends common.Plugin.
+* A global string constant called "initScript".
+* A global string constant called "VERSION".
+* A "main" function that instantiates a Plugin object and calls common.Main.
 
 And that's all you need to begin with. You should at least be able to compile it.
 
@@ -76,7 +76,7 @@ func main() {
 Create the file "hello-plugin.go" in the "plugin" folder of the turbo-util package, copy the above program fragement into the file and compile on Linux using the command
 
 ```
-go build hello-plugin.go plugin.go
+go build hello-plugin.go
 ```
 
 This should create the file "hello-plugin" in your working directory.
@@ -123,7 +123,7 @@ The "Hello" (with a capital H) function is the one that gets called by the GO RP
 
 The "hello" (lower case H) function is where the actual logic provided by the plugin will be coded. For now it just returns a nil error.
 
-Some internal decoding of the arguments and other preparation is needed before the actual "hello" (lower case h) function can be invoked, and this what the call to `this.call(....)` in `Hello` (capital H) does. For every function we add to a plugin, the exported version (the one with a leading capital letter to its name) should look EXACTLY like the above - the only variation being in it's name, and the name of the function it references in the first argument to `this.call()`.
+Some internal decoding of the arguments and other preparation is needed before the actual "hello" (lower case h) function can be invoked, and this what the call to `this.Call(....)` in `Hello` (capital H) does. For every function we add to a plugin, the exported version (the one with a leading capital letter to its name) should look EXACTLY like the above - the only variation being in it's name, and the name of the function it references in the first argument to `this.Call()`.
 
 So far, this doesnt do anything useful but it should at least be a callable starting point. Lets test that out...
 
@@ -180,7 +180,7 @@ func hello(this interface{}, arg, rtn common.Hash) error {
 }
 ```
 
-(Yes: I know that's sloppy from the point of view of checking for a nil pointer - but more on error handling later).
+(Yes: I know that's sloppy from the point of view of handing a missing or bad type of argument - but more on error handling later).
 
 Compile the updated plugin code and change the test script to read...
 
@@ -202,15 +202,15 @@ Now you should see a different output when you run the test script.
 
 If needed, your function can return an error that can be "caught" in the calling JS code. This is just a matter of getting the plugin function to return a non-nil GO "error" value.
 
-So: Update your "hello" function to check that "name" has really been passed and is not nil by changing it as below (and yes: I know this does not capture all possible error cases, but it serves to show the mechanism)...
+So: Update your "hello" function to check that "name" has really been passed and it is the right type by changing it as below...
 
 
 ```go
 func hello(this interface{}, arg, rtn common.Hash) error {
-	if arg["name"] == nil {
-		return fmt.Errorf("Argument 'name' is nil")
+	name, ok := arg["name"].(string)
+	if !ok {
+		return fmt.Errorf("Bad argument 'name'")
 	}
-	name := arg["name"].(string)
 	rtn["message"] = "Hello " + name
 	return nil
 }
@@ -310,23 +310,19 @@ Hello world
 
 ### Versioning
 
-It might be useful to give your plugin a version number, in case you want to allow for changes in future. The convention used in the example plugins works by populating the version number as string in the export object. Like this...
+It might be useful to give your plugin a version number, in case you want to allow for changes in future. The convention used in the example plugins works by populating the version number as string constant and passing that to `common.Main` in the `main` function. By convention, we use the variable named `VERSION` for this.
 
 ```go
 const VERSION = "1.00"
 
-const initScript = `
-	exports = {
-		version: "`+VERSION+`",
-
-		hello: function(who) {
-			return call("Hello", {name: (who ? who : "world") }).message
-		}
-	}
-`
+func main() {
+	plugin := Plugin{ Greeting: "Hi There" }
+	plugin.Self = &plugin
+	common.Main(VERSION, initScript, plugin)
+}
 ```
 
-With this in place, you do things like...
+With this in place, you can use that fact that the version number can be accessed in the caller's script to do things like...
 
 ```javascript
 var H = plugin("./hello-plugin")
@@ -337,9 +333,9 @@ if (H.version == "1.00") {
 
 ### Maintaining state.
 
-If you want to remember values between one function call and another, then the "Plugin" structure is the right place to store this information. Currently, the plugin mechanism is singleton (meaning only one such structure exists in each plugin process), but this may change in future.
+If you want to remember values between one method call and another, then the "Plugin" structure is the right place to store this information. Currently, the plugin mechanism is singleton (meaning only one such structure exists in each plugin process), but this may change in future.
 
-To demonstrate how to use this idea, lets not hard code the word "Hello" but use the Plugin struction to store the desired prefix. First we need to add a `Greeting` field to the Plugin structure, like this..
+To demonstrate how to use this idea, lets not hard code the word "Hello" but use the Plugin structure to store the desired prefix. First we need to add a `Greeting` field to the Plugin structure, like this..
 
 ```go
 type Plugin struct {
@@ -370,16 +366,16 @@ We can then access the `Greeting` field as `self.Greeting`. Here's complete the 
 func hello(this interface{}, arg, rtn common.Hash) error {
 	self := this.(*Plugin)
 
-	if arg["name"] == nil {
-		return fmt.Errorf("Argument 'name' is nil")
+	name, ok := arg["name"].(string)
+	if !ok {
+		return fmt.Errorf("Bad argument 'name'")
 	}
-	name := arg["name"].(string)
 	rtn["message"] = self.Greeting + " " + name
 	return nil
 }
 ```
 
-This trick allows function to write values to the structure too. This means that you can (for example) store open file handles etc there for use between calls.
+This trick allows functions to write values to the structure too. This means that you can (for example) store open file handles there for use between calls.
 
 
 ### Printing messages from the plugin.
