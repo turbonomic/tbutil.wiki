@@ -1,6 +1,6 @@
 # **TbUtil 3.0c - Wiki Home Page**
 
-Date: Wed 31 Aug 14:40:29 BST 2022
+Date: Thu  1 Sep 08:58:56 BST 2022
 
 Welcome to the TbUtil documentation wiki!
 
@@ -31,15 +31,15 @@ TButil includes an embedded JavaScript engine that can be used to format the out
    * [Pod installation instructions](K8S-INSTALL)
    * [yamlmaker tool](yamlmaker)
    * [Internals of the TbUtil Pods](K8S-INTERNALS)
-   * Pod Flavours
-      * Base Pod (TbUtil with no additional features or plugins).
-      * [Action Script foundation](K8S-ACTIONSCRIPTS).
+   * Ready to use flavours
       * [Adoption Review](K8S-ADOPTION) - aka "Health Check" - automated documentation creator (for Turbonomic field staff use).
-      * [ChromeDP](K8S-CHROMEDP) - take UI screen shots from the command shell.
-      * [Flexera Integration](K8S-FLEXERA).
       * [Hot-Warm backup](K8S-HOTWARM).
       * [Report Mailer](K8S-REPORTMAILER) - extract PDFs and CSVs from Grafana reports, and mail at configured times.
-      * Full Pod (many feature pods combined into one).
+   * Foundational PODs for building use cases on.
+      * Base Pod (TbUtil with no additional features or plugins).
+      * [Action Script foundation](K8S-ACTIONSCRIPTS).
+      * [ChromeDP](K8S-CHROMEDP) - take UI screen shots from the command shell.
+      * Full Pod (all TbUtil binaries in one place).
 * TbUtil scripting
    * [A brief introduction](_tbscript-intro)
    * [TbScript's Otto JavaScript interpreter](Otto)
@@ -50,6 +50,20 @@ TButil includes an embedded JavaScript engine that can be used to format the out
    * [REST API error handling](_api-error-handling)
    * Plug-Ins that provide access to third party APIs or file types for TbUtil scripts.
       * [Introduction to creating new TbUtil Plugins](PLUGINS)
+      * [ArangoDB plugin](arangodb-plugin)
+      * [ChromeDP Plugin](chromedp-plugin)
+      * [EXCEL plugin](excel-plugin)
+      * [Image plugin for TbUtil](img-plugin)
+      * [Kubernetes Plugin](k8s-plugin)
+      * [Kafka plugin](kafka-plugin)
+      * [MongoDB plugin for TbUtil](mongodb-plugin)
+      * [MySQL Plugin](mysql-plugin)
+      * [PDF Plugin](pdf-plugin)
+      * [SMTP Plugin](smtp-plugin)
+      * [SqLite3 Plugin](sqlite3-plugin)
+      * [SYS Plugin](sys-plugin)
+      * [vCenter plugin](vcenter-plugin)
+      * [XML Plugin](xml-plugin)
 * Tutorials
   * [Configuration export and import](_export-import)
 

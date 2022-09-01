@@ -11,7 +11,7 @@
 
 * [[accept action, reject action|accept-action]]
 * [[ArangoDB plugin for TBUtil|arangodb-plugin]]
-* [[TbUtil GIT Log (source code change history)|changelog]]
+* [[TbUtil GIT Log (source code change history), TbUtil GIT Log (source code change history)|changelog]]
 * [[ChromeDP Plugin for TBUtil|chromedp-plugin]]
 * [[cluster headroom|cluster-headroom]]
 * [[create local user|create-local-user]]

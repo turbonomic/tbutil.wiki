@@ -10,13 +10,13 @@ Several plugins are provided in the core tbutil release, including two popular o
 
 TBScript (and tbutil formatters) can make use of plugins by calling the "`plugin()`" function with a single argument that gives its name or path. The function loads the plugin from disk, initialises the internal RPC channel with it and returns an object from which the plugin's methods can be called from JavaScript. Like this...
 
-```
+```javascript
 var X = plugin("excel-plugin")
 ```
 
 The return value (`X` in the example above) can then be used to request the plugin to take actions and collect the results. The syntax looks like this...
 
-```
+```javascript
 var wb = X.open()
 wb.addRow(format, a, b, c)
 ```
@@ -31,7 +31,7 @@ NB #2: These notes have been tested on a linux build environment (if you dont ha
 
 For the purposes of explaining how to develop plugins, we'll start by looking at a very simple "hello world" example. Our intended usage from Tbscript is..
 
-```
+```javascript
 var H = plugin("hello-plugin")
 var message = H.hello("world")
 println(message)
@@ -53,16 +53,23 @@ And that's all you need to begin with. You should at least be able to compile it
 
 Here's the complete code for an empty plugin.
 
-```
+```go
 package main
 
-type Plugin struct {
-}
+import (
+	"git.turbonomic.com/cs/tbutil2/plugins/common"
+)
 
-const initScript = ""
+type Plugin struct { common.Plugin }
 
-func initPlugin() *Plugin {
-	return &Plugin{ }
+const VERSION = ""
+
+const initScript = ``
+
+func main() {
+	plugin := Plugin{}
+	plugin.Self = &plugin
+	common.Main(VERSION, initScript, plugin)
 }
 ```
 
@@ -82,7 +89,7 @@ If you try to run the plugin by typing "`./hello-plugin`" you should see the fol
 
 You can now confirm that this plugin will indeed load into a TBScript even if it has no useful functions to offer. You can check this by running the following script using the command `tbscript hello-test.js`.
 
-```
+```javascript
 var H = plugin("./hello-plugin")
 printJson(H)
 ```
@@ -92,7 +99,7 @@ All being well, you should see the following output...
 ```
 {
     "_rpc_": {},
-    "version": "unknown"
+    "version": ""
 }
 ```
 
@@ -100,13 +107,13 @@ All being well, you should see the following output...
 
 The next step is to create the foundation of our "`hello`" function, and to do that we need to add the code for an exported function with the right signature in the plugin source. To be exported it must start with a capital letter because that's what "GO" requires. Here's an example that will work ...
 
-```
-func hello(this *Plugin, arg, rtn hash) error {
+```go
+func hello(this interface{}, arg, rtn common.Hash) error {
 	return nil
 }
 
-func (this *Plugin) Hello(argBytes []byte, rtnBytes *[]byte) error {
-	return this.call(hello, argBytes, rtnBytes)
+func (this Plugin) Hello(argBytes []byte, rtnBytes *[]byte) error {
+	return this.Call(hello, argBytes, rtnBytes)
 }
 ```
 
@@ -124,7 +131,7 @@ Compile: `go build hello-plugin.go plugin.go`
 
 Create a test script and run it using "`tbscript hello-test.js`"
 
-```
+```javascript
 var H = plugin("./hello-plugin")
 var rtn = H._rpc_.Call("Hello", { })
 printJson(rtn)
@@ -140,13 +147,13 @@ You should see the output:
 
 Next, let's change the function to return some real data. In order to do this, you need to know that the "hash" type used for the arg and rtn parameters of "hello" are GO language maps of generic interface objects, keyed by strings. The type declaration is ..
 
-```
+```go
 type hash map[string]interface{}
 ```
 
 If the function needs to return real data, this should be put into the "`rtn`" hash. Here's the updated example..
 
-```
+```go
 func hello(this *Plugin, arg, rtn hash) error {
 	rtn["message"] = "Hello World"
 	return nil
@@ -165,8 +172,8 @@ Now when you compile the plugin and run our test script, you should see ..
 
 Next: lets see how to supply and process an argument. Change the plugin's "hello" function to accept and process an argument called "name", like this..
 
-```
-func hello(this *Plugin, arg, rtn hash) error {
+```go
+func hello(this interface{}, arg, rtn common.Hash) error {
 	name := arg["name"].(string)
 	rtn["message"] = "Hello " + name
 	return nil
@@ -177,7 +184,7 @@ func hello(this *Plugin, arg, rtn hash) error {
 
 Compile the updated plugin code and change the test script to read...
 
-```
+```javascript
 var H = plugin("./hello-plugin")
 var rtn = H._rpc_.Call("Hello", { name: "Christopher" })
 printJson(rtn)
@@ -198,8 +205,8 @@ If needed, your function can return an error that can be "caught" in the calling
 So: Update your "hello" function to check that "name" has really been passed and is not nil by changing it as below (and yes: I know this does not capture all possible error cases, but it serves to show the mechanism)...
 
 
-```
-func hello(this *Plugin, arg, rtn hash) error {
+```go
+func hello(this interface{}, arg, rtn common.Hash) error {
 	if arg["name"] == nil {
 		return fmt.Errorf("Argument 'name' is nil")
 	}
@@ -211,7 +218,7 @@ func hello(this *Plugin, arg, rtn hash) error {
 
 You'll need to import the "fmt" module using an "import" statement to get that to compile by adding the following immediately below the "package" statement..
 
-```
+```go
 import (
 	"fmt"
 )
@@ -219,7 +226,7 @@ import (
 
 Now compile as before and try the following test script..
 
-```
+```javascript
 var H = plugin("./hello-plugin")
 var rtn = H._rpc_.Call("Hello", { })
 printJson(rtn)
@@ -235,7 +242,7 @@ JS Error: Argument 'name' is nil
 
 If required, you can use the try/catch syntax to handle the error in the calling JS test script.
 
-```
+```javascript
 var H = plugin("./hello-plugin")
 try {
 	var rtn = H._rpc_.Call("Hello", { })
@@ -255,13 +262,13 @@ Error caught: JS Error: Argument 'name' is nil
 
 At the start of this tutorial, we expressed a wish to be able to call our "hello" function using the syntax ..
 
-```
+```javascript
 var message = H.hello("Christopher")
 ```
 
 rather than ..
 
-```
+```javascript
 var rtn = H._rpc_.Call("Hello", { name: "Christopher" })
 ```
 
@@ -271,13 +278,13 @@ This is where the initScript string comes in. The string is a fragment of JavaSc
 
 For our example, change the initScript definition in the plugin code to read ...
 
-```
+```go
 const initScript = `
 	exports = {
 		hello: function(who) {
-			return call("Hello", {name: (who ? who : "world") }).message
+			return call("Hello", {name: (who ? who : "world") }).message;
 		}
-	}
+	};
 `
 ```
 
@@ -287,7 +294,7 @@ You might note that that's added an extra feature in the process :- the name def
 
 Once you've added the above lines to the plugin source, recompile and test it using an updated test script...
 
-```
+```javascript
 var H = plugin("./hello-plugin")
 
 println(H.hello("Christopher"))
@@ -305,7 +312,7 @@ Hello world
 
 It might be useful to give your plugin a version number, in case you want to allow for changes in future. The convention used in the example plugins works by populating the version number as string in the export object. Like this...
 
-```
+```go
 const VERSION = "1.00"
 
 const initScript = `
@@ -319,16 +326,61 @@ const initScript = `
 `
 ```
 
-If you dont provide a "version" field in the exports object, the TBscript framework populates it with the value "unknown".
-
 With this in place, you do things like...
 
-```
+```javascript
 var H = plugin("./hello-plugin")
 if (H.version == "1.00") {
 	println(H.hello())
 }
 ```
+
+### Maintaining state.
+
+If you want to remember values between one function call and another, then the "Plugin" structure is the right place to store this information. Currently, the plugin mechanism is singleton (meaning only one such structure exists in each plugin process), but this may change in future.
+
+To demonstrate how to use this idea, lets not hard code the word "Hello" but use the Plugin struction to store the desired prefix. First we need to add a `Greeting` field to the Plugin structure, like this..
+
+```go
+type Plugin struct {
+	common.Plugin
+	Greeting string
+}
+```
+
+Next, we need to populate the field. For this example we'll keep it very simple and just set it in the `main` function, like this..
+
+```go
+func main() {
+	plugin := Plugin{ Greeting: "Hi There" }
+	plugin.Self = &plugin
+	common.Main(VERSION, initScript, plugin)
+}
+```
+
+Finally, we need to be able access this in the `hello` function by converting the `this` value to a pointer to `Plugin` and using it to access the structure. The usual convention for this is to create the variable `self` in the function, like this..
+
+```go
+self := this.(*Plugin)
+```
+
+We can then access the `Greeting` field as `self.Greeting`. Here's complete the updated function...
+
+```go
+func hello(this interface{}, arg, rtn common.Hash) error {
+	self := this.(*Plugin)
+
+	if arg["name"] == nil {
+		return fmt.Errorf("Argument 'name' is nil")
+	}
+	name := arg["name"].(string)
+	rtn["message"] = self.Greeting + " " + name
+	return nil
+}
+```
+
+This trick allows function to write values to the structure too. This means that you can (for example) store open file handles etc there for use between calls.
+
 
 ### Printing messages from the plugin.
 
@@ -389,9 +441,3 @@ When JS code calls the "plugin()" function to load a plugin, it locates the file
 The first of these rules is why we've been using "./hello-plugin" to access it in the examples rather than just "hello-plugin".
 
 The recommended best practice is to leverage the 3rd rule by placing the plugin in same directory as the tbutil binary. And this is the approach taken by the default installer.
-
----
-
-TODO ..
-
-* Returning handles, object instances and multiple plugin instances.
