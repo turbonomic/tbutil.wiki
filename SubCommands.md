@@ -1,4 +1,4 @@
-## TbUtil 3.0c Sub-Commands
+## TbUtil 3.0d Sub-Commands
 
 # General Info
 
@@ -13,6 +13,7 @@
 * [[ArangoDB plugin for TBUtil|arangodb-plugin]]
 * [[TbUtil GIT Log (source code change history), TbUtil GIT Log (source code change history)|changelog]]
 * [[ChromeDP Plugin for TBUtil|chromedp-plugin]]
+* [["client" object|client]]
 * [[cluster headroom|cluster-headroom]]
 * [[create local user|create-local-user]]
 * [[create static group|create-static-group]]
@@ -124,6 +125,7 @@
 * [[SqLite3 Plugin for TBUtil|sqlite3-plugin]]
 * [[stats|stats]]
 * [[SYS Plugin for TBUtil|sys-plugin]]
+* [["template" function details.|template]]
 * [[upgrade credentials|upgrade-credentials]]
 * [[rediscover target, validate target|validate-target]]
 * [[vCenter plugin for TBUtil|vcenter-plugin]]

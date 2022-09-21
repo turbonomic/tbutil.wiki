@@ -72,3 +72,9 @@ The "[Otto](Otto)" interpreter used by tbutil/tbscript is EcmaScript 5 compatibl
 
 See [JsExtensions](JsExtensions) for details.
 
+
+## Underscore library.
+
+The version of [Otto](Otto) we use has version 1.4.4 of the JS Underscore library embedded.
+
+Documentation is available [here](https://cdn.statically.io/gh/jashkenas/underscore/1.4.4/index.html).

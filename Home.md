@@ -1,6 +1,6 @@
-# **TbUtil 3.0c - Wiki Home Page**
+# **TbUtil 3.0d - Wiki Home Page**
 
-Date: Thu  1 Sep 08:58:56 BST 2022
+Date: Wed 21 Sep 13:15:18 BST 2022
 
 Welcome to the TbUtil documentation wiki!
 
@@ -43,8 +43,9 @@ TButil includes an embedded JavaScript engine that can be used to format the out
 * TbUtil scripting
    * [A brief introduction](_tbscript-intro)
    * [TbScript's Otto JavaScript interpreter](Otto)
+   * [TbScript's embedded JS Underscore library v1.4.4](https://cdn.statically.io/gh/jashkenas/underscore/1.4.4/index.html)
    * [ECMA Script 6 features supported in TbScript](JsExtensions)
-   * [JavaScript Add-in functions for TbScript](JS-ADDINS)
+   * [Add-in functions for TbScript](JS-ADDINS)
    * [Scripting Example: Running Plans using TbScript](RUNNING-PLANS)
    * [Turbonomic REST API documentation for TbUtil](API)
    * [REST API error handling](_api-error-handling)

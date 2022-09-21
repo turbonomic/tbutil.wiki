@@ -68,8 +68,7 @@ const initScript = ``
 
 func main() {
 	plugin := Plugin{}
-	plugin.Self = &plugin
-	common.Main(VERSION, initScript, plugin)
+	common.Main(VERSION, initScript, &plugin)
 }
 ```
 
@@ -108,12 +107,12 @@ All being well, you should see the following output...
 The next step is to create the foundation of our "`hello`" function, and to do that we need to add the code for an exported function with the right signature in the plugin source. To be exported it must start with a capital letter because that's what "GO" requires. Here's an example that will work ...
 
 ```go
-func hello(this interface{}, arg, rtn common.Hash) error {
+func (this *Plugin) hello(arg, rtn common.Hash) error {
 	return nil
 }
 
-func (this Plugin) Hello(argBytes []byte, rtnBytes *[]byte) error {
-	return this.Call(hello, argBytes, rtnBytes)
+func (this *Plugin) Hello(argBytes []byte, rtnBytes *[]byte) error {
+	return this.Call(this.hello, argBytes, rtnBytes)
 }
 ```
 
@@ -154,7 +153,7 @@ type hash map[string]interface{}
 If the function needs to return real data, this should be put into the "`rtn`" hash. Here's the updated example..
 
 ```go
-func hello(this *Plugin, arg, rtn hash) error {
+func (this *Plugin) hello(arg, rtn common.Hash) error {
 	rtn["message"] = "Hello World"
 	return nil
 }
@@ -173,7 +172,7 @@ Now when you compile the plugin and run our test script, you should see ..
 Next: lets see how to supply and process an argument. Change the plugin's "hello" function to accept and process an argument called "name", like this..
 
 ```go
-func hello(this interface{}, arg, rtn common.Hash) error {
+func (this *Plugin) hello(arg, rtn common.Hash) error {
 	name := arg["name"].(string)
 	rtn["message"] = "Hello " + name
 	return nil
@@ -206,7 +205,7 @@ So: Update your "hello" function to check that "name" has really been passed and
 
 
 ```go
-func hello(this interface{}, arg, rtn common.Hash) error {
+func (this *Plugin) hello(arg, rtn common.Hash) error {
 	name, ok := arg["name"].(string)
 	if !ok {
 		return fmt.Errorf("Bad argument 'name'")
@@ -316,9 +315,8 @@ It might be useful to give your plugin a version number, in case you want to all
 const VERSION = "1.00"
 
 func main() {
-	plugin := Plugin{ Greeting: "Hi There" }
-	plugin.Self = &plugin
-	common.Main(VERSION, initScript, plugin)
+	plugin := Plugin{ }
+	common.Main(VERSION, initScript, &plugin)
 }
 ```
 
@@ -349,28 +347,19 @@ Next, we need to populate the field. For this example we'll keep it very simple 
 ```go
 func main() {
 	plugin := Plugin{ Greeting: "Hi There" }
-	plugin.Self = &plugin
-	common.Main(VERSION, initScript, plugin)
+	common.Main(VERSION, initScript, &plugin)
 }
 ```
 
-Finally, we need to be able access this in the `hello` function by converting the `this` value to a pointer to `Plugin` and using it to access the structure. The usual convention for this is to create the variable `self` in the function, like this..
+We can then access the `Greeting` field as `this.Greeting` from inside `hello`. Here's complete the updated function...
 
 ```go
-self := this.(*Plugin)
-```
-
-We can then access the `Greeting` field as `self.Greeting`. Here's complete the updated function...
-
-```go
-func hello(this interface{}, arg, rtn common.Hash) error {
-	self := this.(*Plugin)
-
+func (this *Plugin) hello(arg, rtn common.Hash) error {
 	name, ok := arg["name"].(string)
 	if !ok {
 		return fmt.Errorf("Bad argument 'name'")
 	}
-	rtn["message"] = self.Greeting + " " + name
+	rtn["message"] = fmt.Sprintf("%v %v", this.Greeting, name)
 	return nil
 }
 ```
