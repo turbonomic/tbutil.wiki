@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # TBUtil Hot/Warm Standby Pod
 
 | Label          | Value       |

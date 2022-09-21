@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # parse template
 
 This command reads an GOLang template file from its standard input and writes the result to its standard output.

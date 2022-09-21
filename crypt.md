@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # crypt
 
 The "crypt" command is used to add encrypted passwords to user and target export files. It has six modes of operation..

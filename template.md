@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # "template" function details.
 
 For a description of the accepted template file format, see https://golang.org/pkg/text/template/. A number of functions have been added to the list of those available in the standard package. These are documented below.

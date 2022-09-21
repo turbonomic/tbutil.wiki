@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # Add-ins available to TBUtil 3.0d JS formatters and TBScripts
 
 *Last updated: 20 Sep 2022*

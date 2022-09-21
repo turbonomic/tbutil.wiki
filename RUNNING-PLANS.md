@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # Running plans with tbutil 1.1n or later.
 
 Author: Chris Lowth

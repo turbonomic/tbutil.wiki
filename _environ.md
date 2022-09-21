@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # Environment variables
 
 Tbutil understands and uses a number of environment variables. You can obtain a list of these with a brief description of each by running the command:

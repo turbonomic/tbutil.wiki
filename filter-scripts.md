@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # Filter scripts
 
 If the `-jsfilter` option is supported and specified for a sub command, then the tool loads the named JS script (which must be written in tbscript-compatible JavaScript and define a function called 'include') and runs its `include()` function for each list entry. Only the sub-set of entries for which the function returns true will be included in the listing.

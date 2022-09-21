@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # TButil 3.0d - Turbonomic Command-Line Utility
 
 *Last updated: 22 Aug 2022*

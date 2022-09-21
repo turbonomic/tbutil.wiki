@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # Introduction to TBScript
 
 TbUtil can be used to run a pure JS script without the results of a pre-defined query being passed (as is the case with [formatter scripts](formatter-scripts)), but with direct access to the full set of Turbonomic API functions. The command line looks like this ...

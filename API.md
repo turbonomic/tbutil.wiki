@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # Turbonomic REST API Documentation for TbUtil
 
 * [6.1.7.1](https://tbutil.s3.eu-west-2.amazonaws.com/api-docs/6.1.7.1.html)

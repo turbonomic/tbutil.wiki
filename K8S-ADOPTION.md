@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # Turbonomic Adoption Review POD
 
 - Version: 3.0d / Wed 21 Sep 13:15:20 BST 2022

@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # "client" object
 
 The object via which the API for the Turbonomic instance can be accessed. The connection with the instance is defined according to the credentials specified on the TBScript command line, or the @default credentials from .tbutilrc if none are specified explicitly.

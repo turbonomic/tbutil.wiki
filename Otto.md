@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # The Otto Interpreter
 
 TbScript (and TbUtil) are based on the open-source "Otto" interpreter - a JavaScript parser and interpreter written natively in Go.

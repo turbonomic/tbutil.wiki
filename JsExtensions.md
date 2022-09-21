@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # TbScript language Extensions
 
 TbScript and TbUtil are based on the open-source [Otto](Otto) JavaScript interpreter which implements the ECMA Script 5 standard.

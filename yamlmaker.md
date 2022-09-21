@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 # TBUtil 3.0d - yamlmaker
 
 *Last updated: 26 Aug 2022*

@@ -1,3 +1,5 @@
+NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
+
 ## Credentials
 
 Note: the approach for configuring credentials for IWO is described in the [IWO](IWO) document. What follows refers to Turbonomic and CWOM variants only.
