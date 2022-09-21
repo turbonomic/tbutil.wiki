@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # TbUtil Command line conventions
 
 The tool implements a number of actions which are identified by multi-word sub-commands, for example: "list groups", "export dynamic group", etc. The wording of these sub-commands is designed to be moderately self-explanatory.

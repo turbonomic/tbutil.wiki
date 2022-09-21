@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # TbUtil Issue Key
 
 The "TbUtil" utility requires an unlock key to be supplied before it can be used. This takes the form of a single line of text containing...

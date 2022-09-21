@@ -1,12 +1,10 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # TBUtil Flexera intergration Pod
 
 | Label          | Value       |
 | -------------- | ----------- |
 | Date           | 21 Sep 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 3.0d |
+| TBUtil version | 3.0e |
 
 ## Introduction
 

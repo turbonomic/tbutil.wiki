@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # Configuration Export and Import
 
 A growing number of configuration features can be exported from Turbonomic instances and imported back using tbutil.

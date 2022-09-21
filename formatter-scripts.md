@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # Formatter Scripts
 
 A number of commands display lists of data in a variety of formats, depending on the command line options used. Many of these commands allow you to write your own custom formatting logic in tbscript's JavaScript dialect. The script can then be used by specifying the `-s` option on the command line (but only for commands that support it).

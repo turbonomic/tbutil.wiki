@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # TbUtil GIT Log (source code change history)
 
 # TbUtil GIT Log (source code change history)
@@ -33,3 +31,4 @@ NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
 - [3.0b (from 3.0a)](3_0a-3_0b) - Mon Aug 29 11:46:14 2022 +0100
 - [3.0c (from 3.0b)](3_0b-3_0c) - Wed Aug 31 13:06:26 2022 +0100
 - [3.0d (from 3.0c)](3_0c-3_0d) - Wed Sep 21 11:58:43 2022 +0100
+- [3.0e (from 3.0d)](3_0d-3_0e) - Wed Sep 21 19:13:48 2022 +0100

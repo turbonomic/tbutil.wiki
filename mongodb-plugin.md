@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # MongoDB plugin for TbUtil
 
 *Last updated: 22 Aug 2022*

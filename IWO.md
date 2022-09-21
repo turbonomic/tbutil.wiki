@@ -1,6 +1,4 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
-# TBUtil 3.0d IWO Instance Credentials
+# TBUtil 3.0e IWO Instance Credentials
 
 *Last updated: 22 Aug 2022*
 

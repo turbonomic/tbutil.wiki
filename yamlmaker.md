@@ -1,6 +1,4 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
-# TBUtil 3.0d - yamlmaker
+# TBUtil 3.0e - yamlmaker
 
 *Last updated: 26 Aug 2022*
 
@@ -88,4 +86,4 @@ Valid examples:
 
 The version of tbutil being deployed.
 
-If uses a combination of numbers and letters, like this: "3.0d".
+If uses a combination of numbers and letters, like this: "3.0e".

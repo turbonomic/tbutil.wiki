@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # Files use by TbUtil
 
 The tbutil suite uses a number of files to hold credential and other security-released information. These are described below.

@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 ## Common options
 
 Many of TBUtil's sub commands support a sub-set of common formatting options. These are..

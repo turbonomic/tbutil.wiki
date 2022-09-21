@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # Installing TbUtil Kubernetes PODs
 
 Select the entry from the tables below that matches the Turbonomic deployment style into which you wish to install the TbUtil pod..

@@ -1,5 +1,3 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
 # Target secrets file.
 
 When exporting targets using tbutil's [[export targets|export-target]] or [[export from hot|export-from-hot]] commands, you have the option of specifying the name of a JSON file from which target secrets (such as passwords) can be read. This page describes that file.

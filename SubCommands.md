@@ -1,6 +1,4 @@
-NOTE ---- PLEASE DO NOT USE RELEASE 3.0d - 3.0e WILL BE RELEASED SOON
-
-## TbUtil 3.0d Sub-Commands
+## TbUtil 3.0e Sub-Commands
 
 # General Info
 
