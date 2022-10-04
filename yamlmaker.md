@@ -1,4 +1,4 @@
-# TBUtil 3.0e - yamlmaker
+# TBUtil 3.0f - yamlmaker
 
 *Last updated: 26 Aug 2022*
 
@@ -86,4 +86,4 @@ Valid examples:
 
 The version of tbutil being deployed.
 
-If uses a combination of numbers and letters, like this: "3.0e".
+If uses a combination of numbers and letters, like this: "3.0f".

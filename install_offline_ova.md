@@ -10,9 +10,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 21 Sep 2022 |
+| Date | 4 Oct 2022 |
 | Author | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil Version | 3.0e |
+| TBUtil Version | 3.0f |
 
 ***Note: In the following instructions, the string "{FLAVOUR}" should be replaced by the relevant flavour name (from the "Name" column of the "Container Flavours" table below).***
 
@@ -69,19 +69,19 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download the `tbutil-{FLAVOUR}-k8s-3.0e.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
+1. Download the `tbutil-{FLAVOUR}-k8s-3.0f.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
 
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0e/tbutil-base-k8s-3.0e.zip) | <span style="color: orange">15ffffe576f5bb58c3c2a07c6263ccba</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0e/tbutil-actionscripts-k8s-3.0e.zip) | <span style="color: orange">cdecfbdf6e28c83ecd438e86394f63b3</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0e/tbutil-adoption-k8s-3.0e.zip) | <span style="color: orange">33ae6825a2101745990d3f769c05695e</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0e/tbutil-chromedp-k8s-3.0e.zip) | <span style="color: orange">3c695cd8906d896ce2c2f032f3aa939c</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0e/tbutil-flexera-k8s-3.0e.zip) | <span style="color: orange">0434fe4cc049edbfde60f65c1a945f16</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0e/tbutil-hotwarm-k8s-3.0e.zip) | <span style="color: orange">d5d191563295137031170ec0080dad8d</span> |
-   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0e/tbutil-reportmailer-k8s-3.0e.zip) | <span style="color: orange">93855baea22df7be43235c8fbfa6dd74</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0e/tbutil-full-k8s-3.0e.zip) | <span style="color: orange">8f5b38955f69b87d9fa2ff00bcd0b99c</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0f/tbutil-base-k8s-3.0f.zip) | <span style="color: orange">5d6664d547d26b020a8d40057c83a11d</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0f/tbutil-actionscripts-k8s-3.0f.zip) | <span style="color: orange">884b10b322c61cffb309290796d41675</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0f/tbutil-adoption-k8s-3.0f.zip) | <span style="color: orange">bca49f0fc5fee5fbc41133a54ce3e0c7</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0f/tbutil-chromedp-k8s-3.0f.zip) | <span style="color: orange">1b030d1285ac29e3f656d03795067888</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0f/tbutil-flexera-k8s-3.0f.zip) | <span style="color: orange">f7b0af2526c950649d0ae5b4f2fa331d</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0f/tbutil-hotwarm-k8s-3.0f.zip) | <span style="color: orange">4409d14c078594e33f4dd260fb92d629</span> |
+   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0f/tbutil-reportmailer-k8s-3.0f.zip) | <span style="color: orange">f5b2f913510b3179ca7505eeef8d8343</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0f/tbutil-full-k8s-3.0f.zip) | <span style="color: orange">fc4054f99a151192f0ba0533a54ec7ee</span> |
 
 
 2. Copy the downloaded zip file from there into the `/tmp` directory on the Turbonomic OVA system using WinSCP (on Windows), scp or sftp (on Linux or MAC) or your preferred equivalent.
@@ -93,10 +93,10 @@ In order to run the software in the pod, once installed, you will need:
     - `cd`
 
 5. Check that the file has been downloaded properly by comparing its check sum with the value shown in the table above. You can get the checksum value for the file by running the md5sum linux command like this..
-    - `md5sum /tmp/tbutil-{FLAVOUR}-k8s-3.0e.zip`
+    - `md5sum /tmp/tbutil-{FLAVOUR}-k8s-3.0f.zip`
 
 6. Unzip the file using the `unzip` command. This will create some new files in the current directory (including the container image and linux yamlmaker binary). The command to use is..
-    - `unzip /tmp/tbutil-{FLAVOUR}-k8s-3.0e.zip`
+    - `unzip /tmp/tbutil-{FLAVOUR}-k8s-3.0f.zip`
 
 
 
@@ -132,7 +132,7 @@ In order to run the software in the pod, once installed, you will need:
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install (if not the one already selected). |
-     | TBUtil Pod Version | enter "3.0e" or other TbUtil version if needed (you normally dont need to change this). |
+     | TBUtil Pod Version | enter "3.0f" or other TbUtil version if needed (you normally dont need to change this). |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Contaimer image repository  | Press the space bar to select the repository to use.<br>Select **"No Reachable Repository"**. |
      | Timezone    | Press the space bar to select the desired timezone. Note that GMT and UTC timezones are in the "Etc" category (eg: Etc/UTC). |
@@ -147,12 +147,12 @@ In order to run the software in the pod, once installed, you will need:
    - This will create one or more yaml files, a shell script file and potentially display some warning messages (which you should read and take action on).
 
 2. Review the created yaml files and make any required edits (including those mentioned in the warnings displayed by the tool). The files that are created will be listed against the message "`**** Written: `" displayed when the tool finishes. There are two possible files to check, depending on your answers to the questions and the status of the K8S cluster..
-   - `deploy-tbutil-{FLAVOUR}-3.0e.yaml`
-   - `pv-tbutil-{FLAVOUR}-3.0e.yaml`
+   - `deploy-tbutil-{FLAVOUR}-3.0f.yaml`
+   - `pv-tbutil-{FLAVOUR}-3.0f.yaml`
 
 
 3. Run the created shell script file to apply the yaml files to the K8S cluster.
-   - `sh deploy-tbutil-{FLAVOUR}-3.0e.sh -i`
+   - `sh deploy-tbutil-{FLAVOUR}-3.0f.sh -i`
 
 4. Check the status of the pod using the following command (where {NAMESPACE} should be replaced with "turbonomic" or "tbutil", depending on the answer you gave to the namespace question asked by [yamlmaker](yamlmaker)).
    - `kubectl get pods -n {NAMESPACE}`
@@ -168,10 +168,10 @@ In order to run the software in the pod, once installed, you will need:
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti deploy/tbutil-hotwarm -- /bin/bash</b>
 > 
 > TBUTIL: Unsupported Software, Copyright (C) Turbonomic {2018..2022}
-> GIT Tag     : 3.0e
-> Commit Hash : ffd1ecd3c891fccdc79f69688a2b54009672e5a7
-> Commit Time : 2022-09-21 19:13:48 +0100
-> Build Time  : : 2022-09-21 19:17:12 +0100
+> GIT Tag     : 3.0f
+> Commit Hash : da4aa454dc6a703b2cdf871d465eb47d42e50ce7
+> Commit Time : 2022-10-04 15:54:01 +0100
+> Build Time  : : 2022-10-04 15:57:18 +0100
 > 
 > Unlock key not found
 > **********************************************
@@ -225,13 +225,13 @@ Where "{NAMESPACE}" should either be "turbonomic" or "tbutil" depending on how y
 If you installed using the 2.0m (or later) release of the tbutil pod, then run the command ...
 
 ```
-sh deploy-tbutil-{FLAVOUR}-3.0e.sh -u
+sh deploy-tbutil-{FLAVOUR}-3.0f.sh -u
 ```
 
 This deletes the deployment, pod and other elements but leaves the created PV in placed (if one was created). If you want to delete the PV as well then use a capital "-U" instead of lower case "-u", like this..
 
 ```
-sh deploy-tbutil-{FLAVOUR}-3.0e.sh -U
+sh deploy-tbutil-{FLAVOUR}-3.0f.sh -U
 ```
 
 Note: some pod flavours do not support the capital-U option because they do not use a persistent volume (PV).
