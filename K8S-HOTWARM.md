@@ -150,7 +150,7 @@ If your requirements include the mirroring of dashboards, then:
 * to avoid confusion: make sure you give the same answers to the "yamlmaker" questions that you used for the warm instance.
 * once the pod has been installed on the hot, give its "tbutil" user a temporary password..
   * `kubectl -n {NAMESPACE} get pods`  (note the tbutil-hotwarm pod's full name)
-  * `kubectl -n {NAMESPAEC} exec -ti {TBUTIL-HOTWARM-POD-FULL-NAME-HERE} -- sudo passwd tbutil`
+  * `kubectl -n {NAMESPACE} exec -ti {TBUTIL-HOTWARM-POD-FULL-NAME-HERE} -- sudo passwd tbutil`
   * note: you should NOT do this on the warm instance.
   * also note: this temporary password will be deleted for you automatically during the configuration process.
 
