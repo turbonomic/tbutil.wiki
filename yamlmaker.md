@@ -1,6 +1,6 @@
 # TBUtil 3.0f - yamlmaker
 
-*Last updated: 26 Aug 2022*
+*Last updated: 4 Oct 2022*
 
 The "yamlmaker" tool creates the yaml files needed to deploy one of the TbUtil K8S pods, along with a shell script to apply them and make any other changes required.
 
@@ -18,7 +18,6 @@ Where:
 
 | Option | Description |
 | ------ | ----------- |
-| -a     | Ask all possible questions (even about things that are normally gleaned from the cluster automatically). |
 | -n     | Dont display the UI but use values gleaned by interrogating the Kubernetes cluster and optionally overridden using environment vars. |
 | -N     | Dont display the UI but use only the default answers to all questions (dont interrogate the Kubernetes cluster). Optionally override some values using environment vars. |
 | -P     | Allow the user to select pre-release / developer use cases (see the "FLAVOUR" section, below). |
@@ -49,7 +48,7 @@ Note: environment variables are not used if you dont specify "-n" or "-N".
 | hotwarm | Hot/Warm Backup | - |
 | reportmailer | Extract and mail PDF reports and CSV tables from Turbo's embedded reporting system. | - |
 
-The flavours marked as "Dev Pod" are normally hidden from the yamlmaker user interface. You need to specified the option "-P" to allow them to be selected.
+The flavours marked as "Developer Pod" are normally hidden from the yamlmaker user interface. You need to specified the option "-P" to allow them to be selected.
 
 
 ### NAMESPACE
@@ -86,4 +85,4 @@ Valid examples:
 
 The version of tbutil being deployed.
 
-If uses a combination of numbers and letters, like this: "3.0f".
+It uses a combination of numbers and letters, like this: "3.0f".
