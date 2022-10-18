@@ -1,6 +1,6 @@
 # ChromeDP Plugin for TBUtil
 
-*Last updated: 31 Aug 2022*
+*Last updated: 17 Oct 2022*
 
 ---
 
@@ -32,14 +32,14 @@ If the env variable `CHROMEDP_SHOW_TIMES` is set to true (and `verbose` is true)
 
 Many of the methods use a selector and an options list. The options are specified as an array of strings and indicate how the selector is to be interpreted. The table below lists the supported options, the equivalent GOLang option (which you should refer to for detailed documentation) and comments about plugin-specific nuances.
 
-| Option Name | GOLang option | Comments |
-| ----------- | ------------- | -------- |
-| byQuery     | [ByQuery](https://pkg.go.dev/github.com/chromedp/chromedp#ByQuery) | - |
-| byQueryAll  | [ByQueryAll](https://pkg.go.dev/github.com/chromedp/chromedp#ByQueryAll) | - |
-| byId        | [ById](https://pkg.go.dev/github.com/chromedp/chromedp#ById) | - |
-| bySearch    | [BySearch](https://pkg.go.dev/github.com/chromedp/chromedp#BySearch) | - |
-| byJSPath    | [ByJSPath](https://pkg.go.dev/github.com/chromedp/chromedp#ByJSPath) | - |
-| byNodeID    | [ByNodeID](https://pkg.go.dev/github.com/chromedp/chromedp#ByNodeID) | The selector must be specified as a single integer number |
+| Option Name | GOLang option                                                            | Comments                                                 |
+| ----------- |--------------------------------------------------------------------------|----------------------------------------------------------|
+| byQuery     | [ByQuery](https://pkg.go.dev/github.com/chromedp/chromedp#ByQuery)       | Uses [CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) |
+| byQueryAll  | [ByQueryAll](https://pkg.go.dev/github.com/chromedp/chromedp#ByQueryAll) | Uses [CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) |
+| byId        | [ById](https://pkg.go.dev/github.com/chromedp/chromedp#ById)             | -                                                        |
+| bySearch    | [BySearch](https://pkg.go.dev/github.com/chromedp/chromedp#BySearch)     | -                                                        |
+| byJSPath    | [ByJSPath](https://pkg.go.dev/github.com/chromedp/chromedp#ByJSPath)     | -                                                        |
+| byNodeID    | [ByNodeID](https://pkg.go.dev/github.com/chromedp/chromedp#ByNodeID)     | The selector must be specified as a single integer number |
 
 Note: you should only specify ONE of the "by..."" options. "ByQueryAll" is the default (NB: this is different from 
 the GO library which uses "BySearch" as the default).
@@ -48,18 +48,18 @@ the GO library which uses "BySearch" as the default).
 
 In addition to the selector options described above, you can also specify options to indicate what state should be waited for before returning. The table below lists these and the equivalent GOLang option (which you should refer to for detailed documentation)..
 
-| Option Name | GOLang option | Comment |
-| ----------- | ------------- | ------- |
-| nodeReady | [NodeReady](https://pkg.go.dev/github.com/chromedp/chromedp#NodeReady) | - |
-| nodeVisible | [NodeVisible](https://pkg.go.dev/github.com/chromedp/chromedp#NodeVisible) | - |
-| nodeNotVisible | [NodeNotVisible](https://pkg.go.dev/github.com/chromedp/chromedp#NodeNotVisible) | - |
-| nodeEnabled | [NodeEnabled](https://pkg.go.dev/github.com/chromedp/chromedp#NodeEnabled) | - |
-| nodeSelected | [NodeSelected](https://pkg.go.dev/github.com/chromedp/chromedp#NodeSelected) | - |
-| nodeNotPresent | [NodeNotPresent](https://pkg.go.dev/github.com/chromedp/chromedp#NodeNotPresent) | - |
-| atLeast | [AtLeast](https://pkg.go.dev/github.com/chromedp/chromedp#AtLeast) | See the `atLeast(n)` method |
-| fromNode | [FromNode](https://pkg.go.dev/github.com/chromedp/chromedp#FromNode) | See the `fromNode(nodeId)` method |
-| cacheNodes | - | Make an in-plugin cache of the nodes returned for later use with the `fromNode()` option - this only works with the `nodes()` function. |
-| quiet | - | Dont print the name name of the step being executed, even if verbose mode is turned on. |
+| Option Name    | GOLang option                                                                    | Comment                                                                                                                                 |
+|----------------|----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| nodeReady      | [NodeReady](https://pkg.go.dev/github.com/chromedp/chromedp#NodeReady)           | -                                                                                                                                       |
+| nodeVisible    | [NodeVisible](https://pkg.go.dev/github.com/chromedp/chromedp#NodeVisible)       | -                                                                                                                                       |
+| nodeNotVisible | [NodeNotVisible](https://pkg.go.dev/github.com/chromedp/chromedp#NodeNotVisible) | -                                                                                                                                       |
+| nodeEnabled    | [NodeEnabled](https://pkg.go.dev/github.com/chromedp/chromedp#NodeEnabled)       | -                                                                                                                                       |
+| nodeSelected   | [NodeSelected](https://pkg.go.dev/github.com/chromedp/chromedp#NodeSelected)     | -                                                                                                                                       |
+| nodeNotPresent | [NodeNotPresent](https://pkg.go.dev/github.com/chromedp/chromedp#NodeNotPresent) | -                                                                                                                                       |
+| atLeast        | [AtLeast](https://pkg.go.dev/github.com/chromedp/chromedp#AtLeast)               | See the `atLeast(n)` method                                                                                                             |
+| fromNode       | [FromNode](https://pkg.go.dev/github.com/chromedp/chromedp#FromNode)             | See the `fromNode(nodeId)` method                                                                                                       |
+| cacheNodes     | -                                                                                | Make an in-plugin cache of the nodes returned for later use with the `fromNode()` option - this only works with the `nodes()` function. |
+| quiet          | -                                                                                | Dont print the name name of the step being executed, even if verbose mode is turned on.                                                 |
 
 Note: you should only specify ONE of the "node..." options. "NodeReady" is the default.
 
@@ -170,16 +170,16 @@ Equilvant to the GOLang [Focus](https://pkg.go.dev/github.com/chromedp/chromedp#
 
 Allows a number of different data about a node to be returned. The value of `what` selects the data type as follows..
 
-| What | GOLang Function | Comments |
-| ---- | --------------- | -------- |
-| innerHtml | [InnerHtml](https://pkg.go.dev/github.com/chromedp/chromedp#InnerHTML) | returns a string |
-| outerHtml | [OuterHtml](https://pkg.go.dev/github.com/chromedp/chromedp#OuterHTML) | returns a string |
-| text | [Text](https://pkg.go.dev/github.com/chromedp/chromedp#Text) | returns a string |
-| textContent | [TextContent](https://pkg.go.dev/github.com/chromedp/chromedp#TextContent) | returns a string |
-| value | [Value](https://pkg.go.dev/github.com/chromedp/chromedp#Value) | returns a string |
-| dimensions | [Dimensions](https://pkg.go.dev/github.com/chromedp/chromedp#Dimensions) | returns an object |
+| What          | GOLang Function                                                                | Comments          |
+|---------------|--------------------------------------------------------------------------------|-------------------|
+| innerHtml     | [InnerHtml](https://pkg.go.dev/github.com/chromedp/chromedp#InnerHTML)         | returns a string  |
+| outerHtml     | [OuterHtml](https://pkg.go.dev/github.com/chromedp/chromedp#OuterHTML)         | returns a string  |
+| text          | [Text](https://pkg.go.dev/github.com/chromedp/chromedp#Text)                   | returns a string  |
+| textContent   | [TextContent](https://pkg.go.dev/github.com/chromedp/chromedp#TextContent)     | returns a string  |
+| value         | [Value](https://pkg.go.dev/github.com/chromedp/chromedp#Value)                 | returns a string  |
+| dimensions    | [Dimensions](https://pkg.go.dev/github.com/chromedp/chromedp#Dimensions)       | returns an object |
 | computedStyle | [ComputedStyle](https://pkg.go.dev/github.com/chromedp/chromedp#ComputedStyle) | returns an object |
-| attributes | [Attributes](https://pkg.go.dev/github.com/chromedp/chromedp#Attributes) | returns an object |
+| attributes    | [Attributes](https://pkg.go.dev/github.com/chromedp/chromedp#Attributes)       | returns an object |
 
 Example:
 
@@ -217,11 +217,11 @@ p.navigate("https://10.11.12.13/");
 
 The following additional special `url` strings are handled..
 
-| URL | Description |
-| --- | ------------|
-| @back | equivalent to the "[NavigateBack](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateBack)" function. |
+| URL      | Description                                                                                                      |
+|----------|------------------------------------------------------------------------------------------------------------------|
+| @back    | equivalent to the "[NavigateBack](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateBack)" function.       |
 | @forward | equivalent to the "[NavigateForward](https://pkg.go.dev/github.com/chromedp/chromedp#NavigateForward)" function. |
-| @reload | equivalent to the "[Reload](https://pkg.go.dev/github.com/chromedp/chromedp#Reload)" function. |
+| @reload  | equivalent to the "[Reload](https://pkg.go.dev/github.com/chromedp/chromedp#Reload)" function.                   |
 
 If `logPatternSpec` is specified, it provides a set of rules used to inspect the log strings printed by the page to help determine whether the page has finished loading. Each rule consists of a pattern and a flag which are used by the `waitQuiet` method to set it's internal `logCompleted` flag. The following example works for many Turbonomic UI pages..
 
@@ -234,6 +234,7 @@ p.navigate(url, [
 
 See `waitComplete` for more details of how the logPatternSpec is used.
 
+If the environment variable `CHROMEDP_DUMP_REQUESTS` is set then all requests will be logged to the named file.
 
 ### nodeIDs(selector [, options])
 
@@ -348,11 +349,11 @@ Equivalent to the GOLang "[SendKeys](https://pkg.go.dev/github.com/chromedp/chro
 
 The `keys` parameter can be..
 
-| Type | Description |
-| ---- | ----------- |
-| any string | The string is sent |
-| number 1 | The user name from the credentials specified in `open` is sent |
-| number 2 | The password from the credentials specified in `open` is sent |
+| Type       | Description                                                    |
+|------------|----------------------------------------------------------------|
+| any string | The string is sent                                             |
+| number 1   | The user name from the credentials specified in `open` is sent |
+| number 2   | The password from the credentials specified in `open` is sent  |
 
 Examples:
 
@@ -429,13 +430,13 @@ Equilvant to the GOLang [Submit](https://pkg.go.dev/github.com/chromedp/chromedp
 
 The following GOLang `Wait...` methods are implemented..
 
-| Method Name | GOLang method |
-| ----------- | ------------- |
-| waitReady | [WaitReady](https://pkg.go.dev/github.com/chromedp/chromedp#WaitReady) |
-| waitVisible | [WaitVisible](https://pkg.go.dev/github.com/chromedp/chromedp#WaitVisible) |
+| Method Name    | GOLang method                                                                    |
+|----------------|----------------------------------------------------------------------------------|
+| waitReady      | [WaitReady](https://pkg.go.dev/github.com/chromedp/chromedp#WaitReady)           |
+| waitVisible    | [WaitVisible](https://pkg.go.dev/github.com/chromedp/chromedp#WaitVisible)       |
 | waitNotVisible | [WaitNotVisible](https://pkg.go.dev/github.com/chromedp/chromedp#WaitNotVisible) |
-| waitEnabled | [WaitEnabled](https://pkg.go.dev/github.com/chromedp/chromedp#WaitEnabled) |
-| waitSelected | [WaitSelected](https://pkg.go.dev/github.com/chromedp/chromedp#WaitSelected) |
+| waitEnabled    | [WaitEnabled](https://pkg.go.dev/github.com/chromedp/chromedp#WaitEnabled)       |
+| waitSelected   | [WaitSelected](https://pkg.go.dev/github.com/chromedp/chromedp#WaitSelected)     |
 | waitNotPresent | [WaitNotPresent](https://pkg.go.dev/github.com/chromedp/chromedp#WaitNotPresent) |
 
 Examples:
@@ -468,7 +469,8 @@ The page is deemed to be "quiet" when all the follow conditions remain true for 
 
 The behaviour can be modified using environment variables:
 
-| Variable name | Description |
-| ------------- | ----------- |
-| CHROMEDP_IGNORE_CLOCK_TICKS | If `true` then the logic does not check the brower's CPU usage. |
-| CHROMEDP_IDLE_COUNT | The number of seconds for which all the above conditions must match (default is 4). |
+| Variable name               | Description                                                                                         |
+|-----------------------------|-----------------------------------------------------------------------------------------------------|
+| CHROMEDP_IGNORE_CLOCK_TICKS | If `true` then the logic does not check the brower's CPU usage.                                     |
+| CHROMEDP_IDLE_COUNT         | The number of seconds for which all the above conditions must match (default is 4).                 |
+| CHROMEDP_DUMP_STUCK_PENDING | If not blank, then details of any requests that have not completed in time will be written there.   |

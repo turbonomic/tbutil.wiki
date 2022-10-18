@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 5 Oct 2022 |
+| Date           | 18 Oct 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 3.0f |
+| TBUtil version | 3.0g |
 
 This page describes how to install and configure the TBUtil ReportMailer Pod
 
@@ -20,6 +20,8 @@ The following table lists the Turbonomic versions that have been released in the
 | 8.2.6 .. 8.4.2           | 8.0.6           | Y                 |
 | 8.4.3 .. 8.5.6           | 8.3.2           | Y                 |
 | 8.5.7 .. 8.6.2           | 8.3.9           | Y                 |
+| 8.6.2 .. 8.6.3           | 8.5.3           | ?                 |
+| 8.6.4 .. 8.6.6           | 8.5.12          | ?                 |
 
 The tool has been tested against the following version combinations in our lab:
 
@@ -32,6 +34,8 @@ The tool has been tested against the following version combinations in our lab:
 | 8.6.0              | 8.3.9           |
 | 8.6.1              | 8.3.9           |
 | 8.6.2              | 8.3.9           |
+| 8.6.4              | 8.5.12          |
+
 
 ## Installing on Single-node OVA deployments
 
@@ -48,7 +52,7 @@ Use the Turbo UI (if not already done).
 Use the link below and copy the file to the /tmp directory of the Turbonomic instance.
 
 ```
-https://github.com/turbonomic/tbutil/releases/download/v3.0f/tbutil-reportmailer-k8s-3.0f.zip
+https://github.com/turbonomic/tbutil/releases/download/v3.0g/tbutil-reportmailer-k8s-3.0g.zip
 ```
 
 NB: If you use "curl" to download the file then you should first "cd" to "/tmp". Then you **must** use both the "-L" and "-O" options, like this..
@@ -86,7 +90,7 @@ Execute the following commands..
 
 ```
 cd
-sh deploy-tbutil-reportmailer-3.0f.sh -u
+sh deploy-tbutil-reportmailer-3.0g.sh -u
 ```
 
 If you want to delete the configuration of reports, credentials etc, then replace the lower case "-u" with an uppercase "-U" in the second of those commands (this would be the case when you wish perform a clean installation).
@@ -100,7 +104,7 @@ Run the following commands (NB: dont forget the "cd" which places you in the tur
 
 ```
  cd
- unzip /tmp/tbutil-reportmailer-k8s-3.0f.zip
+ unzip /tmp/tbutil-reportmailer-k8s-3.0g.zip
 ```
 
 
@@ -131,7 +135,7 @@ Run the following commands in the order shown (dont forget the initial "cd")..
 
 Answer the questions as follows:
    - **Flavour**: Grafana Report Emailer
-   - **Version**: 3.0f
+   - **Version**: 3.0g
    - **Namespace**: tbutil
    - **Repository**: No reachable repository
    - **Timezone**: Etc/GMT (or chose your local one)
@@ -143,7 +147,7 @@ Run the commands:
 
 ```
  cd
- sh deploy-tbutil-reportmailer-3.0f.sh -i
+ sh deploy-tbutil-reportmailer-3.0g.sh -i
 ```
 
 The command may ask you for some information.:
@@ -177,7 +181,7 @@ If you want to delete the POD but keep the configuration, then run the following
 
 ```
 cd
-sh deploy-tbutil-reportmailer-3.0f.sh -u
+sh deploy-tbutil-reportmailer-3.0g.sh -u
 ```
 
 If you want to delete the configuration as well, then use a capital "-U" instead of the lower case shown above. This option would be used when removing the entirely when it is no longer required or when a clean install is required.
@@ -190,7 +194,7 @@ Note that this approach assumes that you have kept the files created in the inst
 Refer to the Generic TBUtil pod installation instuctions at [K8S-INSTALL](K8S-INSTALL) but note:
 
 - Use the flavour name "reportmailer".
-- The steps for installing the unlock key and defining credentials are started for you automatically when you run the "deploy-tbutil-reportmailer-3.0f.sh" script, and they dont need to be re-run.
+- The steps for installing the unlock key and defining credentials are started for you automatically when you run the "deploy-tbutil-reportmailer-3.0g.sh" script, and they dont need to be re-run.
 
 
 ## Shell commands you might find useful.

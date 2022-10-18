@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 5 Oct 2022 |
+| Date           | 18 Oct 2022 |
 | Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 3.0f |
+| TBUtil version | 3.0g |
 
 
 ## Important notes
@@ -143,14 +143,11 @@ If your requirements include the mirroring of dashboards created by users other 
 
 Install the container as a K8S pod onto the warm instance by following [these instructions](K8S-INSTALL) using the word "hotwarm" as the pod flavour.
 
-In all the `kubectl` commands shown below, replace "{NAMESPACE}" with either "turbonomic" or "tbutil", depending on where you installed the pod.
-
 If your requirements include the mirroring of dashboards, then:
 * install the pod on the hot system as well, following the same instructions as above for the warm.
-* to avoid confusion: make sure you give the same answers to the "yamlmaker" questions that you used for the warm instance.
 * once the pod has been installed on the hot, give its "tbutil" user a temporary password..
-  * `kubectl -n {NAMESPACE} get pods`  (note the tbutil-hotwarm pod's full name)
-  * `kubectl -n {NAMESPACE} exec -ti {TBUTIL-HOTWARM-POD-FULL-NAME-HERE} -- sudo passwd tbutil`
+  * `kubectl get pods`  (note the tbutil-hotwarm pod's full name)
+  * `kubectl exec -ti TBUTIL-HOTWARM-POD-FULL-NAME-HERE -- sudo passwd tbutil`
   * note: you should NOT do this on the warm instance.
   * also note: this temporary password will be deleted for you automatically during the configuration process.
 
@@ -211,7 +208,7 @@ This step is not required if you are updating from the earlier release because t
 Execute an interactive BASH shell in the pod on the warm instance..
 
 ```shell
-kubectl -n {NAMESPACE} exec -it {TBUTIL-HOTWARM-POD-FULL-NAME-HERE} -- /bin/bash
+kubectl exec -it TBUTIL-HOTWARM-POD-FULL-NAME-HERE -- /bin/bash
 ```
 
 From inside the pod, run the command "hot-warm-setup" to set up the credentials for local (warm) and remote (hot) instances and define the time when the script should run.
@@ -244,7 +241,7 @@ If the "hot" system fails, the steps to take are.
     - Settings / Policies / Defaults / Global Defaults / Disable all actions = on
 - Shut the hot system down completely (prevent it from restarting).
 - Scale down the tbutil-hotwarm pod on the warm system using the command:
-    - `kubectl -n {NAMESPACE} scale --replicas=0 deploy/tbutil-hotwarm`
+    - `kubectl scale --replicas=0 deploy/tbutil-hotwarm`
 - Turn actions on in the warm instance using the UI
     - Settings / Policies / Defaults / Global Defaults / Disable all actions = off
 
@@ -262,7 +259,7 @@ Once the "hot" is ready to be restarted, take these steps in this order..
 - Turn actions on in the "hot" instance (if they are currently off).
     - Settings / Policies / Defaults / Global Defaults / Disable all actions = off
 - Re-Start the tbutil-hotwarm pod on the warm system using the command:
-    - `kubectl -n {NAMESPACE} scale --replicas=1 deploy/tbutil-hotwarm`
+    - `kubectl scale --replicas=1 deploy/tbutil-hotwarm`
 - If your use-case involves mirroring dashboards created by users other than the administrator, then make sure the tbutil-hotwarm pod is present and running on the hot instance too. If it's not, then re-install it and re-run the configuration step from the warm (see the instructions above).
 
 
@@ -383,5 +380,5 @@ hot tbutil save local credentials
 If you update the version of your Turbonomic (or CWOM) instances you may well find that the tbutil-hotwarm pod has been terminated. If this happens, you will need to run the following command on the warm instance (and the hot, if you have configured full dashboard backup)..
 
 ```bash
-kubectl -n {NAMESPACE} scale deploy/tbutil-hotwarm --replicas=1
+kubectl scale deploy/tbutil-hotwarm --replicas=1
 ```

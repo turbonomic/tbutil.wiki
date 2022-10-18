@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 3.0f JS formatters and TBScripts
+# Add-ins available to TBUtil 3.0g JS formatters and TBScripts
 
-*Last updated: 20 Sep 2022*
+*Last updated: 17 Oct 2022*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
