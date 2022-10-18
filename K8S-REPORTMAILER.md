@@ -20,8 +20,8 @@ The following table lists the Turbonomic versions that have been released in the
 | 8.2.6 .. 8.4.2           | 8.0.6           | Y                 |
 | 8.4.3 .. 8.5.6           | 8.3.2           | Y                 |
 | 8.5.7 .. 8.6.2           | 8.3.9           | Y                 |
-| 8.6.2 .. 8.6.3           | 8.5.3           | ?                 |
-| 8.6.4 .. 8.6.6           | 8.5.12          | ?                 |
+| 8.6.2 .. 8.6.3           | 8.5.3           | Y                 |
+| 8.6.4 .. 8.6.6           | 8.5.12          | Y                 |
 
 The tool has been tested against the following version combinations in our lab:
 
