@@ -5,6 +5,7 @@
 - **On single-node OVA deployments**
 - **Using the public docker hub**
 
+> **NOTE: 27 Feb 2023 - These instructions do NOT cover Turbonomic installations initially built from the 8.7.5 of later OVA, including installations upgraded from that starting point. These systems use containerd instead of docker. I am working on an approach for containerd-based installs, so keep an eye on this page for updates**
 
 ---
 
