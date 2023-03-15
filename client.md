@@ -147,6 +147,19 @@ For example - deleting a group who's UUID is known ...
 var rtn = client.http.delete("/groups/"+group_uuid, null, null);
 ```
 
+### {client}.http.download(path, options)
+
+Allows access to any Turbonomic API call that uses the "GET" web method, but it writes the raw returned body to a 
+temporary file instead of returning it to the caller. This is useful for running APIs that return large data sets. 
+The return value is an object with the following fields..
+
+| Name      | Description                                          |
+|-----------|------------------------------------------------------|
+| fileName  | The name of the created temporary file               |
+| size      | The file size in bytes.                              |
+| status    | The HTTP return status code.                         |
+| headers   | The HTTP headers from the response (lower-case keys) |
+
 
 ### {client}.http.get(path, options)
 

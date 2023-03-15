@@ -3,7 +3,7 @@
 **Usage:**
 
 ```
-tbutil [{cred}] list [active|idle] [hybrid|cloud|onprem] vms [-l|-j|-s ..|-y|-x ..] [-columns ..] [-aspects] [-jsfilter ..] [-q ..] [-scope ..] [-show-targets]
+tbutil [{cred}] list [active|idle] [hybrid|cloud|aws|azure|gcp|onprem] vms [-l|-j|-s ..|-y|-x ..] [-columns ..] [-aspects] [-jsfilter ..] [-q ..] [-scope ..] [-show-targets] [-show-tiers]
 ```
 
 Lists the Virtual Machines known to Turbonomic.
@@ -44,6 +44,8 @@ The `-scope` option can be used to specified the UUID of a scope object (eg: a g
 
 The `-show-targets` option can be used to include a column in the listing that gives the name of target that manages each VM.
 
+The `-show-tiers` option can be used to include a column in the listing that gives the cloud tier name of for the VM. This cant be used with the "onprem" option.
+
 The command's output can be filtered by state..
 
 | State | Meaning |
@@ -52,10 +54,13 @@ The command's output can be filtered by state..
 | idle | Limit the list to VMs that are flagged as IDLE. |
 | active | Limit the list to VMs that are flagged as ACTIVE. |
 
-And/Or it can be filtered by environment type..
+And/Or it can be filtered by environment or provider type..
 
 - hybrid
 - cloud
+- aws
+- azure
+- gcp
 - onprem
 
 Examples:

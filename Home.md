@@ -1,16 +1,16 @@
-# **TbUtil 3.0g - Wiki Home Page**
+# **TbUtil 3.0h - Wiki Home Page**
 
-Date: Tue 18 Oct 08:33:03 BST 2022
+Date: Wed 15 Mar 08:36:41 GMT 2023
 
 Welcome to the TbUtil documentation wiki!
 
-"tbutil" is a swiss-army-knife command line utility for accessing a running Turbonomic instance using the REST API (and other access methods). The utility provides a number of low and high level function abstractions, the full list of which can be displayed by running "tbutil" with no command line arguments.
+"tbutil" is a swiss-army-knife command line utility for accessing a running Turbonomic instance using the REST API (and a variety of other access methods). The utility provides a number of low and high level function abstractions. Help on the available sub-commands is available by running `tbutil` with no arguments.
 
 64-bit executable binaries are available for the Linux, MAC (aka "Darwin") and Windows operating systems.
 
-The tool is written in the Golang and JavaScript languages and makes extensive use of the Turbnomic GoLang API client library (turbo-api-client-lib).
+The tool is written in the Golang and JavaScript languages.
 
-TButil includes an embedded JavaScript engine that can be used to format the output of queries or drive the API directly. A slightly extended instance of the pure-go "[OTTO](Otto)" JavaScript engine is used for this purpose. Note: "[OTTO](Otto)" is *not* "NODEJS", and attention has been paid to keeping scripts as simple as possible (there is no need to wrestle with the complexities of asynchronous I/O or promises).
+TButil includes an embedded JavaScript engine that can be used to format the output of queries or drive the API directly. A slightly extended instance of the pure-go "[OTTO](Otto)" JavaScript engine is used for this purpose. Note: "[OTTO](Otto)" is *not* "NODEJS", and attention has been paid to keep the writing of scripts as simple as possible (there is no need to wrestle with the complexities of asynchronous I/O or promises).
 
 
 ## Documentation

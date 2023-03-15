@@ -4,8 +4,6 @@ Select the entry from the tables below that matches the Turbonomic deployment st
 
 ## Single node OVA deployments
 
-> **NOTE: 27 Feb 2023 - you may experience problems running tbutil PODs in Turbonomic installations initially built from the 8.7.5 or later OVA, including installations upgraded from that starting point. These systems use containerd instead of docker. I am working on testing and documenting the approach for these systems.**
-
 | Click                             | Container Repository        |
 | --------------------------------- | --------------------------- |
 | [click here](install_offline_ova) | None (off-line)             |

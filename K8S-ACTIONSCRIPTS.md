@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 18 Oct 2022 |
-| Author         | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil version | 3.0g |
+| Date           | 15 Mar 2023 |
+| Author         | Chris Lowth - christopher.lowth@ibm.com |
+| TBUtil version | 3.0h |
 
 
 The TBUtil actionscript flavoured pod provides a useful base for writing Turbonomic actions scripts, and a tool to assist in deploying them.
@@ -14,7 +14,7 @@ It also provides a couple of dummy template scripts that do nothing, but that ca
 
 ## Action scripts - product documentation
 
-Turbonomic action scripts are documented in the product's on-line user guide, which you can read at https://docs.turbonomic.com.
+Turbonomic action scripts are documented in the product's on-line user guide, which you can read at https://www.ibm.com/docs/en/tarm .
 
 To find the relevant section, select the html version of the user guide and browse to..
 - Turbonomic reference / Working with policies / Automation policies / Deploying Action Scripts

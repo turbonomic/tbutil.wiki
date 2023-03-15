@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 3.0g JS formatters and TBScripts
+# Add-ins available to TBUtil 3.0h JS formatters and TBScripts
 
-*Last updated: 17 Oct 2022*
+*Last updated: 1 Mar 2023*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -10,6 +10,18 @@ Note: the selection of features and functions available to scripts depends on th
 | Table output | A small subset of the built-in subcommands write sophisticated tables when the "-x" option is used. In a few cases, embedded JS scripts are used for this. In such cases, the script has an additional set of functions avalable to assist in formatting the output.  |
 | Pure-JavaScript sub-commands | Some subcommands are written purely in embedded JS. They have a handful of additional functions that allow them to perform API calls, inspect the command line arguments and handle secret payload content. |
 | TB Scripts | x |
+
+## access(filename)
+
+If the file exists and can be reached, then this function returns a string that indicates the access rights granted to the current user. The string can consist of any combination of.
+
+| Flag | Meaning |
+| ---- | ------- |
+| r    | Readable |
+| w    | Writable |
+| x    | Executable (for files) or Traversable (for directories) |
+
+If the file does not exist or cannot otherwise be reached, then an error is thrown. If the error is "permission denied" then that refers to one of the directories traversed while reaching the file (not the access rights of the file itself).
 
 
 ## args[ ]
@@ -448,38 +460,48 @@ var pathDirs = getenv("PATH").split(":");
 
 Some special env_var_name strings are handled...
 
-| Name | Description |
-| ---- | ----------- |
-| @CWD | The current working directory. |
-| @EGID | The effective group ID (-1 on Windows). |
-| @EUID | The effective user ID (-1 on Windows). |
-| @EXECUTABLE | The path name for the tbutil or tbscript executable that started the current process. |
-| @GID | The group ID (-1 on Windows). |
-| @GROUPS | The list of the numeric ids of groups that the caller belongs to (null on Windows). |
-| @HOSTNAME | The host name reported by the kernel. |
+| Name                     | Description |
+|--------------------------| ----------- |
+| @CWD                     | The current working directory. |
+| @EGID                    | The effective group ID (-1 on Windows). |
+| @EUID                    | The effective user ID (-1 on Windows). |
+| @EXECUTABLE              | The path name for the tbutil or tbscript executable that started the current process. |
+| @GID                     | The group ID (-1 on Windows). |
+| @GOARCH                  | The architecture for which this binary was compilted from GO sources. |
+| @GOOS                    | The OS for which this binary was compilted from GO sources. |
+| @GOROOT                  | The GOROOT directory used during the build process. |
+| @GOVERSION               | The version of GO used to compile this binary. |
+| @GROUPS                  | The list of the numeric ids of groups that the caller belongs to (null on Windows). |
+| @HOSTNAME                | The host name reported by the kernel. |
 | @IS_CLASSIC_OVA_PLATFORM | Boolean: is this a classic OVA-built platform? |
-| @IS_DARWIN | Boolean: is this a MAC (Darwin) platform? |
-| @IS_DYNAMIC | Boolean: is this a dynamic-build version of the tool? |
-| @IS_LINUX | Boolean: is this a Linux platform? |
-| @IS_LOCAL_PLATFORM | Boolean: is this a Turbonomic VM platform? |
-| @IS_WINDOWS | Boolean: is this a Windows platform? |
-| @IS_XL_OVA_PLATFORM | Boolean: is this an XL OVA-built platform? |
-| @IS_XL_CONTAINER | Boolean: is this an XL K8S pod? |
-| @ISSUEDTO | The name (or email address) of the person to whom this copy of tbutil has been issued to |
-| @ISSUEEXPIRES | The time and date (if any) when the issue key expires (format: yyyy-mm-dd hh:mm), otherwise null. |
-| @LOCAL_IP | The local IP address (if possible to determine), or null. |
-| @MACHINE_ID | The real (or synthetic) machine ID. |
-| @PATH | The system path, as a list of directory names. |
-| @PID | The process ID of the tbutil/tbscript process. |
-| @PPID | The parent process ID of the tbutil/tbscript process. |
-| @UID | The user ID (-1 on Windows). |
-| @TWIDTH | The width of the terminal (or null) |
-| @THEIGHT | The height of the terminal (or null) |
-| @USECASE | The use case embedded in the active unlock key. |
-| @USERHOMEDIR | The current user's home directory. On Unix, including macOS, it returns the $HOME environment variable. On Windows, it returns %USERPROFILE%. |
-| @USERCACHEDIR | The default root directory to use for user-specific cached data. Users should create their own application-specific subdirectory within this one and use that. On Unix systems, it returns $XDG_CACHE_HOME if non-empty, else $HOME/.cache. On Darwin, it returns $HOME/Library/Caches. On Windows, it returns %LocalAppData%. |
-| @USERCONFIGDIR | The default root directory to use for user-specific configuration data. Users should create their own application-specific subdirectory within this one and use that. On Unix systems, it returns $XDG_CONFIG_HOME if non-empty, else $HOME/.config. On Darwin, it returns $HOME/Library/Application Support. On Windows, it returns %AppData%. |
-| * | The list of available environment variable names (excluding the "@..." ones). |
+| @IS_DARWIN               | Boolean: is this a MAC (Darwin) platform? |
+| @IS_DYNAMIC              | Boolean: is this a dynamic-build version of the tool? |
+| @IS_IN_K8S_CLUSTER       | Boolean: is a POD in a K8S cluster? |
+| @IS_LINUX                | Boolean: is this a Linux platform? |
+| @IS_LOCAL_PLATFORM       | Boolean: is this a Turbonomic VM platform? |
+| @IS_TEST_PLATFORM        | Boolean: is this the tbutil test/dev platform? |
+| @IS_WINDOWS              | Boolean: is this a Windows platform? |
+| @IS_XL_CONTAINER         | Boolean: is this an XL K8S pod? |
+| @IS_XL_K8S_CONTAINERD    | Boolean: is this the "node" of a containerd-based K8S system? |
+| @IS_XL_K8S_DOCKER        | Boolean: is this the "node" of a docker-based K8S system? |
+| @IS_XL_OVA_PLATFORM      | Boolean: is this an XL OVA-built platform? |
+| @ISSUEDTO                | The name (or email address) of the person to whom this copy of tbutil has been issued to |
+| @ISSUEEXPIRES            | The time and date (if any) when the issue key expires (format: yyyy-mm-dd hh:mm), otherwise null. |
+| @LOCAL_IP                | The local IP address (if possible to determine), or null. |
+| @MACHINE_ID              | The real (or synthetic) machine ID. |
+| @PATH                    | The system path, as a list of directory names. |
+| @PID                     | The process ID of the tbutil/tbscript process. |
+| @PPID                    | The parent process ID of the tbutil/tbscript process. |
+| @SCRIPTNAME              | The name of the script being run. |
+| @THEIGHT                 | The height of the terminal (or null) |
+| @THREADID                | The ID of the current GO thread. |
+| @TWIDTH                  | The width of the terminal (or null) |
+| @UID                     | The user ID (-1 on Windows). |
+| @USECASE                 | The use case embedded in the active unlock key. |
+| @USERCACHEDIR            | The default root directory to use for user-specific cached data. Users should create their own application-specific subdirectory within this one and use that. On Unix systems, it returns $XDG_CACHE_HOME if non-empty, else $HOME/.cache. On Darwin, it returns $HOME/Library/Caches. On Windows, it returns %LocalAppData%. |
+| @USERCONFIGDIR           | The default root directory to use for user-specific configuration data. Users should create their own application-specific subdirectory within this one and use that. On Unix systems, it returns $XDG_CONFIG_HOME if non-empty, else $HOME/.config. On Darwin, it returns $HOME/Library/Application Support. On Windows, it returns %AppData%. |
+| @USERHOMEDIR             | The current user's home directory. On Unix, including macOS, it returns the $HOME environment variable. On Windows, it returns %USERPROFILE%. |
+| *                        | The list of available environment variable names (excluding the "@..." ones). |
 
 
 ## go(function_reference, arguments ...)
@@ -718,33 +740,33 @@ function myHandlerFunction(writer, request)
 
 The `writer` argument is of type `TBHttpResponseWriter` and has the following methods...
 
-| Signature | Description |
-| --------- | ------------|
-| setStatus(number) | Set the HTTP response status code. Eg 404 for "Not found". |
-| addHeader(name, value) | Append a header, Eg: "Content-Type", "application/json". |
-| setHeader(name, value) | Set the header, deleting all existing headers with the same name. |
-| getHeader(name) | Get all values of headers with the specified name. The return is an array. |
-| delHeader(name) | Delete all headers with the specified name. |
-| print(value ...) | Write the values to the body of the response. |
-| println(value ...) | As "print()" but add a newline at the end. |
-| printf(format, value ...) | as "print()" but using a GO formatting string. |
-| printJson(value) | Write a human-readable representation of the value as a JSON document to the body of the response. |
-| copyFile(fileName) | Copy the contents of the file to the body without loading it all into memory. |
-| template(fileName, argMap, funcMap) | Writes the contents of the template file (see the `template` function) |
+| Signature                           | Description                                                                                        |
+|-------------------------------------|----------------------------------------------------------------------------------------------------|
+| setStatus(number)                   | Set the HTTP response status code. Eg 404 for "Not found".                                         |
+| addHeader(name, value)              | Append a header, Eg: "Content-Type", "application/json".                                           |
+| setHeader(name, value)              | Set the header, deleting all existing headers with the same name.                                  |
+| getHeader(name)                     | Get all values of headers with the specified name. The return is an array.                         |
+| delHeader(name)                     | Delete all headers with the specified name.                                                        |
+| print(value ...)                    | Write the values to the body of the response.                                                      |
+| println(value ...)                  | As "print()" but add a newline at the end.                                                         |
+| printf(format, value ...)           | as "print()" but using a GO formatting string.                                                     |
+| printJson(value)                    | Write a human-readable representation of the value as a JSON document to the body of the response. |
+| copyFile(fileName)                  | Copy the contents of the file to the body without loading it all into memory.                      |
+| template(fileName, argMap, funcMap) | Writes the contents of the template file (see the `template` function)                             |
 
 Tne `request` argument is of type `TBHttpRequest` and has the following methods and attributes...
 
-| Signature / Name | Description |
-| ---------------- | ----------- |
-| getHeader(name) | Get all values of headers with the specified name. The return is an array.  |
-| method | Attribute containing the request method (eg: "GET" or "POST"). |
-| protocol | Attribute containing the protocol string ("http" or "https"). |
-| host | Attribute containing the host name or IP used by the client when making the request. |
-| remoteAddr | Attribute containing the client's IP address. |
-| body | Attribute containing the text of the request body. |
-| path | Attribute containing the request URL path. |
-| query | Attribute containing the raw request URL query string. |
-| params | An object containing a map of the URL query parameters. |
+| Signature / Name | Description                                                                          |
+|------------------|--------------------------------------------------------------------------------------|
+| getHeader(name)  | Get all values of headers with the specified name. The return is an array.           |
+| method           | Attribute containing the request method (eg: "GET" or "POST").                       |
+| protocol         | Attribute containing the protocol string ("http" or "https").                        |
+| host             | Attribute containing the host name or IP used by the client when making the request. |
+| remoteAddr       | Attribute containing the client's IP address.                                        |
+| body             | Attribute containing the text of the request body.                                   |
+| path             | Attribute containing the request URL path.                                           |
+| query            | Attribute containing the raw request URL query string.                               |
+| params           | An object containing a map of the URL query parameters.                              |
 
 
 Here is an example "hello world" server that returns the text "Hello world" when you browse to the URL `http://serverName:8111/hello`.
@@ -921,24 +943,24 @@ Objects of the `Logger` class can be used to write log messages in a controlled 
 
 Logger objects can be created as follows..
 
-| Syntax               | Result |
-| -------------------- | ------ |
-| new Logger()         | Log messages are written to the standard error device handle. |
-| new Logger("on")     | Log messages are written to the standard error device handle. |
-| new Logger(fileName) | Log messages are written to the specified file. |
-| new Logger(null)     | Log messages are not written. |
-| new Logger("off")    | Log messaages are not written. |
-| new Logger(object_or_plugin_ref) | Log messages are written using the `log(progName, message)` method of the object or plugin. |
-| new Logger(function) | Log messages are written using the function which must take 2 arguments: progName and message. |
-| new Logger("syslog") | Write to the system logger (Not on Windows). |
+| Syntax                           | Result                                                                                         |
+|----------------------------------|------------------------------------------------------------------------------------------------|
+| new Logger()                     | Log messages are written to the standard error device handle.                                  |
+| new Logger("on")                 | Log messages are written to the standard error device handle.                                  |
+| new Logger(fileName)             | Log messages are written to the specified file.                                                |
+| new Logger(null)                 | Log messages are not written.                                                                  |
+| new Logger("off")                | Log messaages are not written.                                                                 |
+| new Logger(object_or_plugin_ref) | Log messages are written using the `log(progName, message)` method of the object or plugin.    |
+| new Logger(function)             | Log messages are written using the function which must take 2 arguments: progName and message. |
+| new Logger("syslog")             | Write to the system logger (Not on Windows).                                                   |
 
 The methods provided by the created object take the following action if logging is active but do nothing if logging is turned off.
 
-| Method | Action |
-| ------ | ------ |
-| print(message, ...) | the messages are written. |
+| Method              | Action                                                     |
+|---------------------|------------------------------------------------------------|
+| print(message, ...) | the messages are written.                                  |
 | fatal(message, ...) | the messages are written and the script exits with code 1. |
-| throw(message, ...) | the messages are written and an error is thrown. |
+| throw(message, ...) | the messages are written and an error is thrown.           |
 
 The global variable "logger" is defined using the value of the TURBO_LOG environment variable. If the env var is not specified, the "off" is the default setting.
 
@@ -1006,9 +1028,9 @@ Note: `newClient` ignores the TURBO_CACHE_TIME and TURBO_CACHE_DIR environment v
 
 If `options` is specified, then it should be a JavaScript object containing the options to apply to the connection. The following options are supported:
 
-| Option | Description |
-| ------ | ----------- |
-| timeout | see the `setTimeout` method |
+| Option      | Description                                                                                                                                                                                 |
+|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| timeout     | see the `setTimeout` method                                                                                                                                                                 |
 | skipSwagger | if true, then the client will not download the swagger description and so will not include the API methods declared in it. You can still use the "`client.http` and other built-in methods. |
 
 
@@ -1043,9 +1065,14 @@ Executes the specified code (which is passed as a string) in the JSVM. The value
 Returns a new, random UUID string.
 
 
-## openTextFile(fileName)
+## openTextFile(fileName[, options])
 
 Open a text file for line-by-line reading.
+
+`options` is a string of characters with the following meanings..
+
+- "l": The file is locked (until closed). Note: this option is not supported on Windows.
+- All other characters are silently ignored.
 
 The returned value is an object from which the following calls can be made..
 
@@ -1221,6 +1248,15 @@ Only one of the "sort" options and only one of the "filter" options can be speci
 Spaces and commas can be included and are ignored.
 
 Options can be specified in either upper or lower case.
+
+
+## readKey(waitTime)
+
+Waits for the user to press a key on the keyboard, and returns the entire raw string generated by the key press. For example, "\0x1bJ" (escape J) would be returned if the user presses ALT-J.
+
+The `waitTime` specifies the number of seconds to wait. It can be fractional (so a value of 0.5 causes the function to wait for half a second). If `waitTime` is zero, then the function doesnt wait but returns immediately. If the `waitTime` is negative, then the function doesnt time out. If the specified `waitTime` expires before a key is pressed, the function returns an empty string.
+
+If the standard input is not a tty, then the function throws a system error ("inappropriate ioctl for device").
 
 
 ## require(module_name_or_path [, arguments])
@@ -1439,20 +1475,31 @@ return 0;
 ```
 
 
-## startProgram(path, argsArray)
+## startProgram(path, argsArray[, options])
 
-Runs the specified external program as a separate process, with the specified arguments passed to it.
+Runs the specified external program as a separate bacground process, with the specified arguments passed to it.
 
-The standard output and error are discarded.
+The optional "options" object may have the following fields..
 
-The call returns PID of the started program.
+| Field name | Default value | Description |
+| ---------- | ------------- | ----------- |
+| stdout     | false         | If true, then the child process uses the same stdout handle as the parent. If a string is specified, then stdout is redirected to the named file. |
+| stderr     | false         | If true, then the child process uses the same stderr handle as the parent. If a string is specified, then stderr is redirected to the named file. |
+| stdin      | false         | If true, then the child process uses the same stdin handle as the parent. If a string is specified, then stdin is taken from the named file. |
+| foreground | false         | If true, the process is a flagged a forground process - allowing it to read from the tty. |
 
-Use "stopProgram" to kill it (if it is still running) and clean up.
 
+The call returns an object that can be used to call the following methods..
 
-## stopProgram(pid)
+| Name | Description |
+| ---- | ----------- |
+| running | returns a boolean which will be `true` if the process is running, otherwise `false`. |
+| stop | kills the process. |
+| wait | wait for the proces to end. |
+| status | returns the integer exit status or -1. |
+| error | returns the os-level error code associated with the starting of the process. |
 
-Stops the program started using the `startProgram` function, above.
+Note: this function is only implemented on Linux systems.
 
 
 ## {string}.contains(sub_string)
@@ -1746,6 +1793,8 @@ The "options" argument is a string containing any combination of:
 * "a": the output is appended to the exsting content of the file (if any)
 * "b": the string is encoded in base64. The decoded version will be written.
 * "h": the string is encoded in hex. The decoded version will be written.
+* "l": the file is locked (exclusively) write writing (this option is not supported on Windows).
+* "x": exclusive mode: viz - the file must not pre-exist
 * all other characters are silently ignored.
 
 The default value of `options` is an empty string (so: the output replaces the file contents entirely).

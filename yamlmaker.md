@@ -1,6 +1,6 @@
-# TBUtil 3.0g - yamlmaker
+# TBUtil 3.0h - yamlmaker
 
-*Last updated: 17 Oct 2022*
+*Last updated: 13 Mar 2023*
 
 The "yamlmaker" tool creates the yaml files needed to deploy one of the TbUtil K8S pods, along with a shell script to apply them and make any other changes required.
 
@@ -16,17 +16,21 @@ Usage is:
 
 Where:
 
-| Option | Description |
-| ------ | ----------- |
-| -a     | Ask all possible questions (even about things that are normally gleaned from the cluster automatically). |
-| -n     | Dont display the UI but use values gleaned by interrogating the Kubernetes cluster and optionally overridden using environment vars. |
-| -N     | Dont display the UI but use only the default answers to all questions (dont interrogate the Kubernetes cluster). Optionally override some values using environment vars. |
-| -P     | Allow the user to select pre-release / developer use cases (see the "FLAVOUR" section, below). |
-| -k {prog} | The name (or path) of the program to use in place of kubectl (eg: 'oc'). The command must understand some base kubectl subcommands. If a login is needed to access your cluser, then you should do that BEFORE running yamlmaker. |
-| -e {n=v} | Set environment variable 'n' to value 'v' |
-| -p {name} | Specify the pod name to use in place of the auto-generated one. |
+| Option    | Description                                                                                                                                                                                                                          |
+|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| -b        | Batch mode: Dont display the UI but use values gleaned by interrogating the Kubernetes cluster and optionally overridden using environment vars.                                                                                     |
+| -c        | Store credentials etc in consul (experimental).                                                                                                                                                                                      |
+| -e {n=v}  | Set environment variable 'n' to value 'v'                                                                                                                                                                                            |
+| -k {prog} | Set the name (or path) of the program to use in place of kubectl (eg: 'oc'). The command must understand some base kubectl subcommands. If a login is needed to access your cluser, then you should do that BEFORE running yamlmaker. |
+| -i {key}  | Set the issue (aka: unlock) key for tbutil                                                                                                                                                                                           |
+| -L        | Allow use of the Turbonomic EMEA team local lab repos.                                                                                                                                                                               |
+| -N        | Dont display the UI but use only the default answers to all questions (dont interrogate the Kubernetes cluster). You canoptionally override some values using environment vars.                                                      |
+| -n {name} | Specify the Turbonomic system namespace. The default is 'turbonomic' (NB: it cannot be 'tbutil')                                                                                                                                     |
+| -P        | Allow pre-release, experimental and developer flavours too                                                                                                                                                                           |
+| -p {name} | Specify the pod name to use instead of the auto-generated one                                                                                                                                                                        |
+| -v {ver}  | Override the tbutil version number.                                                                                                                                                                                                  |
 
-(Note: -a, -n and -N cannot be used together)
+(Note: -b and -N cannot be used together)
 
 ## Environment variables
 
@@ -37,37 +41,37 @@ Note: environment variables are not used if you dont specify "-n" or "-N".
 
 ### FLAVOUR
 
-| Value | Description | Developer Pod? |
-| ----- | ----------- | -------------- |
-| actionscripts | Action Scripts | Y |
-| arango | Experimental ArangoDB export | Y |
-| adoption | Adoption Review | - |
-| base | Base (mimimal) | Y |
-| chromedp | Chrome DP | Y |
-| flexera | Flexera integration (deprecated) | Y |
-| full | Full (all features in one) | Y |
-| hotwarm | Hot/Warm Backup | - |
-| reportmailer | Extract and mail PDF reports and CSV tables from Turbo's embedded reporting system. | - |
+| Value           | Description                                                                         | Developer Pod? |
+|-----------------|-------------------------------------------------------------------------------------|----------------|
+| actionscripts   | Action Scripts                                                                      | Y              |
+| arango          | Experimental ArangoDB export                                                        | Y              |
+| adoption        | Adoption Review                                                                     | -              |
+| base            | Base (mimimal)                                                                      | Y              |
+| chromedp        | Chrome DP                                                                           | Y              |
+| flexera         | Flexera integration (deprecated)                                                    | Y              |
+| full            | Full (all features in one)                                                          | Y              |
+| hotwarm         | Hot/Warm Backup                                                                     | -              |
+| reportmailer    | Extract and mail PDF reports and CSV tables from Turbo's embedded reporting system. | -              |
 
-The flavours marked as "Dev Pod" are normally hidden from the yamlmaker user interface. You need to specified the option "-P" to allow them to be selected.
+The flavours marked as "Developer Pod" are normally hidden from the yamlmaker user interface. You need to specified the option "-P" to allow them to be selected.
 
 
 ### NAMESPACE
 
-| Value | Description |
-| ----- | ----------- |
+| Value      | Description                                       |
+|------------|:--------------------------------------------------|
 | turbonomic | turbonomic - The Turbonomic application namespace |
-| tbutil | tbutil     - A namespace dedicated to TBUtil PODs |
+| tbutil     | tbutil     - A namespace dedicated to TBUtil PODs |
 
 
 ### SOURCE
 
-| Value | Description |
-| ----- | ----------- |
-| dockerHub | Public Docker Hub (internet access available) |
+| Value        | Description                                         |
+|--------------|:----------------------------------------------------|
+| dockerHub    | Public Docker Hub (internet access available)       |
 | privateRepos | Private Repository (you will need to edit the yaml) |
-| offLine | No Reachable Repository (off-line deployment) |
-| labRepos | Turbonomic's in-house Lab Repository |
+| offLine      | No Reachable Repository (off-line deployment)       |
+| labRepos     | Turbonomic's in-house Lab Repository                |
 
 
 ### TIMEZONE
@@ -86,4 +90,4 @@ Valid examples:
 
 The version of tbutil being deployed.
 
-If uses a combination of numbers and letters, like this: "3.0g".
+It uses a combination of numbers and letters, like this: "3.0h".

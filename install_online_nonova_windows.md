@@ -11,9 +11,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 18 Oct 2022 |
-| Author | Chris Lowth - chris.lowth@turbonomic.com |
-| TBUtil Version | 3.0g |
+| Date | 15 Mar 2023 |
+| Author | Chris Lowth - christopher.lowth@ibm.com |
+| TBUtil Version | 3.0h |
 
 ***Note: In the following instructions, the string "{FLAVOUR}" should be replaced by the relevant flavour name (from the "Name" column of the "Container Flavours" table below).***
 
@@ -54,7 +54,7 @@ The following flavours are currently available:
 In order to install a TbUtil pod you will need:
 
 
-- the current version of the [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0g/yamlmaker.exe) tool.
+- the current version of the [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0h/yamlmaker.exe) tool.
 
 
 In order to run the software in the pod, once installed, you will need:
@@ -89,7 +89,7 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0g/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
+1. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0h/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
 
 
 
@@ -108,7 +108,7 @@ In order to run the software in the pod, once installed, you will need:
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install (if not the one already selected). |
-     | TBUtil Pod Version | enter "3.0g" or other TbUtil version if needed (you normally dont need to change this). |
+     | TBUtil Pod Version | enter "3.0h" or other TbUtil version if needed (you normally dont need to change this). |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Contaimer image repository  | Press the space bar to select the repository to use.<br>Select **"Public Docker Hub"**. |
      | Timezone    | Press the space bar to select the desired timezone. Note that GMT and UTC timezones are in the "Etc" category (eg: Etc/UTC). |
@@ -123,15 +123,15 @@ In order to run the software in the pod, once installed, you will need:
    - This will create one or more yaml files, a shell script file and potentially display some warning messages (which you should read and take action on).
 
 3. Review the created yaml files and make any required edits (including those mentioned in the warnings displayed by the tool). The files that are created will be listed against the message "`**** Written: `" displayed when the tool finishes. There are two possible files to check, depending on your answers to the questions and the status of the K8S cluster..
-   - `deploy-tbutil-{FLAVOUR}-3.0g.yaml`
-   - `pv-tbutil-{FLAVOUR}-3.0g.yaml`
+   - `deploy-tbutil-{FLAVOUR}-3.0h.yaml`
+   - `pv-tbutil-{FLAVOUR}-3.0h.yaml`
 
 
 4. Apply the yaml files to the K8S cluster.
-   - If a "pv-tbutil-{FLAVOUR}-3.0g.yaml" file was created, apply it first:
-      - `kubectl apply -f pv-tbutil-{FLAVOUR}-3.0g.yaml`
+   - If a "pv-tbutil-{FLAVOUR}-3.0h.yaml" file was created, apply it first:
+      - `kubectl apply -f pv-tbutil-{FLAVOUR}-3.0h.yaml`
    - Apply the main deployment and service object definitions:
-      - `kubectl apply -f deploy-tbutil-{FLAVOUR}-3.0g.yaml`
+      - `kubectl apply -f deploy-tbutil-{FLAVOUR}-3.0h.yaml`
 
 5. Check the status of the pod using the following command (where {NAMESPACE} should be replaced with "turbonomic" or "tbutil", depending on the answer you gave to the namespace question asked by [yamlmaker](yamlmaker)).
    - `kubectl get pods -n {NAMESPACE}`
@@ -146,11 +146,11 @@ In order to run the software in the pod, once installed, you will need:
 > <pre>
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti deploy/tbutil-hotwarm -- /bin/bash</b>
 > 
-> TBUTIL: Unsupported Software, Copyright (C) Turbonomic {2018..2022}
-> GIT Tag     : 3.0g
-> Commit Hash : ae8fd5cb19c57dbf1cd2d4dbe0ecb6b384f0e92e
-> Commit Time : 2022-10-18 07:40:36 +0100
-> Build Time  : : 2022-10-18 07:44:34 +0100
+> TBUTIL: Unsupported Software, Copyright (C) Turbonomic {2018..2023}
+> GIT Tag     : 3.0h
+> Commit Hash : 2f40520af90898386be1a7c5268555a38a0287c2
+> Commit Time : 2023-03-14 15:56:55 +0000
+> Build Time  : : 2023-03-14 15:59:12 +0000
 > 
 > Unlock key not found
 > **********************************************
