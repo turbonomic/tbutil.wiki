@@ -1,6 +1,9 @@
 ## Credentials
 
-Note: the approach for configuring credentials for IWO is described in the [IWO](IWO) document. What follows refers to Turbonomic and CWOM variants only.
+Note 1: the approach for configuring credentials for IWO is described in the [IWO](IWO) document. What follows refers to Turbonomic and CWOM variants only.
+
+Note 2: After reading this page, refer to [SSO](SSO) if your Turbonomic instance uses SSO/SAML authentication.
+
 
 Before using "tbutil" you need to determine the API user name, password and IP address or hostname of the Turbonomic VM and an optional port number (if not the default).
 

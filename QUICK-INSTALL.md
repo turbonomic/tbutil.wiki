@@ -1,6 +1,6 @@
-# TBUtil 3.0h Quick Install Guide.
+# TBUtil 3.0i Quick Install Guide.
 
-*Last updated: 22 Aug 2022*
+*Last updated: 16 Mar 2023*
 
 ## Installing from downloaded zip file.
 
@@ -8,17 +8,17 @@
 
 [Click here to download the correct zip file for your platform](ZIP-DOWNLOAD).
 
-Once downloaded, un-zip the file into a directory of your choice. For example (for version 3.0h, Linux)...
+Once downloaded, un-zip the file into a directory of your choice. For example (for version 3.0i, Linux)...
 
 ```
 $ cd $HOME
-$ unzip $HOME/Downloads/tbutil-3_0h-linux.zip    (or the location you have copied the zip file to)
+$ unzip $HOME/Downloads/tbutil-3_0i-linux.zip    (or the location you have copied the zip file to)
 ```
 
 Now "cd" into the directory that you unzipped into and run the "install.sh" or "install.bat" script from there. For example (on Linux) ...
 
 ```
-$ cd tbutil-3_0h
+$ cd tbutil-3_0i
 $ sh install.sh
 ```
 
@@ -42,8 +42,6 @@ In Windows, the directory could be:
 | 3 | %ProgramFiles%\Turbonomic\tbutil | if you want all users to be able to access the same copy of the tool (you'll need to have administrator access to set this up) |
 | 4 | Somewhere else | if you want to keep tbutil, tbscript, etc somewhere else |
 
-If this is a new installation of TButil (rather than being an upgrade of an existing installation) you should configure an unlock key and credentials for your default Turbonomic instance by following the steps in the sections "Obtain the unlock key" and "Setting up credentials and testing", below.
-
 ## Non-interactive installation.
 
 If you need to install using a script rather than by answering questions interactively, this can be achieved by setting a number of environment variables prior to running install.sh or install.bat. The variables that can be used for this purpose are..
@@ -56,20 +54,6 @@ If you need to install using a script rather than by answering questions interac
 It is normally enough just to set the `TARGET_DIRECTORY_PATH` - this setting drives defaults for the other three variables.
 
 
-
-
-## Obtain and apply the unlock key.
-
-The `tbutil` binaries installed in the container require an "unlock key" file to be applied before they can be used. This is **not** a license (it confers no specific rights).
-
-In order to complete the installation, you will need to obtain a key. Please reach out to your Turbonomic field representative or support. They will supply you with a single line text file that includes your name or email address and the key string. To apply the key, run the following command and enter the key when you are prompted for it..
-
-```
-tbutil unlock
-```
-
-
-**Note for Turbonomic employees**: You can obtain the required key when connected to the company VPN by browsing to https://tbutil.s3.eu-west-2.amazonaws.com/issue.html (this redirects to a private IP address so the redirect will fail work without a VPN connection).
 
 
 ## Setting up credentials and testing

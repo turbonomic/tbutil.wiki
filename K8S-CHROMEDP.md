@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 15 Mar 2023 |
+| Date           | 28 Mar 2023 |
 | Author         | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil version | 3.0h |
+| TBUtil version | 3.0i |
  
 This is a pod that comes with `tbutil`, the `chromedp` plugin and the `chromium` browser (which the plugin requires). For information about the features of the plugin, [refer to this document](chromedp-plugin).
 

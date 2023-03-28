@@ -13,13 +13,6 @@ In the following notes, the string "{FLAVOUR}" should be replaced by the flavour
 - reportmailer
 
 
-## Unlocking TBUtil
-
-The `tbutil` binaries installed in the container require an "issue key" file to be applied before they can be used. This is **not** a license (it confers no specific rights).
-
-To obtain a key, please reach out to your Turbonomic field representative or support. They will supply you with a single line text file that includes your name or email address and the key string. Copy the supplied file to `/home/tbutil/.tbutilissue`.
-
-
 ## Container Structure
 
 All flavours are based on the "Alpine" 3.13.4 as build container with a number of minor changes, as follows.
@@ -32,9 +25,21 @@ All flavours are based on the "Alpine" 3.13.4 as build container with a number o
     - passwd
     - crontab
     - ping
-- A number of additional APK packages are installed
-    - all flavours have "sudo" and "bash" installed.
-    - other packages have been added to a subset of flavours as required. These include "jq", "mysql-client", "openssh" and "sqlite"
+- A number of additional APK packages are installed as follows...
+
+| Pod Flavour | Base image | Additional packages |
+| ----------- | ---------- | ------------------- |
+| actionscripts | tbutil-base | openssh |
+| adoption | tbutil-chromedp | libxml2-utils, ncurses, openssh, openssl, unzip, zip |
+| arango | arangodb/arangodb:3.8.6 | bash, jq, screen, socat, sudo, tzdata |
+| base | alpine:3.13.4 | bash, busybox-extras, jq, screen, socat, sudo, tzdata |
+| chromedp | tbutil-base | chromium |
+| flexera | tbutil-base | openssh, sqlite |
+| full | tbutil-base | mysql-client, openssh |
+| hotwarm | tbutil-base | openssh |
+| reportmailer | tbutil-chromedp | nano |
+
+
 - If the openssh package is installed then the system ssh certificates are created and placed in persistent storage.
 
 
@@ -44,8 +49,8 @@ The container uses a K8S PVC (persistent volume claim) to ensure that the files 
 
 | Directory Path | PVC Sub Path | Description |
 | -------------- | ------------ | ----------- |
-| /etc/crontabs  | etc&#x2011;crontabs | This directory contains user-specific crontab definitions which are typically set up at configuration time and so need to be retained. |
-| /etc/ssh       | etc&#x2011;ssh      | This directory contains the SSH configuration and global certificates. This needs to be retained so that action-script server connections survive pod cycling. |
+| /etc/crontabs  | etc-crontabs | This directory contains user-specific crontab definitions which are typically set up at configuration time and so need to be retained. |
+| /etc/ssh       | etc-ssh      | This directory contains the SSH configuration and global certificates. This needs to be retained so that action-script server connections survive pod cycling. |
 | /home/tbutil   | tbutil       | This is the home directory of the user account used to run tbutil integrations. It includes custom copies of scripts and configuration, user ssh certificates and tbutil credential storage. |
 | /home/tbexport | tbexport     | This is the home directory of a user to which files to be collected are typically passed. This user does not have the ability to run tbutil scripts or subcommands but has been provided as the account that external data collection tools can connect to safely. |
 
@@ -56,15 +61,15 @@ The following ports are exposed as K8S "node ports"..
 
 | POD Flavour   | Service  | Port | Exposed port |
 | ------------- | -------- | ---- | -------------|
-| adoption      | http     | 8002 | 31313        |
-| arango        | arangodb | 8529 | 32528        |
-| flexera       | ssh      | 22   | 31122        |
-| full          | http     | 80   | 31280        |
-| full          | ssh      | 22   | 31222        |
-| hotwarm       | ssh      | 22   | 31322        |
+| adoption | http | 8002 | 31313 |
+| arango | arangodb | 8529 | 32528 |
+| flexera | ssh | 22 | 31122 |
+| full | http | 80 | 31280 |
+| full | ssh | 22 | 31222 |
+| hotwarm | ssh | 22 | 31322 |
 
-POD port 22 is exposed on different ports for different flavours so that the two flavours can co-exist in the same K8S cluster.
 
+POD port 22 is exposed on different ports for different flavours so that they can co-exist in the same K8S cluster.
 
 ## K8S API Access
 

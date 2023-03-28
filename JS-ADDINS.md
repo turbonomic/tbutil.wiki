@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 3.0h JS formatters and TBScripts
+# Add-ins available to TBUtil 3.0i JS formatters and TBScripts
 
-*Last updated: 1 Mar 2023*
+*Last updated: 16 Mar 2023*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -485,8 +485,6 @@ Some special env_var_name strings are handled...
 | @IS_XL_K8S_CONTAINERD    | Boolean: is this the "node" of a containerd-based K8S system? |
 | @IS_XL_K8S_DOCKER        | Boolean: is this the "node" of a docker-based K8S system? |
 | @IS_XL_OVA_PLATFORM      | Boolean: is this an XL OVA-built platform? |
-| @ISSUEDTO                | The name (or email address) of the person to whom this copy of tbutil has been issued to |
-| @ISSUEEXPIRES            | The time and date (if any) when the issue key expires (format: yyyy-mm-dd hh:mm), otherwise null. |
 | @LOCAL_IP                | The local IP address (if possible to determine), or null. |
 | @MACHINE_ID              | The real (or synthetic) machine ID. |
 | @PATH                    | The system path, as a list of directory names. |
@@ -497,7 +495,6 @@ Some special env_var_name strings are handled...
 | @THREADID                | The ID of the current GO thread. |
 | @TWIDTH                  | The width of the terminal (or null) |
 | @UID                     | The user ID (-1 on Windows). |
-| @USECASE                 | The use case embedded in the active unlock key. |
 | @USERCACHEDIR            | The default root directory to use for user-specific cached data. Users should create their own application-specific subdirectory within this one and use that. On Unix systems, it returns $XDG_CACHE_HOME if non-empty, else $HOME/.cache. On Darwin, it returns $HOME/Library/Caches. On Windows, it returns %LocalAppData%. |
 | @USERCONFIGDIR           | The default root directory to use for user-specific configuration data. Users should create their own application-specific subdirectory within this one and use that. On Unix systems, it returns $XDG_CONFIG_HOME if non-empty, else $HOME/.config. On Darwin, it returns $HOME/Library/Application Support. On Windows, it returns %AppData%. |
 | @USERHOMEDIR             | The current user's home directory. On Unix, including macOS, it returns the $HOME environment variable. On Windows, it returns %USERPROFILE%. |

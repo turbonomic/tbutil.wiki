@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 15 Mar 2023 |
+| Date           | 28 Mar 2023 |
 | Author         | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil version | 3.0h |
+| TBUtil version | 3.0i |
 
 This page describes how to install and configure the TBUtil ReportMailer Pod
 
@@ -52,7 +52,7 @@ Use the Turbo UI (if not already done).
 Use the link below and copy the file to the /tmp directory of the Turbonomic instance.
 
 ```
-https://github.com/turbonomic/tbutil/releases/download/v3.0h/tbutil-reportmailer-k8s-3.0h.zip
+https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-reportmailer-k8s-3.0i.zip
 ```
 
 NB: If you use "curl" to download the file then you should first "cd" to "/tmp". Then you **must** use both the "-L" and "-O" options, like this..
@@ -90,7 +90,7 @@ Execute the following commands..
 
 ```
 cd
-sh deploy-tbutil-reportmailer-3.0h.sh -u
+sh deploy-tbutil-reportmailer-3.0i.sh -u
 ```
 
 If you want to delete the configuration of reports, credentials etc, then replace the lower case "-u" with an uppercase "-U" in the second of those commands (this would be the case when you wish perform a clean installation).
@@ -104,7 +104,7 @@ Run the following commands (NB: dont forget the "cd" which places you in the tur
 
 ```
  cd
- unzip /tmp/tbutil-reportmailer-k8s-3.0h.zip
+ unzip /tmp/tbutil-reportmailer-k8s-3.0i.zip
 ```
 
 
@@ -135,7 +135,7 @@ Run the following commands in the order shown (dont forget the initial "cd")..
 
 Answer the questions as follows:
    - **Flavour**: Grafana Report Emailer
-   - **Version**: 3.0h
+   - **Version**: 3.0i
    - **Namespace**: tbutil
    - **Repository**: No reachable repository
    - **Timezone**: Etc/GMT (or chose your local one)
@@ -147,15 +147,12 @@ Run the commands:
 
 ```
  cd
- sh deploy-tbutil-reportmailer-3.0h.sh -i
+ sh deploy-tbutil-reportmailer-3.0i.sh -i
 ```
 
-The command may ask you for some information.:
-- Unlock key (but only if one hasnt already been installed).
-   - Follow the instructions the tool displays about creating and entering this key.
-- Turbonomic user credentials (used to access the UI and reports).
-   - **User name**: administrator (or other user with administrator or advisor rights)
-   - **Password**: the user's password
+The command may ask you for your Turbonomic user credentials (used to access the UI and reports).
+- **User name**: administrator (or other user with administrator or advisor rights)
+- **Password**: the user's password
 
 The interactive `configure` tool will then be launched to allow you to define the initial set of reports and CSV data you wish to extract and send.
 
@@ -181,7 +178,7 @@ If you want to delete the POD but keep the configuration, then run the following
 
 ```
 cd
-sh deploy-tbutil-reportmailer-3.0h.sh -u
+sh deploy-tbutil-reportmailer-3.0i.sh -u
 ```
 
 If you want to delete the configuration as well, then use a capital "-U" instead of the lower case shown above. This option would be used when removing the entirely when it is no longer required or when a clean install is required.
@@ -194,7 +191,6 @@ Note that this approach assumes that you have kept the files created in the inst
 Refer to the Generic TBUtil pod installation instuctions at [K8S-INSTALL](K8S-INSTALL) but note:
 
 - Use the flavour name "reportmailer".
-- The steps for installing the unlock key and defining credentials are started for you automatically when you run the "deploy-tbutil-reportmailer-3.0h.sh" script, and they dont need to be re-run.
 
 
 ## Shell commands you might find useful.
@@ -221,10 +217,6 @@ Once you're "inside" the POD, then you can use it's shell commands. Here are som
    - `exit`
 - Set your working directory back to the default location.
    - `cd`
-- Check the validity of the TBUtil unlock key.
-   - `tbutil -V`
-- Apply an unlock key (only if not already done)
-   - `tbutil unlock`
 - Save the Turbonomic admin username and password.
    - `tbutil save local credentials`
 - Check the credentials and connection with the Turbonomic instance.

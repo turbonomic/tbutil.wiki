@@ -1,6 +1,6 @@
-# TBUtil 3.0h - yamlmaker
+# TBUtil 3.0i - yamlmaker
 
-*Last updated: 13 Mar 2023*
+*Last updated: 16 Mar 2023*
 
 The "yamlmaker" tool creates the yaml files needed to deploy one of the TbUtil K8S pods, along with a shell script to apply them and make any other changes required.
 
@@ -22,7 +22,7 @@ Where:
 | -c        | Store credentials etc in consul (experimental).                                                                                                                                                                                      |
 | -e {n=v}  | Set environment variable 'n' to value 'v'                                                                                                                                                                                            |
 | -k {prog} | Set the name (or path) of the program to use in place of kubectl (eg: 'oc'). The command must understand some base kubectl subcommands. If a login is needed to access your cluser, then you should do that BEFORE running yamlmaker. |
-| -i {key}  | Set the issue (aka: unlock) key for tbutil                                                                                                                                                                                           |
+                                                                                 |
 | -L        | Allow use of the Turbonomic EMEA team local lab repos.                                                                                                                                                                               |
 | -N        | Dont display the UI but use only the default answers to all questions (dont interrogate the Kubernetes cluster). You canoptionally override some values using environment vars.                                                      |
 | -n {name} | Specify the Turbonomic system namespace. The default is 'turbonomic' (NB: it cannot be 'tbutil')                                                                                                                                     |
@@ -90,4 +90,4 @@ Valid examples:
 
 The version of tbutil being deployed.
 
-It uses a combination of numbers and letters, like this: "3.0h".
+It uses a combination of numbers and letters, like this: "3.0i".

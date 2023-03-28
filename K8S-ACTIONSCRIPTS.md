@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 15 Mar 2023 |
+| Date           | 28 Mar 2023 |
 | Author         | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil version | 3.0h |
+| TBUtil version | 3.0i |
 
 
 The TBUtil actionscript flavoured pod provides a useful base for writing Turbonomic actions scripts, and a tool to assist in deploying them.
@@ -173,13 +173,12 @@ If you use our pod as the FROM base of your own, then you may also choose to pla
 Turbonomic needs to discover the pod and the scripts it contains, but first you should configure the Turbonomic credentials for the pod.
 
 1. Log in to the pod using the command `kubectl exec -ti deploy/tbutil-actionscripts -- /bin/bash`
-2. If you have not already provided a `tbutil` unlock key, then do so now (see the 'Unlock key' section of [the installation notes](K8S-INSTALL)).
-3. Configure credentials using the command `tbutil save local credentials`.
+2. Configure credentials using the command `tbutil save local credentials`.
     - **IP address or hostname**: For an OVA deployment, the answer is almost certainly "`nginx`" (this is the default).
     - **API/UI User name**: Give the name of a user with admin rights. The default of `administrator` is usually good.
     - **password**: Give the administrator user's password
-4. Ensure that the action scripts you want to register are correctly formatted, as described above.
-5. Register the script server by running the command: `add-actionscript-target`
+3. Ensure that the action scripts you want to register are correctly formatted, as described above.
+4. Register the script server by running the command: `add-actionscript-target`
 
 
 Note that it can take 10 or more minutes for the scripts you have defined to be visible to the Turbonomic policy editor UI.

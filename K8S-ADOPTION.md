@@ -1,19 +1,30 @@
 # Turbonomic Adoption Review POD
 
-- Version: 3.0h / Wed 15 Mar 08:36:43 GMT 2023
+- Version: 3.0i / Tue 28 Mar 13:39:20 BST 2023
 - By: Chris Lowth
 - Status: For use by IBM Turbonomic field staff only.
 
-
 ## Pre-Requisites.
+
+This tool should be used with the assistance of a member of the IBM Turbonomic post-sales team.
 
 Before running the tool, confirm that you have..
 
 - Either the pod image zip file (for off-line installations) or a recent copy of the `yamlmaker` tool (for on-line installations).
-    - This is quite large, so it could be worth asking the customer to do the download in advance.
-- A TbUtil unlock key string.
+  - This is quite large, so it could be worth asking the customer to do the download in advance.
+- The PIN code for the day you will run the tool on.
+  - You can obtain this by emailing the IBM Turbonomic Expert Labs Automation team (EMEA). Your email should include 
+    at least the following details..
+    - Your name and role in IBM and the market in which you operate.
+    - The name of the customer.
+    - A high-level description of the Turbonomic installation. For example: is this Turbo or CWOM? Is this a SAAS, 
+      OVA or custom K8S deployment? Approximately how many VMs and Containers are managed by the instance? Which 
+      target types are in use?
+    - Where is the customer on their adoption journey?
 
-The links for downloading the zip file or yamlmaker tool and for getting an unlock key are included in [these instructions](K8S-INSTALL).
+The links for downloading the zip file or yamlmaker tool are included in [these instructions](K8S-INSTALL).
+
+Note: this version of tbutil no longer requires an "unlock code".
 
 
 ## Installing the tool POD.
@@ -50,7 +61,8 @@ To use the first option ...
     - `kubectl -n NAMESPACE get pods` (note the full pod name)
     - `kubectl -n NAMESPACE cp LOGO-FILE-NAME POD-NAME:/tmp/LOGO-FILE-NAME`
     - For example: `kubectl -n tbutil cp logo.png tbutil-adoption-64ff4895d9-jzj89:/tmp/logo.png`
-4. When you run the tool, it should find the logo file and fill it's path name in the form for you. But if not - type it in yourself. For example
+4. When you run the tool, it should find the logo file and fill the path name in the form for you. But if not - type 
+   it in yourself. For example
     - `/local-tmp/logo.png` (on an OVA installation)
     - `/tmp/logo.png` (on a non-OVA installation)
 
@@ -83,7 +95,7 @@ You will be asked to re-enter the password you used for the Turbonomic administr
 
 Note: the web server will stop when you type "finished" at the prompt.
 
-If downloading that way doesnt work (usually for firewall reasons), type "finished" and then "exit" to leave the POD's shell. After that you have a couple of options..
+If downloading that way doesn't work (usually for firewall reasons), type "finished" and then "exit" to leave the POD's shell. After that you have a couple of options..
 
 **OVA Installations**
 
@@ -110,20 +122,20 @@ kubectl -n NAMESPACE cp POD-NAME:/home/tbutil/xl-adoption/report.docx report.doc
 You can then copy the file from there to a running Microsoft Word to view and edit it.
 
 
-## Editting section headers and summary widgets
+## Editing section headers and summary widgets
 
-The created document uses embedded PNG images for the section titles and the widgets on the summary page. These cannot easily be modified without exporting them and editting using an external image editor.
+The created document uses embedded PNG images for the section titles and the widgets on the summary page. These cannot easily be modified without exporting them and editing using an external image editor.
 
-Howerver, the tool also creates an experimental version of the document that has these elements converted to equivalent editable "Shape" elements. This version of the document is called `report_e.docx` and you can download it by adding the "\_e" suffix to the instructions above.
+However, the tool also creates an experimental version of the document that has these elements converted to equivalent editable "Shape" elements. This version of the document is called `report_e.docx` and you can download it by adding the "\_e" suffix to the instructions above.
 
 On the whole, I would recommend using the non-experimental version unless you have a specific need to edit the relevant document elements.
 
 
 ## Uninstalling and Deleting
 
-Refer to the sub-section "Deleting the K8S resources" of [these instructions](K8S-INSTALL).
+Refer to the subsection "Deleting the K8S resources" of [these instructions](K8S-INSTALL).
 
 But note:
 
-- The capital "-U" option for the deploy-tbutil-adoption-3.0h.sh command is not supported for the pod because it does not create a PVC. You will need to use lower case "-u" instead.
+- The capital "-U" option for the deploy-tbutil-adoption-3.0i.sh command is not supported for the pod because it does not create a PVC. You will need to use lower case "-u" instead.
 - Uninstalling the POD does not delete the created files from the /tmp directory of the OVA (if you are running on an OVA system).
