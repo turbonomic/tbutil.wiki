@@ -86,7 +86,7 @@ The steps needed to obtain and configure the cookie to tbutil are listed below.
 
 Now the JSESSIONID string is ready to be pasted into the tbutil prompt, or a notepad, or similar.
 
-### 2.2: Getting the JSESSIONID cookie - Netscape
+### 2.2: Getting the JSESSIONID cookie - Firefox
 
 1. Log in to the Turbonomic instance using the user account that you want to allow TbUtil to use. This will
    usually involve being redirected to the IDP (IDentity Provider) login page.
