@@ -11,7 +11,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 28 Mar 2023 |
+| Date | 29 Mar 2023 |
 | Author | Chris Lowth - christopher.lowth@ibm.com |
 | TBUtil Version | 3.0i |
 
@@ -149,9 +149,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) IBM Turbonomic {2018..2023}
 > GIT Tag     : 3.0i
-> Commit Hash : 66a8e9a2f09a83580dd4783d2b8e219582b04280
-> Commit Time : 2023-03-28 09:58:49 +0100
-> Build Time  : : 2023-03-28 11:22:16 +0100
+> Commit Hash : 4737d333f43b757941809c33ecc0ab409bfa7a50
+> Commit Time : 2023-03-29 10:16:47 +0100
+> Build Time  : : 2023-03-29 10:20:03 +0100
 > 
 > tbutil@tbutil-hotwarm-85df445bfb-nzqv6:~ $ </pre>
 

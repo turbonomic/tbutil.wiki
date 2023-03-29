@@ -1,9 +1,15 @@
-# Using TbUtil with SSO authentication.
+# Using TbUtil 3.0i With SSO Authentication.
+
+*Last updated: 29 Mar 2023*
 
 Turbonomic can be configured to use SSO for authentication via the "SAML" protocol. This option delegates parts of the login process to an external identity provider system (an IDP). This is very UI-centric, and poses problems to client tools other than browsers that need REST API access.
 
-In many cases, however, there are ways around this challenge.
+In many cases, however, there are a few possible ways around this challenge.
+- Using a local user (recommended).
+- Using the JSESSIONID cookie, captured from a browser.
+- Scripted login using ChromeDP.
 
+These are explained in detail below.
 
 ## 1: The easy way - use a "local" user (highly recommended)
 
@@ -130,16 +136,17 @@ Now the JSESSIONID string is ready to be pasted into the tbutil prompt, or a not
 Now the JSESSIONID string is ready to be pasted into the tbutil prompt, or a notepad, or similar.
 
 
-### 2.4: Getting the JSESSIONID cookie - Scripted with ChromeDP
-
-If the IDP's login workflow does not include any bot-blocking features, then it may be possible that a script could be written to use a headless Chrome browser and the Tbutil ChromeDP plugin to obtain the JSESSIONID automatically. It is not possible to provide a generic script for this because of the need to understand the details of the structure of the login page and all the possible paths through the process.
-
-If you would like to discuss this possibility, then speak to your IBM (Turbonomic) field team.
-
-
-## 3: Keeping the cookie fresh
+### 2.4: Keeping the cookie fresh
 
 When using the JSESSIONID cookie approach, it is important to bear in mind that the cookie may be expired by the IDP and that this is likely to be outside our control.
 
 In some installations, it is possible that repeatedly using the connection will keep the cookie "fresh", But that wont prevent it expiring if/when the API pod is restarted or the IDP forces a log-out after a time. One approach to this is to arrange for a script to call "tbutil ping -user" every minute or so in a loop.
 
+
+## 3: Yet another way: Scripted with ChromeDP
+
+If the IDP's login workflow does not include any bot-blocking features (such as requiring you to copy text from an image), then it **may** be possible that a script could be devised to perform a login using a headless Chrome browser and the Tbutil ChromeDP plugin. If so, then this would allow the JSESSIONID to be obtained automatically.
+
+It is not possible to provide a generic script for this because of the need to understand the details of the structure of the login page and all the possible paths through the process.
+
+If you would like to discuss this possibility, then speak to your IBM (Turbonomic) field team.

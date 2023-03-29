@@ -20,8 +20,8 @@ md5sum tbutil-3_0i-linux.zip
 
 | Platform | URL | Md5Sum |
 | -------- | --- | ------ |
-| 64-bit Linux | [tbutil-3_0i-linux.zip](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-3_0i-linux.zip) | 8d3c5324857c91231d7ec5b6417ce9e1 |
-| 64-bit Apple Mac | [tbutil-3_0i-mac.zip](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-3_0i-mac.zip) | dde729b3a2924f43b5c08ee9817a5f6e |
-| 64-bit Windows | [tbutil-3_0i-windows.zip](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-3_0i-windows.zip) | 81821127a26f3cba3f617748b1c5ec6a |
+| 64-bit Linux | [tbutil-3_0i-linux.zip](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-3_0i-linux.zip) | edaabbd9b4aed93063e6e9be0d7faa9f |
+| 64-bit Apple Mac | [tbutil-3_0i-mac.zip](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-3_0i-mac.zip) | 57dc139735ee3caaaca24b8382d52780 |
+| 64-bit Windows | [tbutil-3_0i-windows.zip](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-3_0i-windows.zip) | 34bf8a39cd72118ab5aa2b6f6c089edb |
 
 *Note: if you get a "file not found" error, it is probably because the specific version you are trying to download has been withrdrawn in favour of a more up to date one - so please *dont* book-mark the URLs of the zip files above, but bookmark this page instead.*

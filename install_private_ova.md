@@ -10,7 +10,7 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 28 Mar 2023 |
+| Date | 29 Mar 2023 |
 | Author | Chris Lowth - christopher.lowth@ibm.com |
 | TBUtil Version | 3.0i |
 
@@ -72,14 +72,14 @@ In order to run the software in the pod, once installed, you will need:
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-base-k8s-3.0i.zip) | <span style="color: orange">b27daacc2ac851609a2c91205e2fe115</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-actionscripts-k8s-3.0i.zip) | <span style="color: orange">14b4dec58a1114f902c5609e54c64b93</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-adoption-k8s-3.0i.zip) | <span style="color: orange">40bea452131e70de8b81178035db9d91</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-chromedp-k8s-3.0i.zip) | <span style="color: orange">2612f846f43d948c47e3023ab0df82cf</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-flexera-k8s-3.0i.zip) | <span style="color: orange">562c06b8febd2a776e8b4e076df262b9</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-hotwarm-k8s-3.0i.zip) | <span style="color: orange">eeddbef25a8b5f0d8b96fe14d45573c8</span> |
-   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-reportmailer-k8s-3.0i.zip) | <span style="color: orange">9204a9b343db756c858afef1127d5598</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-full-k8s-3.0i.zip) | <span style="color: orange">0d08d4b4618b3e11d2ef78ee1520f380</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-base-k8s-3.0i.zip) | <span style="color: orange">fa64ec05e5580f0a042bdf916f7cea70</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-actionscripts-k8s-3.0i.zip) | <span style="color: orange">82d4ceb8e9c057cdd0c871f8761f6e56</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-adoption-k8s-3.0i.zip) | <span style="color: orange">033b22c65dc6c5528199a7afe8448ffc</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-chromedp-k8s-3.0i.zip) | <span style="color: orange">848bfcbb37f48e0c22e36afbc90fe5b3</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-flexera-k8s-3.0i.zip) | <span style="color: orange">a1d98a76f7ca582a5c9c8ea5ccb7cf32</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-hotwarm-k8s-3.0i.zip) | <span style="color: orange">58aa38e60967ddb68a0c4ccda6940eb7</span> |
+   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-reportmailer-k8s-3.0i.zip) | <span style="color: orange">cd8e60aa242e2631c4e8df318d60b25e</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0i/tbutil-full-k8s-3.0i.zip) | <span style="color: orange">a66be4ec1d13454b4ae65f6675149d6c</span> |
 
 
 2. Copy the downloaded zip file from there into the `/tmp` directory on the Turbonomic OVA system using WinSCP (on Windows), scp or sftp (on Linux or MAC) or your preferred equivalent.
@@ -167,9 +167,9 @@ In order to run the software in the pod, once installed, you will need:
 > 
 > TBUTIL: Unsupported Software, Copyright (C) IBM Turbonomic {2018..2023}
 > GIT Tag     : 3.0i
-> Commit Hash : 66a8e9a2f09a83580dd4783d2b8e219582b04280
-> Commit Time : 2023-03-28 09:58:49 +0100
-> Build Time  : : 2023-03-28 11:22:16 +0100
+> Commit Hash : 4737d333f43b757941809c33ecc0ab409bfa7a50
+> Commit Time : 2023-03-29 10:16:47 +0100
+> Build Time  : : 2023-03-29 10:20:03 +0100
 > 
 > tbutil@tbutil-hotwarm-85df445bfb-nzqv6:~ $ </pre>
 
