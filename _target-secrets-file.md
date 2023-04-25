@@ -158,7 +158,7 @@ The JSON file is read using the [GO-Lang template parser](https://pkg.go.dev/tex
                 "password": "{{ $vcPass }}"
             },
             "vsphere2.{{ $domain }}": {
-                "password": "{{ $vcPass }}
+                "password": "{{ $vcPass }}"
             }
         }
     }

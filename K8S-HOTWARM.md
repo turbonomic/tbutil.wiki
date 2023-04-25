@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 29 Mar 2023 |
+| Date           | 25 Apr 2023 |
 | Author         | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil version | 3.0i |
+| TBUtil version | 3.0j |
 
 
 ## Important notes
@@ -186,21 +186,23 @@ Note: the "targets" block does not support the "clean" flag. Excess targets must
 
 In addition to these common settings, the following advanced options are available:
 
-| Section          | Setting name       | Description |
-| ---------------- | ------------------ | ----------- |
-| active_directory | groups             | Sub-block containing "enabled" and "clean" options for AD groups. |
-| active_directory | users              | Sub-block containing "enabled" and "clean" options for AD users. |
+| Section          | Setting name       | Description                                                                                           |
+| ---------------- | ------------------ |-------------------------------------------------------------------------------------------------------|
+| active_directory | groups             | Sub-block containing "enabled" and "clean" options for AD groups.                                     |
+| active_directory | users              | Sub-block containing "enabled" and "clean" options for AD users.                                      |
 | dashboards       | include_home_pages | Boolean: whether or not to include user's individual customised home pages when migrating dashboards. |
-| local_users      | fixed_password     | Optional fixed password to use for any new local users. |
-| local_users      | get_passwords      | Optional name of file containing JS code to return passwords to use for new local users (see note#1) |
-| local_users      | random_passwords   | Boolean: should new local users be assigned random passwords? |
-| targets          | get_secrets        | Optional name of file containing JS code that returns secrets for targets (see note#1) |
-| targets          | secrets_file       | Optional name of a JSON file that contains the secrets for your targets (see note#1 and note#2). |
-| targets          | random_secrets     | Boolean: should secret fields of new targets be assigned random values? |
+| local_users      | fixed_password     | Optional fixed password to use for any new local users.                                               |
+| local_users      | get_passwords      | Optional name of file containing JS code to return passwords to use for new local users (see note#1)  |
+| local_users      | random_passwords   | Boolean: should new local users be assigned random passwords?                                         |
+| targets          | get_secrets        | Optional name of file containing JS code that returns secrets for targets (see note#1 and note#3)     |
+| targets          | secrets_file       | Optional name of a JSON file that contains the secrets for your targets (see note#1, and note#2).     |
+| targets          | random_secrets     | Boolean: should secret fields of new targets be assigned random values?                               |
 
 *Note #1: If you are cloning dashboards created by users other than the administrator (and hence have a copy of the pod installed on the hot instance) then the JS code file and any files it refers to need to be stored on the file system of the hot instance - ideally in the persistent volume. If you are not cloning non-administrator dashboards then these files should live on the warm instance.*
 
 *Note #2: The format of the required file is described in [here](_target-secrets-file)*
+
+*Note #3: See the documentation for the `-get-secrets` option of the `export targets` command [here](export-target).*
 
 The configuration file also contains a section called "unsafe" that includes options that should NOT normally be set to true. In some rare cases you may consider turning them on, however we suggest that you seek advise from Turbonomic's professional services team first.
 

@@ -4,7 +4,7 @@
 
 ```
 tbutil [{cred}] export target [-j|-s ..|-y] [-ask-secrets] [-secret ..] {target_id}
-tbutil [{cred}] export [cloud|onprem] targets [-v] [-ask-secrets|-random-secret|-get-secrets ..|-secrets-file..] {directory_name}
+tbutil [{cred}] export [cloud|onprem] targets [-v] [-ask-secrets|-random-secret|-get-secrets ..|-secrets-file ..] {directory_name}
 ```
 
 ## Singular version
@@ -29,7 +29,7 @@ See "[[crypt|crypt]]" for more information.
 
 ## Plural version
 
-Exports details of all (or "cloud" or "onprem") targets to the named directory in a format that is suitable for re-importing.
+Export details of all (or "cloud" or "onprem") targets to the named directory in a format that is suitable for re-importing.
 
 The following types of target are excluded..
 - Derived targets
@@ -41,18 +41,23 @@ Note:
 
 Option "-v" causes the command to write the full target details (as returned by the API) to the files - but note: this format is **not** suitable for re-importing.
 
-Option "-random-secret" causes random, encrypted values to be used for all target secret fields (such as passwords). This allows the targets to be re-imported although they will fail validation. The administrator can then use the UI to supply the correct values. An alternative to this approach is to use the "[[crypt|crypt]]" sub command to add the real passwords (encrypted) to the files before importing.
+Option "-random-secret" causes random, encrypted values to be used for all target secret fields (such as passwords). This allows the targets to be re-imported, although they will fail validation. The administrator can then use the UI to supply the correct values. An alternative to this approach is to use the "[[crypt|crypt]]" sub command to add the real passwords (encrypted) to the files before importing.
 
-Option `-get-secrets` is used to identify a script containing a JS function that returns a JS object map of the clear-text secrets for the target who's DTO is provided as an argument. This can be used to integrate with external storage to determine the secrets. The function takes two arguments: the REST API client handle and the target DTO. Here's a very trivial example (note the syntax for decalaring it)..
+Option `-get-secrets` is used to identify a script containing a JS function that returns a JS object map of the 
+clear-text secrets for the target who's DTO is provided as an argument. This can be used to integrate with external 
+storage to determine the secrets. The function takes two arguments: the REST API client handle and the target DTO. 
+Here's a very trivial example (note the syntax for declaring it)..
 
 ```javascript
 return function(c, t) {
-	if (u.type == "vCenter") {
-	    return { password: "I bet you'd never guess" };
+	if (t.type == "vCenter") {
+	    return { password: "I bet you'd never guess this" };
 	}
 	return null;
 };
 ```
+
+Please note that the JS language variant used here is that provided by tbscript's enhanced version of [OTTO](Otto).
 
 Option `-secrets-file` is used to identify a JSON file from which target secrets can be read. [[Click here|_target-secrets-file]] for information about the use and format of this file.
 

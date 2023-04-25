@@ -1,6 +1,6 @@
 # Turbonomic Adoption Review POD
 
-- Version: 3.0i / Wed 29 Mar 11:08:30 BST 2023
+- Version: 3.0j / Tue 25 Apr 14:26:29 BST 2023
 - By: Chris Lowth
 - Status: For use by IBM Turbonomic field staff only.
 
@@ -10,22 +10,25 @@ This tool should be used with the assistance of a member of the IBM Turbonomic p
 
 Before running the tool, confirm that you have..
 
+### 1: The software
 - Either the pod image zip file (for off-line installations) or a recent copy of the `yamlmaker` tool (for on-line installations).
   - This is quite large, so it could be worth asking the customer to do the download in advance.
-- The PIN code for the day you will run the tool on.
-  - You can obtain this by emailing the IBM Turbonomic Expert Labs Automation team (EMEA). Your email should include 
-    at least the following details..
-    - Your name and role in IBM and the market in which you operate.
-    - The name of the customer.
-    - A high-level description of the Turbonomic installation. For example: is this Turbo or CWOM? Is this a SAAS, 
-      OVA or custom K8S deployment? Approximately how many VMs and Containers are managed by the instance? Which 
-      target types are in use?
-    - Where is the customer on their adoption journey?
 
 The links for downloading the zip file or yamlmaker tool are included in [these instructions](K8S-INSTALL).
 
-Note: this version of tbutil no longer requires an "unlock code".
+### 2: A PIN code for the day
+- The PIN code for the day you will run the tool on.
+  - You can obtain this by posting a request on the dedicated slack channel `#turbonomic-tar-pin-request` in advance. 
+    your message should include at least the following details..
+    - WHO: Your name and role in IBM and the market in which you operate.
+    - WHEN: the date when you will be running the tool (give us plenty of notice).
+    - for WHOM: The name of the customer and a high-level description of the Turbonomic installation. For example: is 
+      this Turbo or CWOM? Is this a SAAS, OVA or custom K8S deployment? Approximately how many VMs and Containers are
+      managed by the instance? Which target types are in use?
+    - WHERE: Where are they on their adoption journey?
+    - WHY: what's the business reason for running the tool?
 
+_NB: this version of tbutil no longer requires an "unlock code"._
 
 ## Installing the tool POD.
 
@@ -137,5 +140,5 @@ Refer to the subsection "Deleting the K8S resources" of [these instructions](K8S
 
 But note:
 
-- The capital "-U" option for the deploy-tbutil-adoption-3.0i.sh command is not supported for the pod because it does not create a PVC. You will need to use lower case "-u" instead.
+- The capital "-U" option for the deploy-tbutil-adoption-3.0j.sh command is not supported for the pod because it does not create a PVC. You will need to use lower case "-u" instead.
 - Uninstalling the POD does not delete the created files from the /tmp directory of the OVA (if you are running on an OVA system).
