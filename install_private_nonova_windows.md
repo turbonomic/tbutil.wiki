@@ -11,9 +11,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 25 Apr 2023 |
+| Date | 11 mai 2023 |
 | Author | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil Version | 3.0j |
+| TBUtil Version | 3.0k |
 
 ***Note: In the following instructions, the string "{FLAVOUR}" should be replaced by the relevant flavour name (from the "Name" column of the "Container Flavours" table below).***
 
@@ -78,27 +78,27 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download the `tbutil-{FLAVOUR}-k8s-3.0j.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
+1. Download the `tbutil-{FLAVOUR}-k8s-3.0k.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
 
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0j/tbutil-base-k8s-3.0j.zip) | <span style="color: orange">c4ac98a2651cdb7f10a458752450b53b</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0j/tbutil-actionscripts-k8s-3.0j.zip) | <span style="color: orange">20548df81da4a7b12f3dfde45b60a99e</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0j/tbutil-adoption-k8s-3.0j.zip) | <span style="color: orange">e5af879bcdaea9592ab957c61e0ccc9c</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0j/tbutil-chromedp-k8s-3.0j.zip) | <span style="color: orange">ed3bd81e924a1d15cb822bfa8d73a3c5</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0j/tbutil-flexera-k8s-3.0j.zip) | <span style="color: orange">19c9e283f60b5cf33539b88c457a6be8</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0j/tbutil-hotwarm-k8s-3.0j.zip) | <span style="color: orange">0e1927f44871ee1e5d48b9795f736244</span> |
-   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0j/tbutil-reportmailer-k8s-3.0j.zip) | <span style="color: orange">c00b8575450f6df714037fb9129e0dd0</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0j/tbutil-full-k8s-3.0j.zip) | <span style="color: orange">34a02b79d73908097a019071c1313db6</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-base-k8s-3.0k.zip) | <span style="color: orange">990b077a17e7552b591800168945b22b</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-actionscripts-k8s-3.0k.zip) | <span style="color: orange">e1e203d99c128c7a5d4985443278e909</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-adoption-k8s-3.0k.zip) | <span style="color: orange">f11cd3ea1d13180e60fb0f9e532f5750</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-chromedp-k8s-3.0k.zip) | <span style="color: orange">56372ffb84ac42b9285369781ed65b36</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-flexera-k8s-3.0k.zip) | <span style="color: orange">fcac11f87d6b8629d561a4f7656122c2</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-hotwarm-k8s-3.0k.zip) | <span style="color: orange">378018fdb6df481c8e36fc057157ac76</span> |
+   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-reportmailer-k8s-3.0k.zip) | <span style="color: orange">9205c81392767050025def4005a9ed52</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-full-k8s-3.0k.zip) | <span style="color: orange">db98f13e1684d56f3b8580d2ca0e2536</span> |
 
 
 2. Unzip the downloaded file. This will create a container image file, a README and the linux version of the yamlmaker binary in the current directory. (ignore the yamlmaker file - you'll download the windows equivalent shortly)
 
-3. Load the container image `tbutil-{FLAVOUR}-3.0j.tgz` (unzipped from the zip file) into your private container repository.
+3. Load the container image `tbutil-{FLAVOUR}-3.0k.tgz` (unzipped from the zip file) into your private container repository.
 
 
-4. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0j/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
+4. Download [yamlmaker.exe](https://github.com/turbonomic/tbutil/releases/download/v3.0k/yamlmaker.exe) to the Windows system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
 
 
 
@@ -129,7 +129,7 @@ In order to run the software in the pod, once installed, you will need:
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install (if not the one already selected). |
-     | TBUtil Pod Version | enter "3.0j" or other TbUtil version if needed (you normally dont need to change this). |
+     | TBUtil Pod Version | enter "3.0k" or other TbUtil version if needed (you normally dont need to change this). |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Contaimer image repository  | Press the space bar to select the repository to use.<br>Select **"Private Repository"**. |
      | Timezone    | Press the space bar to select the desired timezone. Note that GMT and UTC timezones are in the "Etc" category (eg: Etc/UTC). |
@@ -144,15 +144,15 @@ In order to run the software in the pod, once installed, you will need:
    - This will create one or more yaml files, a shell script file and potentially display some warning messages (which you should read and take action on).
 
 3. Review the created yaml files and make any required edits (including those mentioned in the warnings displayed by the tool). The files that are created will be listed against the message "`**** Written: `" displayed when the tool finishes. There are two possible files to check, depending on your answers to the questions and the status of the K8S cluster..
-   - `deploy-tbutil-{FLAVOUR}-3.0j.yaml`
-   - `pv-tbutil-{FLAVOUR}-3.0j.yaml`
+   - `deploy-tbutil-{FLAVOUR}-3.0k.yaml`
+   - `pv-tbutil-{FLAVOUR}-3.0k.yaml`
 
 
 4. Apply the yaml files to the K8S cluster.
-   - If a "pv-tbutil-{FLAVOUR}-3.0j.yaml" file was created, apply it first:
-      - `kubectl apply -f pv-tbutil-{FLAVOUR}-3.0j.yaml`
+   - If a "pv-tbutil-{FLAVOUR}-3.0k.yaml" file was created, apply it first:
+      - `kubectl apply -f pv-tbutil-{FLAVOUR}-3.0k.yaml`
    - Apply the main deployment and service object definitions:
-      - `kubectl apply -f deploy-tbutil-{FLAVOUR}-3.0j.yaml`
+      - `kubectl apply -f deploy-tbutil-{FLAVOUR}-3.0k.yaml`
 
 5. Check the status of the pod using the following command (where {NAMESPACE} should be replaced with "turbonomic" or "tbutil", depending on the answer you gave to the namespace question asked by [yamlmaker](yamlmaker)).
    - `kubectl get pods -n {NAMESPACE}`
@@ -168,10 +168,10 @@ In order to run the software in the pod, once installed, you will need:
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti deploy/tbutil-hotwarm -- /bin/bash</b>
 > 
 > TBUTIL: Unsupported Software, Copyright (C) IBM Turbonomic {2018..2023}
-> GIT Tag     : 3.0j
-> Commit Hash : 35be84ff5439af4d61b165285113021b93bf4c24
-> Commit Time : 2023-04-25 11:26:35 +0100
-> Build Time  : : 2023-04-25 12:32:10 +0100
+> GIT Tag     : 3.0k
+> Commit Hash : 4b24f7f7dfbec84537d2224e544132808ee79ab5
+> Commit Time : 2023-05-10 14:53:45 +0200
+> Build Time  : : 2023-05-10 14:57:07 +0200
 > 
 > tbutil@tbutil-hotwarm-85df445bfb-nzqv6:~ $ </pre>
 

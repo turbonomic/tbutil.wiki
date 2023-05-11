@@ -1,6 +1,6 @@
-# Using TbUtil 3.0j With SSO Authentication.
+# Using TbUtil 3.0k With SSO Authentication.
 
-*Last updated: 29 Mar 2023*
+*Last updated: 20 Apr 2023*
 
 Turbonomic can be configured to use SSO for authentication via the "SAML" protocol. This option delegates parts of the login process to an external identity provider system (an IDP). This is very UI-centric, and poses problems to client tools other than browsers that need REST API access.
 

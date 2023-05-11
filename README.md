@@ -1,6 +1,6 @@
-# TButil 3.0j - Turbonomic Command-Line Utility
+# TButil 3.0k - Turbonomic Command-Line Utility
 
-*Last updated: 22 Aug 2022*
+*Last updated: 20 Apr 2023*
 
 "tbutil" is a swiss-army-knife command line utility for accessing a running Turbonomic instance using the REST API (and other access methods). The utility provides a number of low and high level function abstractions, the full list of which can be displayed by running "tbutil" with no command line arguments.
 

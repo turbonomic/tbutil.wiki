@@ -1,6 +1,6 @@
-# TBUtil 3.0j - yamlmaker
+# TBUtil 3.0k - yamlmaker
 
-*Last updated: 16 Mar 2023*
+*Last updated: 20 Apr 2023*
 
 The "yamlmaker" tool creates the yaml files needed to deploy one of the TbUtil K8S pods, along with a shell script to apply them and make any other changes required.
 
@@ -90,4 +90,4 @@ Valid examples:
 
 The version of tbutil being deployed.
 
-It uses a combination of numbers and letters, like this: "3.0j".
+It uses a combination of numbers and letters, like this: "3.0k".
