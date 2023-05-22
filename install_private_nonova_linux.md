@@ -11,9 +11,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 11 mai 2023 |
+| Date | 22 mai 2023 |
 | Author | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil Version | 3.0k |
+| TBUtil Version | 3.1 |
 
 ***Note: In the following instructions, the string "{FLAVOUR}" should be replaced by the relevant flavour name (from the "Name" column of the "Container Flavours" table below).***
 
@@ -42,7 +42,7 @@ The following flavours are currently available:
 | [actionscripts](K8S-ACTIONSCRIPTS) | This adds some skeleton action scripts (and an openssh server) to the base flavour. You can use this as the starting point for building your own real actions script integrations. |
 | [adoption](K8S-ADOPTION) | A TBUtil container with the features needed to generate an Adoption Review document, and others (for use by the Turbonomic field team). |
 | [chromedp](K8S-CHROMEDP) | An experimental TBUtil container with features that allow a headless Chrome browser to be controlled. This can be used to extract PNG images of Turbonomic UI widgets - etc. This is quite a big pod because it includes the "chromium" browser package. |
-| [flexera](K8S-FLEXERA) | A TButil container with features for extracting VM, Host and Cluster details into CSV files that can be imported into Flexera. |
+| flexera | A TButil container with features for extracting VM, Host and Cluster details into CSV files that can be imported into Flexera. |
 | [reportmailer](K8S-REPORTMAILER)| A TbUtil container with features to extract and mail PDFs of Grafana reports or CSVs extracted from report tables. |
 | [hotwarm](K8S-HOTWARM) | A TBUtil container with features for hot/warm standby backup of the Turbonomic system. |
 | full | All the above the features (except "adoption"), merged into a single container. Note: if you want to use the "chromedp" plugin, then you will need to add the "chromium" package to the pod. It is omitted from the standard pod in order to reduce its size. |
@@ -78,24 +78,24 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download the `tbutil-{FLAVOUR}-k8s-3.0k.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
+1. Download the `tbutil-{FLAVOUR}-k8s-3.1.zip` file by clicking on the relevant entry in the "Zip File" column in the table below. This should download it onto your laptop/desktop system.
 
 
    | Flavour | Zip File | Check Sum |
    | ------- | -------- | --------- |
-   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-base-k8s-3.0k.zip) | <span style="color: orange">990b077a17e7552b591800168945b22b</span> |
-   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-actionscripts-k8s-3.0k.zip) | <span style="color: orange">e1e203d99c128c7a5d4985443278e909</span> |
-   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-adoption-k8s-3.0k.zip) | <span style="color: orange">f11cd3ea1d13180e60fb0f9e532f5750</span> |
-   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-chromedp-k8s-3.0k.zip) | <span style="color: orange">56372ffb84ac42b9285369781ed65b36</span> |
-   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-flexera-k8s-3.0k.zip) | <span style="color: orange">fcac11f87d6b8629d561a4f7656122c2</span> |
-   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-hotwarm-k8s-3.0k.zip) | <span style="color: orange">378018fdb6df481c8e36fc057157ac76</span> |
-   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-reportmailer-k8s-3.0k.zip) | <span style="color: orange">9205c81392767050025def4005a9ed52</span> |
-   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.0k/tbutil-full-k8s-3.0k.zip) | <span style="color: orange">db98f13e1684d56f3b8580d2ca0e2536</span> |
+   | base | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.1/tbutil-base-k8s-3.1.zip) | <span style="color: orange">bc13106ccbc90414b9ae79495d0498aa</span> |
+   | actionscripts | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.1/tbutil-actionscripts-k8s-3.1.zip) | <span style="color: orange">aa757dcdd3897a5727beb3ceec40b6af</span> |
+   | adoption | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.1/tbutil-adoption-k8s-3.1.zip) | <span style="color: orange">4e3b21e29beb421502d88c2cc7116ba3</span> |
+   | chromedp | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.1/tbutil-chromedp-k8s-3.1.zip) | <span style="color: orange">88f829c0bdf7ded2c4de4a23eb613663</span> |
+   | flexera | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.1/tbutil-flexera-k8s-3.1.zip) | <span style="color: orange">??????????</span> |
+   | hotwarm | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.1/tbutil-hotwarm-k8s-3.1.zip) | <span style="color: orange">d93998eae561c90ec9148dd6530fedd9</span> |
+   | reportmailer | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.1/tbutil-reportmailer-k8s-3.1.zip) | <span style="color: orange">6a2c60bc661baa21e144db6a6b57bb0e</span> |
+   | full | [click here](https://github.com/turbonomic/tbutil/releases/download/v3.1/tbutil-full-k8s-3.1.zip) | <span style="color: orange">f4a94baa65b66bf925e14e6957f3fbeb</span> |
 
 
 2. Unzip the downloaded file. This will create a container image file, a README and the linux version of the yamlmaker binary in the current directory.
 
-3. Load the container image `tbutil-{FLAVOUR}-3.0k.tgz` (unzipped from the zip file) into your private container repository.
+3. Load the container image `tbutil-{FLAVOUR}-3.1.tgz` (unzipped from the zip file) into your private container repository.
 
 
 4. Copy the `yamlmaker` file extracted from the zip to the Linux system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
@@ -129,7 +129,7 @@ In order to run the software in the pod, once installed, you will need:
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install (if not the one already selected). |
-     | TBUtil Pod Version | enter "3.0k" or other TbUtil version if needed (you normally dont need to change this). |
+     | TBUtil Pod Version | enter "3.1" or other TbUtil version if needed (you normally dont need to change this). |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Contaimer image repository  | Press the space bar to select the repository to use.<br>Select **"Private Repository"**. |
      | Timezone    | Press the space bar to select the desired timezone. Note that GMT and UTC timezones are in the "Etc" category (eg: Etc/UTC). |
@@ -144,12 +144,12 @@ In order to run the software in the pod, once installed, you will need:
    - This will create one or more yaml files, a shell script file and potentially display some warning messages (which you should read and take action on).
 
 3. Review the created yaml files and make any required edits (including those mentioned in the warnings displayed by the tool). The files that are created will be listed against the message "`**** Written: `" displayed when the tool finishes. There are two possible files to check, depending on your answers to the questions and the status of the K8S cluster..
-   - `deploy-tbutil-{FLAVOUR}-3.0k.yaml`
-   - `pv-tbutil-{FLAVOUR}-3.0k.yaml`
+   - `deploy-tbutil-{FLAVOUR}-3.1.yaml`
+   - `pv-tbutil-{FLAVOUR}-3.1.yaml`
 
 
 4. Run the created shell script file to apply the yaml files to the K8S cluster.
-   - `sh deploy-tbutil-{FLAVOUR}-3.0k.sh -i`
+   - `sh deploy-tbutil-{FLAVOUR}-3.1.sh -i`
 
 5. Check the status of the pod using the following command (where {NAMESPACE} should be replaced with "turbonomic" or "tbutil", depending on the answer you gave to the namespace question asked by [yamlmaker](yamlmaker)).
    - `kubectl get pods -n {NAMESPACE}`
@@ -165,10 +165,10 @@ In order to run the software in the pod, once installed, you will need:
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti deploy/tbutil-hotwarm -- /bin/bash</b>
 > 
 > TBUTIL: Unsupported Software, Copyright (C) IBM Turbonomic {2018..2023}
-> GIT Tag     : 3.0k
-> Commit Hash : 4b24f7f7dfbec84537d2224e544132808ee79ab5
-> Commit Time : 2023-05-10 14:53:45 +0200
-> Build Time  : : 2023-05-10 14:57:07 +0200
+> GIT Tag     : 3.1
+> Commit Hash : 8e047b28fb9b9d59f666b7830c2e1a82f8dcc41d
+> Commit Time : 2023-05-22 14:42:47 +0200
+> Build Time  : : 2023-05-22 15:36:05 +0200
 > 
 > tbutil@tbutil-hotwarm-85df445bfb-nzqv6:~ $ </pre>
 
@@ -200,13 +200,13 @@ Where "{NAMESPACE}" should either be "turbonomic" or "tbutil" depending on how y
 If you installed using the 2.0m (or later) release of the tbutil pod, then run the command ...
 
 ```
-sh deploy-tbutil-{FLAVOUR}-3.0k.sh -u
+sh deploy-tbutil-{FLAVOUR}-3.1.sh -u
 ```
 
 This deletes the deployment, pod and other elements but leaves the created PV in placed (if one was created). If you want to delete the PV as well then use a capital "-U" instead of lower case "-u", like this..
 
 ```
-sh deploy-tbutil-{FLAVOUR}-3.0k.sh -U
+sh deploy-tbutil-{FLAVOUR}-3.1.sh -U
 ```
 
 Note: some pod flavours do not support the capital-U option because they do not use a persistent volume (PV).

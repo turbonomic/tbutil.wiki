@@ -1,6 +1,6 @@
 # Turbonomic Adoption Review POD
 
-- Version: 3.0k / jeu. 11 mai 2023 10:50:52 CEST
+- Version: 3.1 / lun. 22 mai 2023 17:48:49 CEST
 - By: Chris Lowth
 - Status: For use by IBM Turbonomic field staff only.
 
@@ -140,5 +140,5 @@ Refer to the subsection "Deleting the K8S resources" of [these instructions](K8S
 
 But note:
 
-- The capital "-U" option for the deploy-tbutil-adoption-3.0k.sh command is not supported for the pod because it does not create a PVC. You will need to use lower case "-u" instead.
+- The capital "-U" option for the deploy-tbutil-adoption-3.1.sh command is not supported for the pod because it does not create a PVC. You will need to use lower case "-u" instead.
 - Uninstalling the POD does not delete the created files from the /tmp directory of the OVA (if you are running on an OVA system).

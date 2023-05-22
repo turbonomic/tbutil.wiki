@@ -1,6 +1,6 @@
-# **TbUtil 3.0k - Wiki Home Page**
+# **TbUtil 3.1 - Wiki Home Page**
 
-Date: jeu. 11 mai 2023 11:07:49 CEST
+Date: lun. 22 mai 2023 17:48:48 CEST
 
 **Popular pages**:
 [Commands](SubCommands) |
@@ -60,7 +60,6 @@ TButil includes an embedded JavaScript engine that can be used to format the out
    * [ECMA Script 6 features supported in TbScript](JsExtensions)
    * [Add-in functions for TbScript](JS-ADDINS)
    * [Scripting Example: Running Plans using TbScript](RUNNING-PLANS)
-   * [Turbonomic REST API documentation for TbUtil](API)
    * [REST API error handling](_api-error-handling)
    * Plug-Ins that provide access to third party APIs or file types for TbUtil scripts.
       * [Introduction to creating new TbUtil Plugins](PLUGINS)
@@ -69,7 +68,6 @@ TButil includes an embedded JavaScript engine that can be used to format the out
       * [EXCEL plugin](excel-plugin)
       * [Image plugin for TbUtil](img-plugin)
       * [Kubernetes Plugin](k8s-plugin)
-      * [Kafka plugin](kafka-plugin)
       * [MySQL Plugin](mysql-plugin)
       * [PDF Plugin](pdf-plugin)
       * [SMTP Plugin](smtp-plugin)

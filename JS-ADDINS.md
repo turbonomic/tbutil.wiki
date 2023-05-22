@@ -1,6 +1,6 @@
-# Add-ins available to TBUtil 3.0k JS formatters and TBScripts
+# Add-ins available to TBUtil 3.1 JS formatters and TBScripts
 
-*Last updated: 20 Apr 2023*
+*Last updated: 22 May 2023*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
@@ -1389,9 +1389,13 @@ The following env vars cannot be set..
 
 ## sshConnect(client_or_credential_key)
 
-This function establishes an SSH connection with the specified Turbonomic client. The client MUST have SSH credentials configured.
+This function establishes an SSH connection with the specified Turbonomic client. The client MUST have SSH 
+credentials configured (save ssh credentials).
 
-The returned objected can be used to execute shell commands or open a TCP/IP tunnel to a service running on the instance. For Turbonomic XL, please note that this approach for getting access to one of the internal services works for instances installed in a VM using the OVA. It does not work for SAAS instances or instances installed in OpenShift (etc). The following methods are implmented by the returned object..
+The returned object can be used to execute shell commands or open a TCP/IP tunnel to a service running on the instance.
+For Turbonomic XL, please note that this approach for getting access to one of the internal services works for instances 
+installed in a VM using the OVA. It does not work for SAAS instances or instances installed in OpenShift (etc). The 
+following methods are implmented by the returned object..
 
 ```javascript
 s.execute(cmd, input, env...);
@@ -1400,20 +1404,29 @@ s.isOpen();
 s.close();
 ```
 
-The "tunnel" method is largely equivalent to using the "ssTunnel" function, described below but gives a little more control.
+The "tunnel" method is largely equivalent to using the "ssTunnel" function, described below but gives a little more
+control.
 
 
 ## sshTunnel(client_or_credential_key [, target_port])
 
-Opens a temporary SSH tunnel to the system identified by the API client reference or credential key (specified in the first argument) and the specified target port (default is 3306 - the MySQL port) and returns a string that contains the locahost IP address and the tunnel port like this: `127.0.0.1:47612`. This return string can then be used in (for example) the MySQL db specfication on an "open" statement against the mysql-plugin.
+Opens a temporary SSH tunnel to the system identified by the API client reference or credential key (specified in the 
+first argument) and the specified target port (default is 3306 - the MySQL port) and returns a string that contains the
+locahost IP address and the tunnel port like this: `127.0.0.1:47612`. This return string can then be used in (for example) 
+the MySQL db specfication on an "open" statement against the mysql-plugin.
 
-The first argument is either an API client reference (see the "client" variable and "newClient()" function) that has been extablishing using credentials specified using the "@key" syntax or a string containing a valid credential key (starting with "@").
+The first argument is either an API client reference (see the "client" variable and "newClient()" function) that has been
+established using credentials specified using the "@key" syntax or a string containing a valid credential key 
+(starting with "@").
 
-The client's key (or the explicity specified one) must have it's SSH credentials defined in the .tbutilrc file using "tbutil save ssh credentials" before hand.
+The client's key (or the explicity specified one) must have it's SSH credentials defined in the .tbutilrc file using
+"tbutil save ssh credentials" beforehand.
 
-For security reasons, the tunnel listener terminates as soon as the first connection is established and is limited to accepting connection requests from localhost.
+For security reasons, the tunnel listener terminates as soon as the first connection is established and is limited to
+accepting connection requests from localhost.
 
-It is rare that you'd ever need to call this function yourself. The MySQL-plugin uses it internally when it is used to acccess a remote DB.
+It is rare that you'd ever need to call this function yourself. The MySQL-plugin uses it internally when it is used to
+access a remote DB.
 
 
 ## sleep(num_seconds)

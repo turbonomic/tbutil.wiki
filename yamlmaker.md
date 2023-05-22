@@ -1,4 +1,4 @@
-# TBUtil 3.0k - yamlmaker
+# TBUtil 3.1 - yamlmaker
 
 *Last updated: 20 Apr 2023*
 
@@ -90,4 +90,4 @@ Valid examples:
 
 The version of tbutil being deployed.
 
-It uses a combination of numbers and letters, like this: "3.0k".
+It uses a combination of numbers and letters, like this: "3.1".

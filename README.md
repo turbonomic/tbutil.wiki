@@ -1,4 +1,4 @@
-# TButil 3.0k - Turbonomic Command-Line Utility
+# TButil 3.1 - Turbonomic Command-Line Utility
 
 *Last updated: 20 Apr 2023*
 

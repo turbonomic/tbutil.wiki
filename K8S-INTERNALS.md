@@ -4,10 +4,8 @@ In the following notes, the string "{FLAVOUR}" should be replaced by the flavour
 
 - actionscripts
 - adoption
-- arango
 - base
 - chromedp
-- flexera
 - full
 - hotwarm
 - reportmailer
@@ -31,10 +29,8 @@ All flavours are based on the "Alpine" 3.13.4 as build container with a number o
 | ----------- | ---------- | ------------------- |
 | actionscripts | tbutil-base | openssh |
 | adoption | tbutil-chromedp | libxml2-utils, ncurses, openssh, openssl, unzip, zip |
-| arango | arangodb/arangodb:3.8.6 | bash, jq, screen, socat, sudo, tzdata |
 | base | alpine:3.13.4 | bash, busybox-extras, jq, screen, socat, sudo, tzdata |
 | chromedp | tbutil-base | chromium |
-| flexera | tbutil-base | openssh, sqlite |
 | full | tbutil-base | mysql-client, openssh |
 | hotwarm | tbutil-base | openssh |
 | reportmailer | tbutil-chromedp | nano |
@@ -62,8 +58,6 @@ The following ports are exposed as K8S "node ports"..
 | POD Flavour   | Service  | Port | Exposed port |
 | ------------- | -------- | ---- | -------------|
 | adoption | http | 8002 | 31313 |
-| arango | arangodb | 8529 | 32528 |
-| flexera | ssh | 22 | 31122 |
 | full | http | 80 | 31280 |
 | full | ssh | 22 | 31222 |
 | hotwarm | ssh | 22 | 31322 |

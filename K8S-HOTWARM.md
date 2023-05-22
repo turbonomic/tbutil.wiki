@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 11 mai 2023 |
+| Date           | 22 mai 2023 |
 | Author         | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil version | 3.0k |
+| TBUtil version | 3.1 |
 
 
 ## Important notes

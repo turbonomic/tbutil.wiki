@@ -1,4 +1,4 @@
-## TbUtil 3.0k Sub-Commands
+## TbUtil 3.1 Sub-Commands
 
 # General Info
 
@@ -64,7 +64,6 @@
 * [[import template, import templates|import-template]]
 * [[import user, import users|import-user]]
 * [[Kubernetes Plugin for TBUtil|k8s-plugin]]
-* [[Kafka plugin for TBUtil|kafka-plugin]]
 * [[lint|lint]]
 * [[list accepted actions|list-accepted-actions]]
 * [[list actions|list-actions]]
