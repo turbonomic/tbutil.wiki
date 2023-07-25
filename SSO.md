@@ -1,4 +1,4 @@
-# Using TbUtil 3.1 With SSO Authentication.
+# Using TbUtil 3.2 With SSO Authentication.
 
 *Last updated: 20 Apr 2023*
 

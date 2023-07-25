@@ -9,6 +9,7 @@ In the following notes, the string "{FLAVOUR}" should be replaced by the flavour
 - full
 - hotwarm
 - reportmailer
+- webhooks
 
 
 ## Container Structure
@@ -29,11 +30,12 @@ All flavours are based on the "Alpine" 3.13.4 as build container with a number o
 | ----------- | ---------- | ------------------- |
 | actionscripts | tbutil-base | openssh |
 | adoption | tbutil-chromedp | libxml2-utils, ncurses, openssh, openssl, unzip, zip |
-| base | alpine:3.13.4 | bash, busybox-extras, jq, screen, socat, sudo, tzdata |
+| base | alpine:3.13.12 | bash, busybox-extras, jq, screen, socat, sudo, tzdata |
 | chromedp | tbutil-base | chromium |
 | full | tbutil-base | mysql-client, openssh |
 | hotwarm | tbutil-base | openssh |
 | reportmailer | tbutil-chromedp | nano |
+| webhooks | tbutil-base | openssh |
 
 
 - If the openssh package is installed then the system ssh certificates are created and placed in persistent storage.

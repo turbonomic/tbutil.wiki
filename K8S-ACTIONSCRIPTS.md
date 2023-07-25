@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 22 mai 2023 |
+| Date           | 25 juil. 2023 |
 | Author         | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil version | 3.1 |
+| TBUtil version | 3.2 |
 
 
 The TBUtil actionscript flavoured pod provides a useful base for writing Turbonomic actions scripts, and a tool to assist in deploying them.
@@ -16,21 +16,20 @@ It also provides a couple of dummy template scripts that do nothing, but that ca
 
 Turbonomic action scripts are documented in the product's on-line user guide, which you can read at https://www.ibm.com/docs/en/tarm .
 
-To find the relevant section, select the html version of the user guide and browse to..
-- Turbonomic reference / Working with policies / Automation policies / Deploying Action Scripts
+Relevant sections is this one: https://www.ibm.com/docs/en/tarm/8.9.0?topic=policies-deploying-action-scripts (Search for "action scripts" in field "Filter on titles" from documentation)
 
 Note that the information about the context in which a script is being called is passed to it via environment variables and a JSON document on it's standard input.
 
 
 ## Configuring the scripts
 
-Setting up a script involves the steps described in the documentation. The TBUtil astionscript pod helps to simplify some of them for you.
+Setting up a script involves the steps described in the documentation. The TBUtil actionscript pod helps to simplify some of them for you.
 
 The high-level steps are ..
 
 - Write the script and install it on a system where it can be reached using SSH.
     - _the TBUtil actionscript flavour pod provides such a platform_.
-- Create a manfest file that describes your script as per the documentation.
+- Create a manifest file that describes your script as per the documentation.
     - _the TBUtil pod has a script that does this for you based on "magic comments" you supply in your script_.
 - Create a Turbonomic Orchestrator target and configure it with the address of the SSH service, the name of the manfiest file, the user name and private key.
     - _the script also does this for you_.

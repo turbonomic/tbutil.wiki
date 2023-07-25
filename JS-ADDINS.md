@@ -1,24 +1,24 @@
-# Add-ins available to TBUtil 3.1 JS formatters and TBScripts
+# Add-ins available to TBUtil 3.2 JS formatters and TBScripts
 
-*Last updated: 22 May 2023*
+*Last updated: 25 May 2023*
 
 Note: the selection of features and functions available to scripts depends on the context in which they are called. The following context types exist..
 
-| Context type | Description |
-| ------------ | ----------- |
-| Formatter scripts | A number of the "`tbutil`" built-in sub commands allow custom scripts to be used to perform non-standard formatting of their output. These are specified using the "-s" option on the command line, are purely for formatting and have no ability to make additional API calls. |
-| Table output | A small subset of the built-in subcommands write sophisticated tables when the "-x" option is used. In a few cases, embedded JS scripts are used for this. In such cases, the script has an additional set of functions avalable to assist in formatting the output.  |
-| Pure-JavaScript sub-commands | Some subcommands are written purely in embedded JS. They have a handful of additional functions that allow them to perform API calls, inspect the command line arguments and handle secret payload content. |
-| TB Scripts | x |
+| Context type                 | Description                                                                                                                                                                                                                                                                      |
+|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Formatter scripts            | A number of the "`tbutil`" built-in sub commands allow custom scripts to be used to perform non-standard formatting of their output. These are specified using the "-s" option on the command line, are purely for formatting and have no ability to make additional API calls.  |
+| Table output                 | A small subset of the built-in subcommands write sophisticated tables when the "-x" option is used. In a few cases, embedded JS scripts are used for this. In such cases, the script has an additional set of functions avalable to assist in formatting the output.             |
+| Pure-JavaScript sub-commands | Some subcommands are written purely in embedded JS. They have a handful of additional functions that allow them to perform API calls, inspect the command line arguments and handle secret payload content.                                                                      |
+| TB Scripts                   | Stand-alone scripts                                                                                                                                                                                                                                                              |
 
 ## access(filename)
 
 If the file exists and can be reached, then this function returns a string that indicates the access rights granted to the current user. The string can consist of any combination of.
 
-| Flag | Meaning |
-| ---- | ------- |
-| r    | Readable |
-| w    | Writable |
+| Flag | Meaning                                                 |
+| ---- |---------------------------------------------------------|
+| r    | Readable                                                |
+| w    | Writable                                                |
 | x    | Executable (for files) or Traversable (for directories) |
 
 If the file does not exist or cannot otherwise be reached, then an error is thrown. If the error is "permission denied" then that refers to one of the directories traversed while reaching the file (not the access rights of the file itself).
@@ -39,7 +39,7 @@ In this specific style, the "-c" flag is reserved and the value that follows doe
 
 ## {array}.contains(value)
 
-The `includes` method is an extension to the Array object type in JavaScript.
+The `contains` method is an extension to the Array object type in JavaScript.
 
 It returns true if the array contains one or more instances of the specified value.
 
@@ -88,11 +88,34 @@ var groups = client.getGroups();
 
 The list of methods that can be called using this object includes...
 
-* The methods listed for the relevant turbonomic version selected from https://github.com/turbonomic/tbutil/wiki/API
+* The methods declared for the relevant Turbonomic version defined in its swagger file. 
+  * _Reach out to the author for an HTML document listing and describing the supported methods._
 * The methods declared in the "jsmodules/client_addins.js" script.
 * The methods listed below.
 
-Note: `client` is implemented internally as an alias to a function call, so trying to set it's value results in a syntax error.
+You can gain some useful information about the supported REST API methods by running the tbutil shell like this.
+
+```shell
+% tbutil @myinstance shell
+TBDebug - enter '?' for help
+----------------------------
+At: <unknown>
+>
+```
+
+Then, to list the available methods of the `client` object, enter:
+
+```shell
+.k client
+```
+
+Or, to get information about the swagger declaration for a particular function (`createGroup` in this example), enter:
+
+```shell
+.j client.createGroup
+```
+
+Note: `client` is implemented internally as an alias to a function call, so trying to set its value results in a syntax error.
 
 For details of the methods of the `client` object, see: [here](client)
 
@@ -580,7 +603,7 @@ This mechanism is not intended to supply a full-function multi-threaded, data-sh
 
 Typical use cases involve making the same API calls to multiple instances in parallel, and returning the data to the main process for amalgamation there.
 
-Please DO NOT use this mechanism to make multiple parallel API calls to the SAME Turbonomic instance. TButil does not prevent such a programming style, but it's impact on the target instance could be detrimental.
+Please DO NOT use this mechanism to make multiple parallel API calls to the SAME Turbonomic instance. TButil does not prevent such a programming style, but its impact on the target instance could be detrimental.
 
 Have a look at the "top-storage-users.js" script for full-featured example of the go/wait mechanism in use.
 
@@ -790,7 +813,7 @@ Loads the credentials for the specified credential key and returns the details a
 
 ## loadCsv(fileName)
 
-Loads the CSV file from the local file system and parses it's contents into a matrix which is returned as a JavaScript array of arrays. Each sub-array contains the fields of one line of the file.
+Loads the CSV file from the local file system and parses its contents into a matrix which is returned as a JavaScript array of arrays. Each sub-array contains the fields of one line of the file.
 
 Example..
 
@@ -863,7 +886,7 @@ The special filename "@" can be used to refer to the standard input.
 
 The file name can be an http or https URL, in which case the referenced document is download. Note that in this case authentication schemes other than "basic" are not supported.
 
-If the argument is a JSON string, then this function delegates it's actions to the JSON.parse(..) function to parse the string rather than loading from a file from disk.
+If the argument is a JSON string, then this function delegates its actions to the JSON.parse(..) function to parse the string rather than loading from a file from disk.
 
 You can also use this function to access JSON files on a remote Turbonomic instance via SSH using the following syntax..
 
@@ -936,7 +959,8 @@ Reads and parses the specified YAML file and returns its contents as a JS object
 
 ## Logger( ... ) / logger
 
-Objects of the `Logger` class can be used to write log messages in a controlled manner. The object supports three methods: `print`, `fatal` and `panic`.
+Objects of the `Logger` class can be used to write log messages in a controlled manner. The object supports three 
+methods: `print`, `fatal` and `throw`.
 
 Logger objects can be created as follows..
 
@@ -959,7 +983,8 @@ The methods provided by the created object take the following action if logging 
 | fatal(message, ...) | the messages are written and the script exits with code 1. |
 | throw(message, ...) | the messages are written and an error is thrown.           |
 
-The global variable "logger" is defined using the value of the TURBO_LOG environment variable. If the env var is not specified, the "off" is the default setting.
+The global variable "logger" is defined using the value of the TURBO_LOG environment variable. If the env var is not 
+specified, then "off" is the default setting.
 
 When "syslog" is used, the following additional methods are supported. See the golang log/syslog module for more information.
 
@@ -1108,9 +1133,9 @@ println(net.Contains(ip.IP));
 
 ## plugin(plugin_filename [, args])
 
-This function loads a binary plugin (optionally passing the specified `args` to it) and provides an object reference through which it's resources can be accessed.
+This function loads a binary plugin (optionally passing the specified `args` to it) and provides an object reference through which its resources can be accessed.
 
-A number of proof-of-concept plugins are available in the "plugins" directory and each comes with it's own .md (and possibly a .pdf) documentation. Please refer to these to understand how to use each of the plugins.
+A number of proof-of-concept plugins are available in the "plugins" directory and each comes with its own .md (and possibly a .pdf) documentation. Please refer to these to understand how to use each of the plugins.
 
 Example usage (see excel-plugin.md for details) ...
 
@@ -1258,7 +1283,8 @@ If the standard input is not a tty, then the function throws a system error ("in
 
 ## require(module_name_or_path [, arguments])
 
-Loads the specified JS file as a module and gives access to it's exported elements. The logic used is a highly simpified version of that employed by NodeJS.
+Loads the specified JS file as a module and gives access to its exported elements. The logic used is a highly 
+simpified version of that employed by NodeJS.
 
 For example: if the module "mylib.js" contains the following...
 
@@ -1344,7 +1370,8 @@ Rename or move a file.
 
 ## return
 
-The "return" keyword is NOT an add-in as such but it is worth noting it's behaviour when used at the script's outer-most scope to exit it..
+The "return" keyword is NOT an add-in as such but it is worth noting its behaviour when used at the script's 
+outer-most scope to exit it..
 
 If an interger value is returned, then this becomes the exit status that is returned to the calling shell. By convention, the following are commonly used.
 
@@ -1419,7 +1446,7 @@ The first argument is either an API client reference (see the "client" variable 
 established using credentials specified using the "@key" syntax or a string containing a valid credential key 
 (starting with "@").
 
-The client's key (or the explicity specified one) must have it's SSH credentials defined in the .tbutilrc file using
+The client's key (or the explicity specified one) must have its SSH credentials defined in the .tbutilrc file using
 "tbutil save ssh credentials" beforehand.
 
 For security reasons, the tunnel listener terminates as soon as the first connection is established and is limited to
