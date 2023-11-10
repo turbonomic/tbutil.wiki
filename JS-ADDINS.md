@@ -1,4 +1,4 @@
-# Add-ins available to TBUtil 3.2 JS formatters and TBScripts
+# Add-ins available to TBUtil 3.3 JS formatters and TBScripts
 
 *Last updated: 25 May 2023*
 

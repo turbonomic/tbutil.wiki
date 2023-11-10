@@ -1,4 +1,4 @@
-# TBUtil 3.2 Quick Install Guide.
+# TBUtil 3.3 Quick Install Guide.
 
 *Last updated: 20 Apr 2023*
 
@@ -8,17 +8,17 @@
 
 [Click here to download the correct zip file for your platform](ZIP-DOWNLOAD).
 
-Once downloaded, un-zip the file into a directory of your choice. For example (for version 3.2, Linux)...
+Once downloaded, un-zip the file into a directory of your choice. For example (for version 3.3, Linux)...
 
 ```
 $ cd $HOME
-$ unzip $HOME/Downloads/tbutil-3_2-linux.zip    (or the location you have copied the zip file to)
+$ unzip $HOME/Downloads/tbutil-3_3-linux.zip    (or the location you have copied the zip file to)
 ```
 
 Now "cd" into the directory that you unzipped into and run the "install.sh" or "install.bat" script from there. For example (on Linux) ...
 
 ```
-$ cd tbutil-3_2
+$ cd tbutil-3_3
 $ sh install.sh
 ```
 
