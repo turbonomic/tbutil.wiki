@@ -2,9 +2,9 @@
 
 | Label          | Value       |
 | -------------- | ----------- |
-| Date           | 10 nov. 2023 |
+| Date           | 23 janv. 2024 |
 | Author         | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil version | 3.3 |
+| TBUtil version | 3.4 |
 
 This page describes how to install and configure the TBUtil ReportMailer Pod
 
@@ -52,7 +52,7 @@ Use the Turbo UI (if not already done).
 Use the link below and copy the file to the /tmp directory of the Turbonomic instance.
 
 ```
-https://github.com/turbonomic/tbutil/releases/download/v3.3/tbutil-reportmailer-k8s-3.3.zip
+https://github.com/turbonomic/tbutil/releases/download/v3.4/tbutil-reportmailer-k8s-3.4.zip
 ```
 
 NB: If you use "curl" to download the file then you should first "cd" to "/tmp". Then you **must** use both the "-L" and "-O" options, like this..
@@ -90,7 +90,7 @@ Execute the following commands..
 
 ```
 cd
-sh deploy-tbutil-reportmailer-3.3.sh -u
+sh deploy-tbutil-reportmailer-3.4.sh -u
 ```
 
 If you want to delete the configuration of reports, credentials etc, then replace the lower case "-u" with an uppercase "-U" in the second of those commands (this would be the case when you wish perform a clean installation).
@@ -104,7 +104,7 @@ Run the following commands (NB: dont forget the "cd" which places you in the tur
 
 ```
  cd
- unzip /tmp/tbutil-reportmailer-k8s-3.3.zip
+ unzip /tmp/tbutil-reportmailer-k8s-3.4.zip
 ```
 
 
@@ -135,7 +135,7 @@ Run the following commands in the order shown (dont forget the initial "cd")..
 
 Answer the questions as follows:
    - **Flavour**: Grafana Report Emailer
-   - **Version**: 3.3
+   - **Version**: 3.4
    - **Namespace**: tbutil
    - **Repository**: No reachable repository
    - **Timezone**: Etc/GMT (or chose your local one)
@@ -147,7 +147,7 @@ Run the commands:
 
 ```
  cd
- sh deploy-tbutil-reportmailer-3.3.sh -i
+ sh deploy-tbutil-reportmailer-3.4.sh -i
 ```
 
 The command may ask you for your Turbonomic user credentials (used to access the UI and reports).
@@ -178,7 +178,7 @@ If you want to delete the POD but keep the configuration, then run the following
 
 ```
 cd
-sh deploy-tbutil-reportmailer-3.3.sh -u
+sh deploy-tbutil-reportmailer-3.4.sh -u
 ```
 
 If you want to delete the configuration as well, then use a capital "-U" instead of the lower case shown above. This option would be used when removing the entirely when it is no longer required or when a clean install is required.

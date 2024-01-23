@@ -1,6 +1,8 @@
-# TButil 3.3 - Turbonomic Command-Line Utility
+# TButil 3.4 - Turbonomic Command-Line Utility
 
-*Last updated: 20 Apr 2023*
+*Last updated: 23 Jan 2024*
+
+## Beware that TbUtil is **NOT** supported and comes "as-is". If you need a supported version of TbUtil, please contact your IBM representative.
 
 "tbutil" is a swiss-army-knife command line utility for accessing a running Turbonomic instance using the REST API (and other access methods). The utility provides a number of low and high level function abstractions, the full list of which can be displayed by running "tbutil" with no command line arguments.
 

@@ -11,9 +11,9 @@
 
 | Info | Value |
 | ---- | ----- |
-| Date | 10 nov. 2023 |
+| Date | 23 janv. 2024 |
 | Author | Chris Lowth - christopher.lowth@ibm.com |
-| TBUtil Version | 3.3 |
+| TBUtil Version | 3.4 |
 
 ***Note: In the following instructions, the string "{FLAVOUR}" should be replaced by the relevant flavour name (from the "Name" column of the "Container Flavours" table below).***
 
@@ -54,7 +54,7 @@ The following flavours are currently available:
 In order to install a TbUtil pod you will need:
 
 
-- the current version of the [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.3/yamlmaker) tool.
+- the current version of the [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.4/yamlmaker) tool.
 
 
 In order to run the software in the pod, once installed, you will need:
@@ -82,7 +82,7 @@ In order to run the software in the pod, once installed, you will need:
 
 
 
-1. Download [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.3/yamlmaker) to the Linux system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
+1. Download [yamlmaker](https://github.com/turbonomic/tbutil/releases/download/v3.4/yamlmaker) to the Linux system from which you can run "kubectl" (or equivalent) to access the Turbonomic namespace.
 
 2. Verify that the file downloaded correctly using the command below. Check that the message "`yamlmaker: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped`" is displayed.
    - `file yamlmaker`
@@ -112,7 +112,7 @@ In order to run the software in the pod, once installed, you will need:
      | Question    | Notes |
      | ----------- | ----- |
      | Pod Flavour | Press the space bar and select the flavour of pod you wish to install (if not the one already selected). |
-     | TBUtil Pod Version | enter "3.3" or other TbUtil version if needed (you normally dont need to change this). |
+     | TBUtil Pod Version | enter "3.4" or other TbUtil version if needed (you normally dont need to change this). |
      | Name space  | Press the space bar to select the name space. Selecting "turbonomic" will arrange for the POD to be installed in Turbonomic's home name space. If the namespace "tbutil" exists, you can select that as an alternative. |
      | Contaimer image repository  | Press the space bar to select the repository to use.<br>Select **"Public Docker Hub"**. |
      | Timezone    | Press the space bar to select the desired timezone. Note that GMT and UTC timezones are in the "Etc" category (eg: Etc/UTC). |
@@ -127,12 +127,12 @@ In order to run the software in the pod, once installed, you will need:
    - This will create one or more yaml files, a shell script file and potentially display some warning messages (which you should read and take action on).
 
 3. Review the created yaml files and make any required edits (including those mentioned in the warnings displayed by the tool). The files that are created will be listed against the message "`**** Written: `" displayed when the tool finishes. There are two possible files to check, depending on your answers to the questions and the status of the K8S cluster..
-   - `deploy-tbutil-{FLAVOUR}-3.3.yaml`
-   - `pv-tbutil-{FLAVOUR}-3.3.yaml`
+   - `deploy-tbutil-{FLAVOUR}-3.4.yaml`
+   - `pv-tbutil-{FLAVOUR}-3.4.yaml`
 
 
 4. Run the created shell script file to apply the yaml files to the K8S cluster.
-   - `sh deploy-tbutil-{FLAVOUR}-3.3.sh -i`
+   - `sh deploy-tbutil-{FLAVOUR}-3.4.sh -i`
 
 5. Check the status of the pod using the following command (where {NAMESPACE} should be replaced with "turbonomic" or "tbutil", depending on the answer you gave to the namespace question asked by [yamlmaker](yamlmaker)).
    - `kubectl get pods -n {NAMESPACE}`
@@ -147,11 +147,11 @@ In order to run the software in the pod, once installed, you will need:
 > <pre>
 > [turbo@node1 ~]$ <b>kubectl -n turbonomic exec -ti deploy/tbutil-hotwarm -- /bin/bash</b>
 > 
-> TBUTIL: Unsupported Software, Copyright (C) IBM Turbonomic {2018..2023}
-> GIT Tag     : 3.3
-> Commit Hash : c13ea865bf155cbd8650b6163fe8cdc17c995a80
-> Commit Time : 2023-11-09 13:46:00 +0100
-> Build Time  : : 2023-11-10 09:32:21 +0100
+> TBUTIL: Unsupported Software, Copyright (C) IBM Turbonomic {2018..2024}
+> GIT Tag     : 3.4
+> Commit Hash : da8ccbe5b077f04fe4cc7bb0c835375bdca984d5
+> Commit Time : 2024-01-23 14:42:24 +0100
+> Build Time  : : 2024-01-23 15:52:13 +0100
 > 
 > tbutil@tbutil-hotwarm-85df445bfb-nzqv6:~ $ </pre>
 
@@ -183,13 +183,13 @@ Where "{NAMESPACE}" should either be "turbonomic" or "tbutil" depending on how y
 If you installed using the 2.0m (or later) release of the tbutil pod, then run the command ...
 
 ```
-sh deploy-tbutil-{FLAVOUR}-3.3.sh -u
+sh deploy-tbutil-{FLAVOUR}-3.4.sh -u
 ```
 
 This deletes the deployment, pod and other elements but leaves the created PV in placed (if one was created). If you want to delete the PV as well then use a capital "-U" instead of lower case "-u", like this..
 
 ```
-sh deploy-tbutil-{FLAVOUR}-3.3.sh -U
+sh deploy-tbutil-{FLAVOUR}-3.4.sh -U
 ```
 
 Note: some pod flavours do not support the capital-U option because they do not use a persistent volume (PV).
