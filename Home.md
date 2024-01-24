@@ -2,7 +2,7 @@
 
 Date: mar. 23 janv. 2024 16:45:53 CET
 
-:warning: :warning: <span style="color: red;">*TbUtil is **NOT** supported and comes with no SLA. It's to be used "as-is" as no new features or bug corrections are planned. If you need new features or bug corrections, please contact your IBM representative.*</span> :warning: :warning:
+:warning: :warning: <span style="color: red;">*TbUtil is **NOT** supported and comes with no SLA. It's to be used "as-is" as no new features or bug corrections are planned since December 2023. If you need new features or bug corrections, please contact your IBM representative.*</span> :warning: :warning:
 
 **Popular pages**:
 [Commands](SubCommands) |
